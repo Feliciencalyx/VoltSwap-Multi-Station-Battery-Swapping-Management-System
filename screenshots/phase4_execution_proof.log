@@ -1,0 +1,1736 @@
+﻿
+SESSION_IDENTITY
+--------------------------------------------------------------------------------
+PDB: B_197_FELICIEN_VOLTSWAP_DB | USER: FELICIEN_ADMIN
+
+============================================================================
+STARTING COMPLETE VOLTSWAP ORACLE CAPSTONE DEPLOYMENT
+Target PDB: b_197_felicien_voltswap_db | Schema: felicien_admin
+============================================================================
+
+>>> STEP 1: Creating 9 Production 3NF Tables in voltswap_data (Task 1 & 2)...
+
+Table dropped.
+
+
+Table dropped.
+
+
+Table dropped.
+
+
+Table dropped.
+
+
+Table dropped.
+
+
+Table dropped.
+
+
+Table dropped.
+
+
+Table dropped.
+
+
+Table dropped.
+
+============================================================================
+1. CREATING PARENT TABLE: STATIONS
+============================================================================
+
+Table created.
+
+============================================================================
+2. CREATING PARENT TABLE: BATTERY_MODELS
+============================================================================
+
+Table created.
+
+============================================================================
+3. CREATING PARENT TABLE: CUSTOMERS
+============================================================================
+
+Table created.
+
+============================================================================
+4. CREATING CHILD TABLE: STATION_DISRUPTIONS (Parent: STATIONS)
+============================================================================
+
+Table created.
+
+============================================================================
+5. CREATING CHILD TABLE: STATION_DAILY_METRICS (Parent: STATIONS)
+============================================================================
+
+Table created.
+
+============================================================================
+6. CREATING CHILD TABLE: BATTERIES (Parents: BATTERY_MODELS, STATIONS)
+============================================================================
+
+Table created.
+
+============================================================================
+7. CREATING CHILD TABLE: SWAP_TRANSACTIONS (Parents: CUSTOMERS, STATIONS, BATTERIES)
+============================================================================
+
+Table created.
+
+============================================================================
+8. CREATING CHILD TABLE: PAYMENTS (Parent: SWAP_TRANSACTIONS)
+============================================================================
+
+Table created.
+
+============================================================================
+9. CREATING CHILD TABLE: BATTERY_INSPECTIONS (Parent: BATTERIES)
+============================================================================
+
+Table created.
+
+All 9 tables created successfully in tablespace voltswap_data.
+
+>>> STEP 2: Adding and Validating All Constraints (pk_, fk_, uq_, ck_) (Task 2)...
+============================================================================
+1. PRIMARY KEY CONSTRAINTS (pk_<table>)
+============================================================================
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+============================================================================
+2. UNIQUE CONSTRAINTS (uq_<table>_<column>)
+============================================================================
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+============================================================================
+3. FOREIGN KEY CONSTRAINTS (fk_<child>_<parent>) WITH REFERENTIAL ACTIONS
+============================================================================
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+============================================================================
+4. CHECK CONSTRAINTS (ck_<table>_<column>)
+============================================================================
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+
+Table altered.
+
+============================================================================
+5. VERIFYING CONSTRAINT STATUS AND VALIDATION IN ORACLE DATA DICTIONARY
+============================================================================
+
+CONSTRAINT_NAME 		 CONS TABLE_NAME	       STATUS	  VALIDATED
+-------------------------------- ---- ------------------------ ---------- ------------
+CK_BATTERIES_SOC		 C    BATTERIES 	       ENABLED	  VALIDATED
+CK_BATTERIES_STATUS		 C    BATTERIES 	       ENABLED	  VALIDATED
+CK_BATTERIES_SWAPS		 C    BATTERIES 	       ENABLED	  VALIDATED
+NN_BAT_ID			 C    BATTERIES 	       ENABLED	  VALIDATED
+NN_BAT_MODEL			 C    BATTERIES 	       ENABLED	  VALIDATED
+NN_BAT_SERIAL			 C    BATTERIES 	       ENABLED	  VALIDATED
+NN_BAT_SOC			 C    BATTERIES 	       ENABLED	  VALIDATED
+NN_BAT_STATUS			 C    BATTERIES 	       ENABLED	  VALIDATED
+NN_BAT_SWAPS			 C    BATTERIES 	       ENABLED	  VALIDATED
+PK_BATTERIES			 P    BATTERIES 	       ENABLED	  VALIDATED
+FK_BATTERIES_MODELS		 R    BATTERIES 	       ENABLED	  VALIDATED
+FK_BATTERIES_STATIONS		 R    BATTERIES 	       ENABLED	  VALIDATED
+UQ_BATTERIES_SERIAL		 U    BATTERIES 	       ENABLED	  VALIDATED
+CK_INSPECTIONS_RESULT		 C    BATTERY_INSPECTIONS      ENABLED	  VALIDATED
+NN_INSP_BAT			 C    BATTERY_INSPECTIONS      ENABLED	  VALIDATED
+NN_INSP_DATE			 C    BATTERY_INSPECTIONS      ENABLED	  VALIDATED
+NN_INSP_ID			 C    BATTERY_INSPECTIONS      ENABLED	  VALIDATED
+NN_INSP_INSPECTOR		 C    BATTERY_INSPECTIONS      ENABLED	  VALIDATED
+NN_INSP_REMARKS 		 C    BATTERY_INSPECTIONS      ENABLED	  VALIDATED
+NN_INSP_RESULT			 C    BATTERY_INSPECTIONS      ENABLED	  VALIDATED
+PK_BATTERY_INSPECTIONS		 P    BATTERY_INSPECTIONS      ENABLED	  VALIDATED
+FK_INSPECTIONS_BATTERIES	 R    BATTERY_INSPECTIONS      ENABLED	  VALIDATED
+CK_BATTERY_MODELS_CAPACITY	 C    BATTERY_MODELS	       ENABLED	  VALIDATED
+CK_BATTERY_MODELS_CYCLES	 C    BATTERY_MODELS	       ENABLED	  VALIDATED
+NN_MODELS_CAP			 C    BATTERY_MODELS	       ENABLED	  VALIDATED
+NN_MODELS_CYCLES		 C    BATTERY_MODELS	       ENABLED	  VALIDATED
+NN_MODELS_ID			 C    BATTERY_MODELS	       ENABLED	  VALIDATED
+NN_MODELS_NAME			 C    BATTERY_MODELS	       ENABLED	  VALIDATED
+NN_MODELS_VOLT			 C    BATTERY_MODELS	       ENABLED	  VALIDATED
+PK_BATTERY_MODELS		 P    BATTERY_MODELS	       ENABLED	  VALIDATED
+UQ_BATTERY_MODELS_NAME		 U    BATTERY_MODELS	       ENABLED	  VALIDATED
+CK_CUSTOMERS_STATUS		 C    CUSTOMERS 	       ENABLED	  VALIDATED
+NN_CUST_ID			 C    CUSTOMERS 	       ENABLED	  VALIDATED
+NN_CUST_NAME			 C    CUSTOMERS 	       ENABLED	  VALIDATED
+NN_CUST_PHONE			 C    CUSTOMERS 	       ENABLED	  VALIDATED
+NN_CUST_PLATE			 C    CUSTOMERS 	       ENABLED	  VALIDATED
+NN_CUST_REGDATE 		 C    CUSTOMERS 	       ENABLED	  VALIDATED
+NN_CUST_STATUS			 C    CUSTOMERS 	       ENABLED	  VALIDATED
+PK_CUSTOMERS			 P    CUSTOMERS 	       ENABLED	  VALIDATED
+UQ_CUSTOMERS_PHONE		 U    CUSTOMERS 	       ENABLED	  VALIDATED
+UQ_CUSTOMERS_PLATE		 U    CUSTOMERS 	       ENABLED	  VALIDATED
+CK_PAYMENTS_AMOUNT		 C    PAYMENTS		       ENABLED	  VALIDATED
+CK_PAYMENTS_METHOD		 C    PAYMENTS		       ENABLED	  VALIDATED
+CK_PAYMENTS_STATUS		 C    PAYMENTS		       ENABLED	  VALIDATED
+NN_PAY_AMT			 C    PAYMENTS		       ENABLED	  VALIDATED
+NN_PAY_ID			 C    PAYMENTS		       ENABLED	  VALIDATED
+NN_PAY_METHOD			 C    PAYMENTS		       ENABLED	  VALIDATED
+NN_PAY_STATUS			 C    PAYMENTS		       ENABLED	  VALIDATED
+NN_PAY_SWAP			 C    PAYMENTS		       ENABLED	  VALIDATED
+NN_PAY_TIME			 C    PAYMENTS		       ENABLED	  VALIDATED
+PK_PAYMENTS			 P    PAYMENTS		       ENABLED	  VALIDATED
+FK_PAYMENTS_SWAPS		 R    PAYMENTS		       ENABLED	  VALIDATED
+UQ_PAYMENTS_SWAP_ID		 U    PAYMENTS		       ENABLED	  VALIDATED
+CK_STATIONS_DISTANCE		 C    STATIONS		       ENABLED	  VALIDATED
+CK_STATIONS_DISTRICT		 C    STATIONS		       ENABLED	  VALIDATED
+CK_STATIONS_STATUS		 C    STATIONS		       ENABLED	  VALIDATED
+CK_STATIONS_TOTAL_BAYS		 C    STATIONS		       ENABLED	  VALIDATED
+CK_STATIONS_VULN		 C    STATIONS		       ENABLED	  VALIDATED
+NN_STATIONS_BAYS		 C    STATIONS		       ENABLED	  VALIDATED
+NN_STATIONS_CODE		 C    STATIONS		       ENABLED	  VALIDATED
+NN_STATIONS_DIST		 C    STATIONS		       ENABLED	  VALIDATED
+NN_STATIONS_DISTRICT		 C    STATIONS		       ENABLED	  VALIDATED
+NN_STATIONS_ID			 C    STATIONS		       ENABLED	  VALIDATED
+NN_STATIONS_NAME		 C    STATIONS		       ENABLED	  VALIDATED
+NN_STATIONS_STATUS		 C    STATIONS		       ENABLED	  VALIDATED
+NN_STATIONS_VULN		 C    STATIONS		       ENABLED	  VALIDATED
+PK_STATIONS			 P    STATIONS		       ENABLED	  VALIDATED
+UQ_STATIONS_CODE		 U    STATIONS		       ENABLED	  VALIDATED
+CK_DAILY_METRICS_BATTERIES	 C    STATION_DAILY_METRICS    ENABLED	  VALIDATED
+CK_DAILY_METRICS_CUSTOMERS	 C    STATION_DAILY_METRICS    ENABLED	  VALIDATED
+CK_DAILY_METRICS_SOC		 C    STATION_DAILY_METRICS    ENABLED	  VALIDATED
+CK_DAILY_METRICS_THROUGHPUT	 C    STATION_DAILY_METRICS    ENABLED	  VALIDATED
+CK_DAILY_METRICS_TIME		 C    STATION_DAILY_METRICS    ENABLED	  VALIDATED
+NN_METRICS_CUST 		 C    STATION_DAILY_METRICS    ENABLED	  VALIDATED
+NN_METRICS_DATE 		 C    STATION_DAILY_METRICS    ENABLED	  VALIDATED
+NN_METRICS_ID			 C    STATION_DAILY_METRICS    ENABLED	  VALIDATED
+NN_METRICS_SOC			 C    STATION_DAILY_METRICS    ENABLED	  VALIDATED
+NN_METRICS_STN			 C    STATION_DAILY_METRICS    ENABLED	  VALIDATED
+NN_METRICS_TIME 		 C    STATION_DAILY_METRICS    ENABLED	  VALIDATED
+NN_METRICS_TP			 C    STATION_DAILY_METRICS    ENABLED	  VALIDATED
+NN_METRICS_UB			 C    STATION_DAILY_METRICS    ENABLED	  VALIDATED
+PK_DAILY_METRICS		 P    STATION_DAILY_METRICS    ENABLED	  VALIDATED
+FK_DAILY_METRICS_STATIONS	 R    STATION_DAILY_METRICS    ENABLED	  VALIDATED
+UQ_DAILY_METRICS_STN_DATE	 U    STATION_DAILY_METRICS    ENABLED	  VALIDATED
+CK_DISRUPTIONS_COUNT		 C    STATION_DISRUPTIONS      ENABLED	  VALIDATED
+NN_DISR_COUNT			 C    STATION_DISRUPTIONS      ENABLED	  VALIDATED
+NN_DISR_ID			 C    STATION_DISRUPTIONS      ENABLED	  VALIDATED
+NN_DISR_MONTH			 C    STATION_DISRUPTIONS      ENABLED	  VALIDATED
+NN_DISR_STATION 		 C    STATION_DISRUPTIONS      ENABLED	  VALIDATED
+PK_DISRUPTIONS			 P    STATION_DISRUPTIONS      ENABLED	  VALIDATED
+FK_DISRUPTIONS_STATIONS 	 R    STATION_DISRUPTIONS      ENABLED	  VALIDATED
+CK_SWAPS_ENERGY 		 C    SWAP_TRANSACTIONS        ENABLED	  VALIDATED
+CK_SWAPS_SOC_IN 		 C    SWAP_TRANSACTIONS        ENABLED	  VALIDATED
+CK_SWAPS_SOC_OUT		 C    SWAP_TRANSACTIONS        ENABLED	  VALIDATED
+NN_SWAPS_ATTENDANT		 C    SWAP_TRANSACTIONS        ENABLED	  VALIDATED
+NN_SWAPS_BATIN			 C    SWAP_TRANSACTIONS        ENABLED	  VALIDATED
+NN_SWAPS_BATOUT 		 C    SWAP_TRANSACTIONS        ENABLED	  VALIDATED
+
+CONSTRAINT_NAME 		 CONS TABLE_NAME	       STATUS	  VALIDATED
+-------------------------------- ---- ------------------------ ---------- ------------
+NN_SWAPS_CUST			 C    SWAP_TRANSACTIONS        ENABLED	  VALIDATED
+NN_SWAPS_ENERGY 		 C    SWAP_TRANSACTIONS        ENABLED	  VALIDATED
+NN_SWAPS_ID			 C    SWAP_TRANSACTIONS        ENABLED	  VALIDATED
+NN_SWAPS_SOCIN			 C    SWAP_TRANSACTIONS        ENABLED	  VALIDATED
+NN_SWAPS_SOCOUT 		 C    SWAP_TRANSACTIONS        ENABLED	  VALIDATED
+NN_SWAPS_STN			 C    SWAP_TRANSACTIONS        ENABLED	  VALIDATED
+NN_SWAPS_TIME			 C    SWAP_TRANSACTIONS        ENABLED	  VALIDATED
+PK_SWAP_TRANSACTIONS		 P    SWAP_TRANSACTIONS        ENABLED	  VALIDATED
+FK_SWAPS_BATIN			 R    SWAP_TRANSACTIONS        ENABLED	  VALIDATED
+FK_SWAPS_BATOUT 		 R    SWAP_TRANSACTIONS        ENABLED	  VALIDATED
+FK_SWAPS_CUSTOMERS		 R    SWAP_TRANSACTIONS        ENABLED	  VALIDATED
+FK_SWAPS_STATIONS		 R    SWAP_TRANSACTIONS        ENABLED	  VALIDATED
+
+109 rows selected.
+
+
+>>> STEP 3: Creating Indexes in voltswap_idx and Execution Plan Audits (Task 5)...
+DROP INDEX idx_daily_metrics_station_id
+           *
+ERROR at line 1:
+ORA-01418: specified index does not exist
+Help: https://docs.oracle.com/error-help/db/ora-01418/
+
+
+DROP INDEX idx_disruptions_station_id
+           *
+ERROR at line 1:
+ORA-01418: specified index does not exist
+Help: https://docs.oracle.com/error-help/db/ora-01418/
+
+
+DROP INDEX idx_batteries_model_id
+           *
+ERROR at line 1:
+ORA-01418: specified index does not exist
+Help: https://docs.oracle.com/error-help/db/ora-01418/
+
+
+DROP INDEX idx_batteries_station_id
+           *
+ERROR at line 1:
+ORA-01418: specified index does not exist
+Help: https://docs.oracle.com/error-help/db/ora-01418/
+
+
+DROP INDEX idx_swaps_customer_id
+           *
+ERROR at line 1:
+ORA-01418: specified index does not exist
+Help: https://docs.oracle.com/error-help/db/ora-01418/
+
+
+DROP INDEX idx_swaps_station_id
+           *
+ERROR at line 1:
+ORA-01418: specified index does not exist
+Help: https://docs.oracle.com/error-help/db/ora-01418/
+
+
+DROP INDEX idx_swaps_battery_in_id
+           *
+ERROR at line 1:
+ORA-01418: specified index does not exist
+Help: https://docs.oracle.com/error-help/db/ora-01418/
+
+
+DROP INDEX idx_swaps_battery_out_id
+           *
+ERROR at line 1:
+ORA-01418: specified index does not exist
+Help: https://docs.oracle.com/error-help/db/ora-01418/
+
+
+DROP INDEX idx_payments_time
+           *
+ERROR at line 1:
+ORA-01418: specified index does not exist
+Help: https://docs.oracle.com/error-help/db/ora-01418/
+
+
+DROP INDEX idx_inspections_battery_id
+           *
+ERROR at line 1:
+ORA-01418: specified index does not exist
+Help: https://docs.oracle.com/error-help/db/ora-01418/
+
+
+DROP INDEX idx_daily_metrics_date
+           *
+ERROR at line 1:
+ORA-01418: specified index does not exist
+Help: https://docs.oracle.com/error-help/db/ora-01418/
+
+
+DROP INDEX idx_swaps_swap_time
+           *
+ERROR at line 1:
+ORA-01418: specified index does not exist
+Help: https://docs.oracle.com/error-help/db/ora-01418/
+
+
+DROP INDEX idx_swaps_stn_time
+           *
+ERROR at line 1:
+ORA-01418: specified index does not exist
+Help: https://docs.oracle.com/error-help/db/ora-01418/
+
+
+DROP INDEX idx_cust_upper_plate
+           *
+ERROR at line 1:
+ORA-01418: specified index does not exist
+Help: https://docs.oracle.com/error-help/db/ora-01418/
+
+
+============================================================================
+1. INDEXING ALL FOREIGN KEYS (Stored in TABLESPACE voltswap_idx)
+============================================================================
+
+Index created.
+
+
+Index created.
+
+
+Index created.
+
+
+Index created.
+
+
+Index created.
+
+
+Index created.
+
+
+Index created.
+
+
+Index created.
+
+
+Index created.
+
+
+Index created.
+
+============================================================================
+2. INDEXING FREQUENTLY SEARCHED / FILTERED COLUMNS (WHERE & ORDER BY)
+============================================================================
+
+Index created.
+
+
+Index created.
+
+============================================================================
+3. EXECUTION PLAN BEFORE VS AFTER ADDING INDEXES (TASK 5 REQUIREMENT)
+============================================================================
+>>> 3A. BEFORE COMPOSITE INDEX (Full Table Scan on SWAP_TRANSACTIONS):
+
+Explained.
+
+
+PLAN_TABLE_OUTPUT
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Plan hash value: 2609174337
+
+------------------------------------------------------------------------------------------------------------
+| Id  | Operation			    | Name		   | Rows  | Bytes | Cost (%CPU)| Time	   |
+------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT		    |			   |	 1 |	64 |	 1   (0)| 00:00:01 |
+|*  1 |  TABLE ACCESS BY INDEX ROWID BATCHED| SWAP_TRANSACTIONS    |	 1 |	64 |	 1   (0)| 00:00:01 |
+|*  2 |   INDEX RANGE SCAN		    | IDX_SWAPS_STATION_ID |	 1 |	   |	 1   (0)| 00:00:01 |
+------------------------------------------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   1 - filter("SWAP_TIME">=TIMESTAMP' 2023-10-01 00:00:00.000000000')
+   2 - access("STATION_ID"='BS007')
+
+Note
+-----
+   - dynamic statistics used: dynamic sampling (level=2)
+
+19 rows selected.
+
+>>> 3B. BEFORE FUNCTION-BASED INDEX (Full Table Scan on CUSTOMERS):
+
+Explained.
+
+
+PLAN_TABLE_OUTPUT
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Plan hash value: 2008213504
+
+-------------------------------------------------------------------------------
+| Id  | Operation	  | Name      | Rows  | Bytes | Cost (%CPU)| Time     |
+-------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT  |	      |     1 |    90 |     2	(0)| 00:00:01 |
+|*  1 |  TABLE ACCESS FULL| CUSTOMERS |     1 |    90 |     2	(0)| 00:00:01 |
+-------------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   1 - filter(UPPER(TRIM("VEHICLE_PLATE"))='RAA 101C')
+
+Note
+-----
+   - dynamic statistics used: dynamic sampling (level=2)
+
+SQL Analysis Report (identified by operation id/Query Block Name/Object Alias):
+-------------------------------------------------------------------------------
+
+   1 -	SEL$1 / "CUSTOMERS"@"SEL$1"
+	   -  The following columns have predicates which preclude their
+	      use as keys in index range scan. Consider rewriting the
+	      predicates.
+		"VEHICLE_PLATE"
+
+26 rows selected.
+
+============================================================================
+4. COMPOSITE INDEX (Mandatory Task 5 Requirement)
+============================================================================
+
+Index created.
+
+============================================================================
+5. FUNCTION-BASED INDEX (Mandatory Task 5 Requirement)
+============================================================================
+
+Index created.
+
+============================================================================
+6. EXECUTION PLAN AFTER ADDING INDEXES (TASK 5 COMPARISON)
+============================================================================
+>>> 6A. AFTER COMPOSITE INDEX (Index Range Scan via idx_swaps_stn_time):
+
+Explained.
+
+
+PLAN_TABLE_OUTPUT
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Plan hash value: 3989217221
+
+----------------------------------------------------------------------------------------------------------
+| Id  | Operation			    | Name		 | Rows  | Bytes | Cost (%CPU)| Time	 |
+----------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT		    |			 |     1 |    64 |     0   (0)| 00:00:01 |
+|   1 |  TABLE ACCESS BY INDEX ROWID BATCHED| SWAP_TRANSACTIONS  |     1 |    64 |     0   (0)| 00:00:01 |
+|*  2 |   INDEX RANGE SCAN		    | IDX_SWAPS_STN_TIME |     1 |	 |     0   (0)| 00:00:01 |
+----------------------------------------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   2 - access("STATION_ID"='BS007' AND "SWAP_TIME">=TIMESTAMP' 2023-10-01 00:00:00.000000000')
+
+Note
+-----
+   - dynamic statistics used: dynamic sampling (level=2)
+
+18 rows selected.
+
+>>> 6B. AFTER FUNCTION-BASED INDEX (Index Range Scan via idx_cust_upper_plate):
+
+Explained.
+
+
+PLAN_TABLE_OUTPUT
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Plan hash value: 3304666622
+
+------------------------------------------------------------------------------------------------------------
+| Id  | Operation			    | Name		   | Rows  | Bytes | Cost (%CPU)| Time	   |
+------------------------------------------------------------------------------------------------------------
+|   0 | SELECT STATEMENT		    |			   |	 1 |   102 |	 1   (0)| 00:00:01 |
+|   1 |  TABLE ACCESS BY INDEX ROWID BATCHED| CUSTOMERS 	   |	 1 |   102 |	 1   (0)| 00:00:01 |
+|*  2 |   INDEX RANGE SCAN		    | IDX_CUST_UPPER_PLATE |	 1 |	   |	 1   (0)| 00:00:01 |
+------------------------------------------------------------------------------------------------------------
+
+Predicate Information (identified by operation id):
+---------------------------------------------------
+
+   2 - access(UPPER(TRIM("VEHICLE_PLATE"))='RAA 101C')
+
+Note
+-----
+   - dynamic statistics used: dynamic sampling (level=2)
+
+18 rows selected.
+
+Index creation and execution plan comparisons completed.
+
+>>> STEP 4: Creating Mandatory Views (Reporting, Summary, Check Option) (Task 6)...
+============================================================================
+1. REPORTING VIEW: vw_swap_detailed_report
+Purpose: Joins 6 tables (Swaps, Customers, Stations, Batteries, Models, Payments)
+into a single readable report for station auditors and dispatchers.
+============================================================================
+
+View created.
+
+============================================================================
+2. SUMMARY VIEW: vw_station_monthly_summary
+Purpose: Uses GROUP BY to aggregate 3,128 empirical daily metrics into monthly
+station performance summaries (totals, averages, and throughput).
+============================================================================
+
+View created.
+
+============================================================================
+3. PROTECTED VIEW: vw_active_ev_cars (WITH CHECK OPTION)
+Purpose: Secures driver vehicle profiles. The WITH CHECK OPTION prevents
+operators from updating or inserting cars with non-ACTIVE status.
+============================================================================
+
+View created.
+
+============================================================================
+4. BONUS PROTECTED VIEW: vw_public_station_telemetry (WITH READ ONLY)
+Purpose: Provides read-only station telemetry for consumer mobile apps.
+Guarantees that no DML mutations can occur through this view.
+============================================================================
+
+View created.
+
+============================================================================
+5. QUERYING EACH VIEW TO DEMONSTRATE RESULTS (TASK 6 REQUIREMENT)
+============================================================================
+>>> 5A. Querying Reporting View (vw_swap_detailed_report):
+
+no rows selected
+
+>>> 5B. Querying Summary View (vw_station_monthly_summary):
+
+no rows selected
+
+>>> 5C. Querying Protected View (vw_active_ev_cars):
+
+no rows selected
+
+Views compiled and tested successfully.
+
+>>> STEP 5: Loading Raw Empirical Dataset into Staging Tables (Task 7)...
+============================================================================
+1. CREATING STAGING TABLES (ALL COLUMNS AS VARCHAR2)
+============================================================================
+All staging tables created successfully.
+============================================================================
+2. LOADING RAW EMPIRICAL STATIONS INTO STG_STATIONS_RAW
+============================================================================
+============================================================================
+3. LOADING 3,128 RAW EMPIRICAL DAILY METRICS INTO STG_DAILY_METRICS_RAW
+============================================================================
+============================================================================
+4. LOADING RAW CUSTOMERS INTO STG_CUSTOMERS_RAW
+============================================================================
+============================================================================
+5. LOADING RAW BATTERIES INTO STG_BATTERIES_RAW
+============================================================================
+============================================================================
+6. LOADING RAW SWAP TRANSACTIONS AND PAYMENTS INTO STG_SWAPS_RAW
+============================================================================
+============================================================================
+7. LOADING RAW BATTERY INSPECTIONS INTO STG_INSPECTIONS_RAW
+============================================================================
+============================================================================
+8. VERIFYING RAW STAGING RECORD COUNTS (TASK 7 COMPLETE)
+============================================================================
+
+STAGING_TABLE	      RAW_ROW_COUNT
+--------------------- -------------
+STG_STATIONS_RAW		 36
+STG_DAILY_METRICS_RAW	       3133
+STG_CUSTOMERS_RAW		 42
+STG_BATTERIES_RAW		102
+STG_SWAPS_RAW			153
+STG_INSPECTIONS_RAW		100
+
+6 rows selected.
+
+Task 7 staging load completed successfully.
+
+>>> STEP 6: Executing Data Cleaning, Trimming, and Deduplication Pipeline (Task 8)...
+============================================================================
+EXECUTING TASK 8: DATA CLEANING AND SANITIZATION PIPELINE
+============================================================================
+------------------------------------------------------------
+STEP 8.1: TRIMMING LEADING AND TRAILING WHITESPACES
+------------------------------------------------------------
+-> STG_STATIONS_RAW: Trimmed whitespace across 36 rows.
+-> STG_DAILY_METRICS_RAW: Trimmed whitespace across 3133 rows.
+-> STG_CUSTOMERS_RAW: Trimmed whitespace across 42 rows.
+-> STG_BATTERIES_RAW: Trimmed whitespace across 102 rows.
+-> STG_SWAPS_RAW: Trimmed whitespace across 153 rows.
+-> STG_INSPECTIONS_RAW: Trimmed whitespace across 100 rows.
+TOTAL ROWS SANITIZED FOR WHITESPACE: 3566
+------------------------------------------------------------
+STEP 8.2: STANDARDIZING CASING AND MERGING SPELLING VARIANTS
+------------------------------------------------------------
+-> STG_STATIONS_RAW: Standardized casing on 36 stations.
+-> STG_CUSTOMERS_RAW: Standardized uppercase vehicle plates on 42 drivers.
+-> STG_BATTERIES_RAW: Standardized health status on 102 batteries.
+-> STG_SWAPS_RAW: Standardized payment methods on 153 swaps.
+-> STG_INSPECTIONS_RAW: Standardized inspection results on 100 inspections.
+-> STG_DAILY_METRICS_RAW: Standardized station IDs on 3133 metrics.
+TOTAL ROWS SANITIZED FOR CASING/SPELLING: 3566
+------------------------------------------------------------
+STEP 8.3: REMOVING DUPLICATE ROWS FROM STAGING TABLES
+------------------------------------------------------------
+-> STG_STATIONS_RAW: Removed 2 duplicate station rows.
+-> STG_CUSTOMERS_RAW: Removed 2 duplicate customer rows.
+-> STG_BATTERIES_RAW: Removed 2 duplicate battery rows.
+-> STG_SWAPS_RAW: Removed 3 duplicate swap rows.
+-> STG_DAILY_METRICS_RAW: Removed 5 duplicate daily metric rows.
+TOTAL DUPLICATE ROWS ELIMINATED ACROSS ALL STAGING TABLES: 14
+------------------------------------------------------------
+DATA CLEANING PIPELINE COMPLETED SUCCESSFULLY WITH ZERO LOSS OF UNIQUE EMPIRICAL DATA.
+------------------------------------------------------------
+============================================================================
+VERIFYING CLEANED STAGING ROW COUNTS (AFTER DEDUPLICATION)
+============================================================================
+
+STAGING_TABLE			CLEANED_COUNT
+------------------------------- -------------
+STG_STATIONS_RAW (Cleaned)		   34
+STG_DAILY_METRICS_RAW (Cleaned) 	 3128
+STG_CUSTOMERS_RAW (Cleaned)		   40
+STG_BATTERIES_RAW (Cleaned)		  100
+STG_SWAPS_RAW (Cleaned) 		  150
+STG_INSPECTIONS_RAW (Cleaned)		  100
+
+6 rows selected.
+
+Task 8 data cleaning completed successfully.
+
+>>> STEP 7: Loading Clean Staging Data into Production 3NF Tables (Task 9)...
+============================================================================
+TASK 9: LOADING CLEAN DATA FROM STAGING INTO PRODUCTION 3NF TABLES
+============================================================================
+
+0 rows deleted.
+
+
+0 rows deleted.
+
+
+0 rows deleted.
+
+
+0 rows deleted.
+
+
+0 rows deleted.
+
+
+0 rows deleted.
+
+
+0 rows deleted.
+
+
+0 rows deleted.
+
+
+0 rows deleted.
+
+
+Commit complete.
+
+1. Loading STATIONS (Parent)...
+
+34 rows created.
+
+2. Loading BATTERY_MODELS (Parent Reference)...
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+3. Loading CUSTOMERS (Parent)...
+
+40 rows created.
+
+4. Loading STATION_DISRUPTIONS (Child of STATIONS)...
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+
+1 row created.
+
+5. Loading STATION_DAILY_METRICS (Child of STATIONS)...
+
+3128 rows created.
+
+6. Loading BATTERIES (Child of BATTERY_MODELS & STATIONS)...
+
+100 rows created.
+
+7. Loading SWAP_TRANSACTIONS (Child of CUSTOMERS, STATIONS, BATTERIES)...
+
+150 rows created.
+
+8. Loading PAYMENTS (Child of SWAP_TRANSACTIONS)...
+
+150 rows created.
+
+9. Loading BATTERY_INSPECTIONS (Child of BATTERIES)...
+
+100 rows created.
+
+
+Commit complete.
+
+============================================================================
+VERIFYING ROW COUNTS ACROSS ALL 9 3NF TABLES (TASK 9 COMPLETE)
+============================================================================
+
+TABLE_NAME		  ROW_COUNT
+------------------------- ---------
+STATIONS			 34
+BATTERY_MODELS			  3
+CUSTOMERS			 40
+STATION_DISRUPTIONS		 67
+STATION_DAILY_METRICS	      3,128
+BATTERIES			100
+SWAP_TRANSACTIONS		150
+PAYMENTS			150
+BATTERY_INSPECTIONS		100
+
+9 rows selected.
+
+Task 9 data migration to 3NF production tables completed successfully.
+
+>>> STEP 8: Running Constraint Violation Test Suite (Task 3)...
+============================================================================
+STARTING TASK 3: CONSTRAINT VIOLATION TEST SUITE
+============================================================================
+>>> TEST 1: PRIMARY KEY VIOLATION (Inserting duplicate PK 'BS007' into STATIONS)
+[TEST PASSED] ORA-00001 caught successfully.
+-> Constraint Name: PK_STATIONS
+-> Oracle Error Message: ORA-00001: unique constraint (FELICIEN_ADMIN.PK_STATIONS) violated on table FELICIEN_ADMIN.STATIONS columns (STATION_ID)
+ORA-03301: (ORA-00001 details) row with column values
+(STATION_ID:'BS007') already exists
+>>> TEST 2: FOREIGN KEY VIOLATION (Inserting swap with non-existent customer)
+[TEST PASSED] ORA-02291 caught successfully.
+-> Constraint Name: FK_SWAPS_CUSTOMERS
+-> Oracle Error Message: ORA-02291: integrity constraint (FELICIEN_ADMIN.FK_SWAPS_CUSTOMERS) violated - parent key not found
+>>> TEST 3: NOT NULL VIOLATION (Inserting NULL vehicle_plate into CUSTOMERS)
+[TEST PASSED] ORA-01400 caught successfully.
+-> Column Name: VEHICLE_PLATE
+-> Oracle Error Message: ORA-01400: cannot insert NULL into ("FELICIEN_ADMIN"."CUSTOMERS"."VEHICLE_PLATE")
+>>> TEST 4: UNIQUE VIOLATION (Inserting duplicate phone into CUSTOMERS)
+[TEST PASSED] ORA-00001 caught successfully.
+-> Constraint Name: UQ_CUSTOMERS_PHONE
+-> Oracle Error Message: ORA-00001: unique constraint (FELICIEN_ADMIN.UQ_CUSTOMERS_PHONE) violated on table FELICIEN_ADMIN.CUSTOMERS columns (CUSTOMER_PHONE)
+ORA-03301: (ORA-00001 details) row with
+column values (CUSTOMER_PHONE:'+250788000001') already exists
+>>> TEST 5: CHECK CONSTRAINT VIOLATION (Inserting invalid district into STATIONS)
+[TEST PASSED] ORA-02290 caught successfully.
+-> Constraint Name: CK_STATIONS_DISTRICT
+-> Oracle Error Message: ORA-02290: check constraint (FELICIEN_ADMIN.CK_STATIONS_DISTRICT) violated
+>>> TEST 6: CHECK CONSTRAINT VIOLATION (Inserting battery with SoC 125% > 100%)
+[TEST PASSED] ORA-02290 caught successfully.
+-> Constraint Name: CK_BATTERIES_SOC
+-> Oracle Error Message: ORA-02290: check constraint (FELICIEN_ADMIN.CK_BATTERIES_SOC) violated
+============================================================================
+VERIFYING ALL CONSTRAINTS ARE ENABLED AND VALIDATED IN ORACLE DATA DICTIONARY
+============================================================================
+
+TABLE_NAME		 CONSTRAINT_NAME		  CONS STATUS	  VALIDATED
+------------------------ -------------------------------- ---- ---------- ------------
+BATTERIES		 CK_BATTERIES_SOC		  C    ENABLED	  VALIDATED
+BATTERIES		 CK_BATTERIES_STATUS		  C    ENABLED	  VALIDATED
+BATTERIES		 CK_BATTERIES_SWAPS		  C    ENABLED	  VALIDATED
+BATTERIES		 NN_BAT_ID			  C    ENABLED	  VALIDATED
+BATTERIES		 NN_BAT_MODEL			  C    ENABLED	  VALIDATED
+BATTERIES		 NN_BAT_SERIAL			  C    ENABLED	  VALIDATED
+BATTERIES		 NN_BAT_SOC			  C    ENABLED	  VALIDATED
+BATTERIES		 NN_BAT_STATUS			  C    ENABLED	  VALIDATED
+BATTERIES		 NN_BAT_SWAPS			  C    ENABLED	  VALIDATED
+BATTERIES		 PK_BATTERIES			  P    ENABLED	  VALIDATED
+BATTERIES		 FK_BATTERIES_MODELS		  R    ENABLED	  VALIDATED
+BATTERIES		 FK_BATTERIES_STATIONS		  R    ENABLED	  VALIDATED
+BATTERIES		 UQ_BATTERIES_SERIAL		  U    ENABLED	  VALIDATED
+BATTERY_INSPECTIONS	 CK_INSPECTIONS_RESULT		  C    ENABLED	  VALIDATED
+BATTERY_INSPECTIONS	 NN_INSP_BAT			  C    ENABLED	  VALIDATED
+BATTERY_INSPECTIONS	 NN_INSP_DATE			  C    ENABLED	  VALIDATED
+BATTERY_INSPECTIONS	 NN_INSP_ID			  C    ENABLED	  VALIDATED
+BATTERY_INSPECTIONS	 NN_INSP_INSPECTOR		  C    ENABLED	  VALIDATED
+BATTERY_INSPECTIONS	 NN_INSP_REMARKS		  C    ENABLED	  VALIDATED
+BATTERY_INSPECTIONS	 NN_INSP_RESULT 		  C    ENABLED	  VALIDATED
+BATTERY_INSPECTIONS	 PK_BATTERY_INSPECTIONS 	  P    ENABLED	  VALIDATED
+BATTERY_INSPECTIONS	 FK_INSPECTIONS_BATTERIES	  R    ENABLED	  VALIDATED
+BATTERY_MODELS		 CK_BATTERY_MODELS_CAPACITY	  C    ENABLED	  VALIDATED
+BATTERY_MODELS		 CK_BATTERY_MODELS_CYCLES	  C    ENABLED	  VALIDATED
+BATTERY_MODELS		 NN_MODELS_CAP			  C    ENABLED	  VALIDATED
+BATTERY_MODELS		 NN_MODELS_CYCLES		  C    ENABLED	  VALIDATED
+BATTERY_MODELS		 NN_MODELS_ID			  C    ENABLED	  VALIDATED
+BATTERY_MODELS		 NN_MODELS_NAME 		  C    ENABLED	  VALIDATED
+BATTERY_MODELS		 NN_MODELS_VOLT 		  C    ENABLED	  VALIDATED
+BATTERY_MODELS		 PK_BATTERY_MODELS		  P    ENABLED	  VALIDATED
+BATTERY_MODELS		 UQ_BATTERY_MODELS_NAME 	  U    ENABLED	  VALIDATED
+CUSTOMERS		 CK_CUSTOMERS_STATUS		  C    ENABLED	  VALIDATED
+CUSTOMERS		 NN_CUST_ID			  C    ENABLED	  VALIDATED
+CUSTOMERS		 NN_CUST_NAME			  C    ENABLED	  VALIDATED
+CUSTOMERS		 NN_CUST_PHONE			  C    ENABLED	  VALIDATED
+CUSTOMERS		 NN_CUST_PLATE			  C    ENABLED	  VALIDATED
+CUSTOMERS		 NN_CUST_REGDATE		  C    ENABLED	  VALIDATED
+CUSTOMERS		 NN_CUST_STATUS 		  C    ENABLED	  VALIDATED
+CUSTOMERS		 PK_CUSTOMERS			  P    ENABLED	  VALIDATED
+CUSTOMERS		 UQ_CUSTOMERS_PHONE		  U    ENABLED	  VALIDATED
+CUSTOMERS		 UQ_CUSTOMERS_PLATE		  U    ENABLED	  VALIDATED
+PAYMENTS		 CK_PAYMENTS_AMOUNT		  C    ENABLED	  VALIDATED
+PAYMENTS		 CK_PAYMENTS_METHOD		  C    ENABLED	  VALIDATED
+PAYMENTS		 CK_PAYMENTS_STATUS		  C    ENABLED	  VALIDATED
+PAYMENTS		 NN_PAY_AMT			  C    ENABLED	  VALIDATED
+PAYMENTS		 NN_PAY_ID			  C    ENABLED	  VALIDATED
+PAYMENTS		 NN_PAY_METHOD			  C    ENABLED	  VALIDATED
+PAYMENTS		 NN_PAY_STATUS			  C    ENABLED	  VALIDATED
+PAYMENTS		 NN_PAY_SWAP			  C    ENABLED	  VALIDATED
+PAYMENTS		 NN_PAY_TIME			  C    ENABLED	  VALIDATED
+PAYMENTS		 PK_PAYMENTS			  P    ENABLED	  VALIDATED
+PAYMENTS		 FK_PAYMENTS_SWAPS		  R    ENABLED	  VALIDATED
+PAYMENTS		 UQ_PAYMENTS_SWAP_ID		  U    ENABLED	  VALIDATED
+STATIONS		 CK_STATIONS_DISTANCE		  C    ENABLED	  VALIDATED
+STATIONS		 CK_STATIONS_DISTRICT		  C    ENABLED	  VALIDATED
+STATIONS		 CK_STATIONS_STATUS		  C    ENABLED	  VALIDATED
+STATIONS		 CK_STATIONS_TOTAL_BAYS 	  C    ENABLED	  VALIDATED
+STATIONS		 CK_STATIONS_VULN		  C    ENABLED	  VALIDATED
+STATIONS		 NN_STATIONS_BAYS		  C    ENABLED	  VALIDATED
+STATIONS		 NN_STATIONS_CODE		  C    ENABLED	  VALIDATED
+STATIONS		 NN_STATIONS_DIST		  C    ENABLED	  VALIDATED
+STATIONS		 NN_STATIONS_DISTRICT		  C    ENABLED	  VALIDATED
+STATIONS		 NN_STATIONS_ID 		  C    ENABLED	  VALIDATED
+STATIONS		 NN_STATIONS_NAME		  C    ENABLED	  VALIDATED
+STATIONS		 NN_STATIONS_STATUS		  C    ENABLED	  VALIDATED
+STATIONS		 NN_STATIONS_VULN		  C    ENABLED	  VALIDATED
+STATIONS		 PK_STATIONS			  P    ENABLED	  VALIDATED
+STATIONS		 UQ_STATIONS_CODE		  U    ENABLED	  VALIDATED
+STATION_DAILY_METRICS	 CK_DAILY_METRICS_BATTERIES	  C    ENABLED	  VALIDATED
+STATION_DAILY_METRICS	 CK_DAILY_METRICS_CUSTOMERS	  C    ENABLED	  VALIDATED
+STATION_DAILY_METRICS	 CK_DAILY_METRICS_SOC		  C    ENABLED	  VALIDATED
+STATION_DAILY_METRICS	 CK_DAILY_METRICS_THROUGHPUT	  C    ENABLED	  VALIDATED
+STATION_DAILY_METRICS	 CK_DAILY_METRICS_TIME		  C    ENABLED	  VALIDATED
+STATION_DAILY_METRICS	 NN_METRICS_CUST		  C    ENABLED	  VALIDATED
+STATION_DAILY_METRICS	 NN_METRICS_DATE		  C    ENABLED	  VALIDATED
+STATION_DAILY_METRICS	 NN_METRICS_ID			  C    ENABLED	  VALIDATED
+STATION_DAILY_METRICS	 NN_METRICS_SOC 		  C    ENABLED	  VALIDATED
+STATION_DAILY_METRICS	 NN_METRICS_STN 		  C    ENABLED	  VALIDATED
+STATION_DAILY_METRICS	 NN_METRICS_TIME		  C    ENABLED	  VALIDATED
+STATION_DAILY_METRICS	 NN_METRICS_TP			  C    ENABLED	  VALIDATED
+STATION_DAILY_METRICS	 NN_METRICS_UB			  C    ENABLED	  VALIDATED
+STATION_DAILY_METRICS	 PK_DAILY_METRICS		  P    ENABLED	  VALIDATED
+STATION_DAILY_METRICS	 FK_DAILY_METRICS_STATIONS	  R    ENABLED	  VALIDATED
+STATION_DAILY_METRICS	 UQ_DAILY_METRICS_STN_DATE	  U    ENABLED	  VALIDATED
+STATION_DISRUPTIONS	 CK_DISRUPTIONS_COUNT		  C    ENABLED	  VALIDATED
+STATION_DISRUPTIONS	 NN_DISR_COUNT			  C    ENABLED	  VALIDATED
+STATION_DISRUPTIONS	 NN_DISR_ID			  C    ENABLED	  VALIDATED
+STATION_DISRUPTIONS	 NN_DISR_MONTH			  C    ENABLED	  VALIDATED
+STATION_DISRUPTIONS	 NN_DISR_STATION		  C    ENABLED	  VALIDATED
+STATION_DISRUPTIONS	 PK_DISRUPTIONS 		  P    ENABLED	  VALIDATED
+STATION_DISRUPTIONS	 FK_DISRUPTIONS_STATIONS	  R    ENABLED	  VALIDATED
+SWAP_TRANSACTIONS	 CK_SWAPS_ENERGY		  C    ENABLED	  VALIDATED
+SWAP_TRANSACTIONS	 CK_SWAPS_SOC_IN		  C    ENABLED	  VALIDATED
+SWAP_TRANSACTIONS	 CK_SWAPS_SOC_OUT		  C    ENABLED	  VALIDATED
+SWAP_TRANSACTIONS	 NN_SWAPS_ATTENDANT		  C    ENABLED	  VALIDATED
+SWAP_TRANSACTIONS	 NN_SWAPS_BATIN 		  C    ENABLED	  VALIDATED
+SWAP_TRANSACTIONS	 NN_SWAPS_BATOUT		  C    ENABLED	  VALIDATED
+
+TABLE_NAME		 CONSTRAINT_NAME		  CONS STATUS	  VALIDATED
+------------------------ -------------------------------- ---- ---------- ------------
+SWAP_TRANSACTIONS	 NN_SWAPS_CUST			  C    ENABLED	  VALIDATED
+SWAP_TRANSACTIONS	 NN_SWAPS_ENERGY		  C    ENABLED	  VALIDATED
+SWAP_TRANSACTIONS	 NN_SWAPS_ID			  C    ENABLED	  VALIDATED
+SWAP_TRANSACTIONS	 NN_SWAPS_SOCIN 		  C    ENABLED	  VALIDATED
+SWAP_TRANSACTIONS	 NN_SWAPS_SOCOUT		  C    ENABLED	  VALIDATED
+SWAP_TRANSACTIONS	 NN_SWAPS_STN			  C    ENABLED	  VALIDATED
+SWAP_TRANSACTIONS	 NN_SWAPS_TIME			  C    ENABLED	  VALIDATED
+SWAP_TRANSACTIONS	 PK_SWAP_TRANSACTIONS		  P    ENABLED	  VALIDATED
+SWAP_TRANSACTIONS	 FK_SWAPS_BATIN 		  R    ENABLED	  VALIDATED
+SWAP_TRANSACTIONS	 FK_SWAPS_BATOUT		  R    ENABLED	  VALIDATED
+SWAP_TRANSACTIONS	 FK_SWAPS_CUSTOMERS		  R    ENABLED	  VALIDATED
+SWAP_TRANSACTIONS	 FK_SWAPS_STATIONS		  R    ENABLED	  VALIDATED
+
+109 rows selected.
+
+Task 3 constraint testing completed successfully.
+
+>>> STEP 9: Running Referential Integrity Cascade Test Suite (Task 4)...
+============================================================================
+STARTING TASK 4: REFERENTIAL INTEGRITY AND CASCADE TEST SUITE
+============================================================================
+>>> DEMONSTRATION 1: ON DELETE CASCADE (fk_daily_metrics_stations)
+-> Step 1: Created parent station STN_CAS_01 and child metric row.
+-> Child count before parent deletion: 1
+-> Step 2: Executed: DELETE FROM STATIONS WHERE station_id = 'STN_CAS_01';
+-> Child count after parent deletion:  0
+[TEST PASSED] ON DELETE CASCADE successfully propagated to child rows.
+>>> DEMONSTRATION 2: ON DELETE SET NULL (fk_batteries_stations)
+-> Step 1: Created parent station STN_SETNULL_01 and assigned battery BAT_TEST_NULL.
+-> Battery assigned station before deletion: STN_SETNULL_01
+-> Step 2: Executed: DELETE FROM STATIONS WHERE station_id = 'STN_SETNULL_01';
+-> Battery assigned station after deletion:  NULL (Pack retained in transit/inventory)
+[TEST PASSED] ON DELETE SET NULL successfully set child FK to NULL.
+>>> DEMONSTRATION 3: NO ACTION / RESTRICT (fk_swaps_customers)
+-> Attempting: DELETE FROM CUSTOMERS WHERE customer_id = 'CUST_1001';
+[TEST PASSED] ORA-02292 raised successfully (Delete blocked by NO ACTION).
+-> Child transaction history protected from accidental purge.
+-> Oracle Error Message: ORA-02292: integrity constraint (FELICIEN_ADMIN.FK_SWAPS_CUSTOMERS) violated - child record found
+============================================================================
+Task 4 referential action demonstration completed successfully.
+============================================================================
+
+>>> STEP 10: Running Comprehensive Data Validation Audit (Task 10)...
+============================================================================
+STARTING TASK 10: DATABASE VALIDATION AND INTEGRITY SUITE
+============================================================================
+>>> 1. ROW COUNT AUDIT: STAGING VS 3NF PRODUCTION TABLES
+Explanation: Differences between Raw Staging and 3NF reflect the 14 duplicate
+records intentionally loaded in Task 7 and eliminated during Task 8 cleaning.
+
+ENTITY_NAME		  RAW_STAGING_ROWS TARGET_3NF_ROWS VARIANCE_DUPLICATES STATUS
+------------------------- ---------------- --------------- ------------------- ---------------
+STATIONS				34		34		     0 VALIDATED (OK)
+STATION_DAILY_METRICS		     3,128	     3,128		     0 VALIDATED (OK)
+CUSTOMERS				40		40		     0 VALIDATED (OK)
+BATTERIES			       100	       100		     0 VALIDATED (OK)
+SWAP_TRANSACTIONS		       150	       150		     0 VALIDATED (OK)
+PAYMENTS			       150	       150		     0 VALIDATED (OK)
+BATTERY_INSPECTIONS		       100	       100		     0 VALIDATED (OK)
+
+7 rows selected.
+
+>>> 2. ORPHAN RECORD AUDIT (Expecting 0 orphan rows across all relationships)
+
+FK_RELATIONSHIP 			      ORPHAN_COUNT INTEGRITY_STATUS
+--------------------------------------------- ------------ --------------------
+fk_daily_metrics_stations (METRICS -> STATION		 0 NO ORPHANS (PASS)
+S)
+
+fk_disruptions_stations (DISRUPTIONS -> STATI		 0 NO ORPHANS (PASS)
+ONS)
+
+fk_batteries_models (BATTERIES -> MODELS)		 0 NO ORPHANS (PASS)
+fk_batteries_stations (BATTERIES -> STATIONS)		 0 NO ORPHANS (PASS)
+fk_swaps_customers (SWAPS -> CUSTOMERS) 		 0 NO ORPHANS (PASS)
+fk_swaps_stations (SWAPS -> STATIONS)			 0 NO ORPHANS (PASS)
+fk_swaps_batin (SWAPS -> BATTERIES_IN)			 0 NO ORPHANS (PASS)
+fk_swaps_batout (SWAPS -> BATTERIES_OUT)		 0 NO ORPHANS (PASS)
+fk_payments_swaps (PAYMENTS -> SWAPS)			 0 NO ORPHANS (PASS)
+fk_inspections_batteries (INSPECTIONS -> BATT		 0 NO ORPHANS (PASS)
+ERIES)
+
+
+10 rows selected.
+
+>>> 3. CONSTRAINT INTEGRITY AUDIT (Checking for any DISABLED or NOVALIDATE constraints)
+
+STATUS		VALIDATED    TOTAL_CONSTRAINTS
+--------------- ------------ -----------------
+ENABLED 	VALIDATED		   109
+
+1 row selected.
+
+>>> 4. SYLLABUS VOLUME COMPLIANCE (Checking if tables meet >= 100-500+ rows)
+
+TABLE_NAME		  CURRENT_ROWS SYLLABUS_THRESHOLD	 COMPLIANCE_RESULT
+------------------------- ------------ ------------------------- --------------------
+STATION_DAILY_METRICS		 3,128 500+ rows required	 EXCEEDS (3,128 rows)
+SWAP_TRANSACTIONS		   150 100-500+ rows required	 MEETS (150 rows)
+PAYMENTS			   150 100-500+ rows required	 MEETS (150 rows)
+BATTERIES			   100 100-500+ rows required	 MEETS (100 rows)
+BATTERY_INSPECTIONS		   100 100-500+ rows required	 MEETS (100 rows)
+STATIONS			    34 Empirical Station Master  EXACT EMPIRICAL (34)
+
+6 rows selected.
+
+============================================================================
+Task 10 database validation completed successfully. All audits PASSED.
+============================================================================
+
+>>> STEP 11: Running Advanced Analytical Business Queries...
+============================================================================
+1. COMPLEX MULTI-TABLE JOINS (6 TABLES)
+Audit Trail: Linking Swaps, Drivers, Stations, Battery Packs, Models & Payments
+============================================================================
+
+SWAP_ID 	   CUSTOMER_NAME	VEHICLE_PLAT STATION_NAME	       BATTERY_MODEL   ENERGY_CONSUMED_KWH AMOUNT_RWF PAYMENT_METHOD
+------------------ -------------------- ------------ ------------------------- --------------- ------------------- ---------- --------------
+SWP_2023_00081	   EV Driver 1002	RAC 102C     VoltSwap Car Station BS12 VoltCar-85kWh		     72.25     15,173 AIRTEL_MONEY
+						     6
+
+SWP_2023_00137	   EV Driver 1018	RAE 118C     VoltSwap Car Station BS01 VoltCar-60kWh		     28.00	5,880 CASH
+						     1
+
+SWP_2023_00053	   EV Driver 1014	RAA 114C     VoltSwap Car Station BS19 VoltCar-60kWh		     45.00	9,450 CASH
+						     9
+
+SWP_2023_00025	   EV Driver 1026	RAF 126C     VoltSwap Car Station BS25 VoltCar-40kWh		     32.00	6,720 MTN_MOMO
+						     3
+
+SWP_2023_00109	   EV Driver 1030	RAC 130C     VoltSwap Car Station BS08 VoltCar-40kWh		     32.00	6,720 MTN_MOMO
+						     6
+
+SWP_2023_00022	   EV Driver 1023	RAC 123C     VoltSwap Car Station BS22 VoltCar-40kWh		     34.00	7,140 CARD
+						     9
+
+SWP_2023_00106	   EV Driver 1027	RAG 127C     VoltSwap Car Station BS06 VoltCar-40kWh		     32.00	6,720 CARD
+						     0
+
+SWP_2023_00078	   EV Driver 1039	RAE 139C     VoltSwap Car Station BS10 VoltCar-85kWh		     42.00	8,820 MTN_MOMO
+						     2
+
+SWP_2023_00050	   EV Driver 1011	RAE 111C     VoltSwap Car Station BS14 VoltCar-60kWh		     45.00	9,450 AIRTEL_MONEY
+						     2
+
+SWP_2023_00133	   EV Driver 1014	RAA 114C     VoltSwap Car Station BS28 VoltCar-40kWh		     30.00	6,300 MTN_MOMO
+						     4
+
+
+10 rows selected.
+
+============================================================================
+2. SUMMARY AGGREGATIONS WITH GROUP BY AND ROLLUP
+Financial and Telemetry Aggregation by District and Station Code
+============================================================================
+
+DISTRICT	STATION_CODE TOTAL_COMPLETED_SWAPS TOTAL_REVENUE_RWF AVG_ENERGY_PER_SWAP
+--------------- ------------ --------------------- ----------------- -------------------
+Gasabo		BS011				 5	      36,120		    34.4
+Gasabo		BS060				 5	      36,330		    34.6
+Gasabo		BS086				 5	      36,540		    34.8
+Gasabo		BS102				 5	      35,280		    33.6
+Gasabo		BS126				 5	      40,793		    38.9
+Gasabo		BS142				 4	      36,383		    43.3
+Gasabo		BS199				 4	      36,750		    43.8
+Gasabo		BS229				 4	      36,488		    43.4
+Gasabo		BS253				 4	      35,648		    42.4
+Gasabo		BS268				 4	      36,225		    43.1
+Gasabo		BS284				 4	      35,175		    41.9
+Gasabo		ALL STATIONS			49	     401,730		    39.0
+Kicukiro	BS016				 5	      35,490		    33.8
+Kicukiro	BS061				 5	      35,910		    34.2
+Kicukiro	BS087				 5	      36,120		    34.4
+Kicukiro	BS105				 5	      34,860		    33.2
+Kicukiro	BS128				 5	      43,523		    41.5
+Kicukiro	BS151				 4	      35,490		    42.3
+Kicukiro	BS218				 4	      38,010		    45.3
+Kicukiro	BS233				 4	      36,068		    42.9
+Kicukiro	BS259				 4	      37,538		    44.7
+Kicukiro	BS270				 4	      36,225		    43.1
+Kicukiro	BS289				 4	      29,820		    35.5
+Kicukiro	ALL STATIONS			49	     399,053		    38.8
+Nyarugenge	BS007				 4	      29,400		    35.0
+Nyarugenge	BS059				 5	      35,070		    33.4
+Nyarugenge	BS084				 5	      37,170		    35.4
+Nyarugenge	BS097				 5	      35,700		    34.0
+Nyarugenge	BS121				 5	      41,213		    39.3
+Nyarugenge	BS137				 4	      33,653		    40.1
+Nyarugenge	BS162				 4	      36,750		    43.8
+Nyarugenge	BS221				 4	      37,380		    44.5
+Nyarugenge	BS247				 4	      36,068		    42.9
+Nyarugenge	BS264				 4	      36,645		    43.6
+Nyarugenge	BS279				 4	      35,805		    42.6
+Nyarugenge	BS290				 4	      29,400		    35.0
+Nyarugenge	ALL STATIONS			52	     424,253		    38.9
+ALL DISTRICTS	ALL STATIONS		       150	   1,225,035		    38.9
+
+38 rows selected.
+
+============================================================================
+3. ADVANCED ANALYTICAL SUBQUERIES
+3A. Stations whose average daily throughput exceeds the citywide average
+============================================================================
+
+STATION_ID   STATION_NAME		  STATION_AVG_THROUGHPUT CITYWIDE_AVG_THROUGHPUT
+------------ ---------------------------- ---------------------- -----------------------
+BS199	     VoltSwap Car Station BS199 		   106.0		    46.2
+BS233	     VoltSwap Car Station BS233 		   104.5		    46.2
+BS259	     VoltSwap Car Station BS259 		    98.4		    46.2
+BS126	     VoltSwap Car Station BS126 		    78.4		    46.2
+BS253	     VoltSwap Car Station BS253 		    77.8		    46.2
+BS162	     VoltSwap Car Station BS162 		    76.8		    46.2
+BS061	     VoltSwap Car Station BS061 		    72.2		    46.2
+BS218	     VoltSwap Car Station BS218 		    72.0		    46.2
+
+8 rows selected.
+
+============================================================================
+3B. Correlated Subquery: High-volume stations with logged outage disruptions
+============================================================================
+
+STATION_ID   STATION_NAME		  DISTRICT	  VULNERABILITY_SCORE TOTAL_OUTAGES
+------------ ---------------------------- --------------- ------------------- -------------
+BS097	     VoltSwap Car Station BS097   Nyarugenge			1.574		 35
+BS268	     VoltSwap Car Station BS268   Gasabo			  .55		 25
+BS221	     VoltSwap Car Station BS221   Nyarugenge			  .55		 24
+BS162	     VoltSwap Car Station BS162   Nyarugenge			  .55		 19
+BS128	     VoltSwap Car Station BS128   Kicukiro			 .738		 17
+BS259	     VoltSwap Car Station BS259   Kicukiro			  .55		 17
+BS233	     VoltSwap Car Station BS233   Kicukiro			  .55		 15
+BS270	     VoltSwap Car Station BS270   Kicukiro			  .55		 12
+BS247	     VoltSwap Car Station BS247   Nyarugenge			  .55		 12
+BS007	     VoltSwap Car Station BS007   Nyarugenge			 .575		 10
+BS121	     VoltSwap Car Station BS121   Nyarugenge			 .904		 10
+BS105	     VoltSwap Car Station BS105   Kicukiro			 .774		 10
+BS084	     VoltSwap Car Station BS084   Nyarugenge			 .843		  9
+BS011	     VoltSwap Car Station BS011   Gasabo			 .912		  8
+
+14 rows selected.
+
+============================================================================
+4. VIEW VERIFICATION QUERIES (TASK 6 DELIVERABLE)
+4A. Querying Reporting View: vw_swap_detailed_report
+============================================================================
+
+SWAP_ID 	   CUSTOMER_NAME	VEHICLE_PLAT STATION_NAME		  BATTERY_MODEL   ENERGY_CONSUMED_KWH AMOUNT_RWF PAYMENT_METHOD PAYMENT_STATUS
+------------------ -------------------- ------------ ---------------------------- --------------- ------------------- ---------- -------------- --------------------
+SWP_2023_00040	   EV Driver 1001	RAB 101C     VoltSwap Car Station BS084   VoltCar-60kWh 		34.00	   7,140 CARD		COMPLETED
+SWP_2023_00080	   EV Driver 1001	RAB 101C     VoltSwap Car Station BS121   VoltCar-85kWh 		72.25	  15,173 AIRTEL_MONEY	COMPLETED
+SWP_2023_00120	   EV Driver 1001	RAB 101C     VoltSwap Car Station BS162   VoltCar-40kWh 		34.00	   7,140 MTN_MOMO	COMPLETED
+SWP_2023_00001	   EV Driver 1002	RAC 102C     VoltSwap Car Station BS011   VoltCar-40kWh 		34.00	   7,140 MTN_MOMO	COMPLETED
+SWP_2023_00041	   EV Driver 1002	RAC 102C     VoltSwap Car Station BS086   VoltCar-60kWh 		34.00	   7,140 CASH		COMPLETED
+SWP_2023_00081	   EV Driver 1002	RAC 102C     VoltSwap Car Station BS126   VoltCar-85kWh 		72.25	  15,173 AIRTEL_MONEY	COMPLETED
+
+6 rows selected.
+
+============================================================================
+4B. Querying Summary View: vw_station_monthly_summary
+============================================================================
+
+STATION_ID   STATION_NAME		  OPERATI TOTAL_SWAPS_COMPLETED AVG_DAILY_THROUGHPUT MEAN_SWAP_DURATION_MIN TOTAL_MONTHLY_DISRUPTIONS
+------------ ---------------------------- ------- --------------------- -------------------- ---------------------- -------------------------
+BS233	     VoltSwap Car Station BS233   2023-10		   3702 	       119.4		       1.25			    8
+BS199	     VoltSwap Car Station BS199   2023-10		   3616 	       116.6		       1.27			    1
+BS259	     VoltSwap Car Station BS259   2023-10		   3324 	       107.2		       1.29			    4
+BS199	     VoltSwap Car Station BS199   2023-11		   3126 	       104.2		       1.27			    2
+BS259	     VoltSwap Car Station BS259   2023-12		   3066 		98.9		       1.29			   10
+BS233	     VoltSwap Car Station BS233   2023-12		   3034 		97.9		       1.25			    2
+BS199	     VoltSwap Car Station BS199   2023-12		   3012 		97.2		       1.27			    1
+BS162	     VoltSwap Car Station BS162   2023-10		   2896 		93.4		       1.29			    9
+
+8 rows selected.
+
+============================================================================
+4C. Querying Protected View: vw_active_ev_cars (WITH CHECK OPTION)
+============================================================================
+
+CUSTOMER_ID	     CUSTOMER_NAME	  CUSTOMER_PHONE	    VEHICLE_PLAT ACCOUNT_STATUS
+-------------------- -------------------- ------------------------- ------------ --------------------
+CUST_1001	     EV Driver 1001	  +250788000001 	    RAB 101C	 ACTIVE
+CUST_1002	     EV Driver 1002	  +250788000002 	    RAC 102C	 ACTIVE
+CUST_1003	     EV Driver 1003	  +250788000003 	    RAD 103C	 ACTIVE
+CUST_1004	     EV Driver 1004	  +250788000004 	    RAE 104C	 ACTIVE
+CUST_1005	     EV Driver 1005	  +250788000005 	    RAF 105C	 ACTIVE
+CUST_1006	     EV Driver 1006	  +250788000006 	    RAG 106C	 ACTIVE
+
+6 rows selected.
+
+============================================================================
+4D. Querying Bonus Read-Only View: vw_public_station_telemetry
+============================================================================
+
+STATION_CODE STATION_NAME		  DISTRICT	  TOTAL_BAYS VULNERABILITY_SCORE STATION_STATUS
+------------ ---------------------------- --------------- ---------- ------------------- --------------------
+BS007	     VoltSwap Car Station BS007   Nyarugenge		   8		    .575 ACTIVE
+BS011	     VoltSwap Car Station BS011   Gasabo		   6		    .912 ACTIVE
+BS016	     VoltSwap Car Station BS016   Kicukiro		   7		    .971 ACTIVE
+BS059	     VoltSwap Car Station BS059   Nyarugenge		   9		    .538 ACTIVE
+BS060	     VoltSwap Car Station BS060   Gasabo		   5		     .67 ACTIVE
+BS061	     VoltSwap Car Station BS061   Kicukiro		  10		    .303 ACTIVE
+
+6 rows selected.
+
+Analytical query executions completed successfully.
+
+>>> STEP 12: Compiling Stored Functions (Phase V)...
+
+Function created.
+
+
+Function created.
+
+
+Function created.
+
+
+>>> STEP 13: Compiling Stored Procedures (Phase V)...
+
+Procedure created.
+
+
+Procedure created.
+
+
+Procedure created.
+
+
+>>> STEP 14: Compiling Package Specification (Phase V)...
+
+Package created.
+
+
+>>> STEP 15: Compiling Package Body (Phase V)...
+
+Package body created.
+
+
+>>> STEP 16: Creating Audit Tables and Autonomous Logging (Phase VI)...
+Creating Table: AUDIT_LOG...
+
+Table dropped.
+
+
+Table created.
+
+
+Index created.
+
+
+Index created.
+
+
+Procedure created.
+
+Audit log table and autonomous logger created.
+
+>>> STEP 17: Creating Business Enforcement & Security Triggers (Phase VI)...
+
+Trigger created.
+
+
+Trigger created.
+
+
+Trigger created.
+
+All triggers created successfully.
+
+>>> STEP 18: Running End-to-End Test Success Cases...
+============================================================================
+TEST 1: FUNCTION calculate_swap_fee (EV CAR HIGH-CAPACITY PACKS)
+============================================================================
+Fee Private Car (0% discount):	     11200 RWF (Expected: ~11,200)
+Fee Commercial Taxi (10% disc):       10080 RWF (Expected: ~10,080)
+Fee Corporate Fleet (15% disc):      9520 RWF (Expected: ~9,520)
+
+PL/SQL procedure successfully completed.
+
+
+============================================================================
+TEST 2: FUNCTION check_station_availability (DRIVE-IN BAY STOCK)
+============================================================================
+Available Ready Car Packs at BS007 for MOD_01: 1
+
+PL/SQL procedure successfully completed.
+
+
+============================================================================
+TEST 3: PROCEDURE register_new_customer (ELECTRIC CAR ONBOARDING)
+============================================================================
+Successfully registered EV driver: CUST_1041
+
+PL/SQL procedure successfully completed.
+
+
+============================================================================
+TEST 4: PROCEDURE process_battery_swap (ATOMIC CAR SWAP TRANSACTION)
+============================================================================
+Car Swap Successfully Executed: SWP_2023_00151 | Fee: 11200 RWF
+
+PL/SQL procedure successfully completed.
+
+
+============================================================================
+TEST 5: PACKAGE PKG_VOLTSWAP_OPS ROUTINES
+============================================================================
+================================================================
+VOLTSWAP DAILY STATION RECONCILIATION REPORT
+Station: VoltSwap Car Station BS007 (BS007)
+Date:	 2026-12-02
+================================================================
+Tx 1 | Swap: SWP_2023_00151 | Customer: CUST_1001 | Energy: 32 kWh | Billed: 11200 RWF
+----------------------------------------------------------------
+Summary Totals:
+Total Swaps Completed: 1
+Total Energy Dispensed:32 kWh
+Total Revenue Settled:	     11,200 RWF
+================================================================
+Overall Network Health Index: 67%
+Station JSON Telemetry: {"station_id":"BS007","station_name":"VoltSwap Car Station
+BS007","district":"Nyarugenge","total_swaps":5,"energy_kwh":172,"revenue_rwf":40600,"charged_ready":1}
+
+PL/SQL procedure successfully completed.
+
+
+>>> STEP 19: Running Security and Exception Error Cases...
+============================================================================
+ERROR TEST 1: ISSUING UNINSPECTED / DEGRADED BATTERY (TRIGGER 1)
+============================================================================
+EXPECTED SUCCESS: Trigger caught violation -> ORA-20050: INTEGRITY VIOLATION: Battery BAT_0010 is not certified CHARGED (Status: PENDING_INSPECTION). Swap blocked.
+ORA-06512: at
+"FELICIEN_ADMIN.TRG_PREVENT_UNINSPECTED_SWAP", line 18
+ORA-04088: error during execution of trigger 'FELICIEN_ADMIN.TRG_PREVENT_UNINSPECTED_SWAP'
+
+PL/SQL procedure successfully completed.
+
+
+============================================================================
+ERROR TEST 2: ISSUING BATTERY WITH INSUFFICIENT CHARGE (<90%) (TRIGGER 1)
+============================================================================
+EXPECTED SUCCESS: Trigger caught charge violation -> ORA-20051: SAFETY VIOLATION: Battery BAT_0010 charge (75%) is below the minimum 90% safety threshold.
+ORA-06512: at
+"FELICIEN_ADMIN.TRG_PREVENT_UNINSPECTED_SWAP", line 29
+ORA-04088: error during execution of trigger 'FELICIEN_ADMIN.TRG_PREVENT_UNINSPECTED_SWAP'
+
+PL/SQL procedure successfully completed.
+
+
+============================================================================
+ERROR TEST 3: TAMPERING WITH COMPLETED PAYMENT RECORD (TRIGGER 2)
+============================================================================
+EXPECTED SUCCESS: Payment lock trigger caught tampering -> ORA-20060: FINANCIAL INTEGRITY RULE: Completed payment PAY_2023_00115 is locked. Tampering or deletion of settled records
+is strictly prohibited.
+ORA-06512: at "FELICIEN_ADMIN.TRG_RESTRICT_PAYMENT_MUTATION", line 11
+ORA-04088: error during execution of trigger
+'FELICIEN_ADMIN.TRG_RESTRICT_PAYMENT_MUTATION'
+
+PL/SQL procedure successfully completed.
+
+
+============================================================================
+ERROR TEST 4: INVALID RWANDAN PHONE FORMAT ON ONBOARDING
+============================================================================
+EXPECTED SUCCESS: Validation rejected invalid phone -> ORA-20030: Invalid Rwandan phone format. Must begin with +2507 or 07.
+
+PL/SQL procedure successfully completed.
+
+
+============================================================================
+ERROR TEST 5: VERIFY SECURITY AUDIT TRAIL
+============================================================================
+
+    LOG_ID LOG_TIMESTAMP							       DB_USER						  ACTION_TYPE
+---------- --------------------------------------------------------------------------- -------------------------------------------------- ------------------------------
+TARGET_TABLE					   SECURITY_LEVEL
+-------------------------------------------------- --------------------
+DETAILS
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+	 3 02-DEC-26 10.53.17.263349						       FELICIEN_ADMIN					  UNAUTHORIZED_UPDATE
+PAYMENTS					   CRITICAL
+User attempted mutation on settled payment of 5880 RWF (Method: MTN_MOMO)
+
+	 2 02-DEC-26 10.53.17.255215						       FELICIEN_ADMIN					  DENIED_SWAP_ATTEMPT
+SWAP_TRANSACTIONS				   WARNING
+Battery BAT_0010 has insufficient charge: 75%
+
+	 1 02-DEC-26 10.53.17.236861						       FELICIEN_ADMIN					  DENIED_SWAP_ATTEMPT
+SWAP_TRANSACTIONS				   VIOLATION
+Attempted to issue uncertified battery BAT_0010 with status PENDING_INSPECTION
+
+
+3 rows selected.
+
+
+============================================================================
+ALL 19 STEPS COMPLETED SUCCESSFULLY! VOLTSWAP DATABASE IS 100% OPERATIONAL.
+============================================================================

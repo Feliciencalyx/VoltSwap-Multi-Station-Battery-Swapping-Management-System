@@ -83,7 +83,17 @@ An interactive **Python Streamlit Console** connecting live to the Oracle PDB vi
 
 ---
 
-## 7. How to Run the Entire Database Suite
+## 7. Repository Architecture & Execution Guide
+
+### Directory Structure
+* `docs/design/` – Phase II & IV Normalization (`normalization.md`), Data Dictionary (`data_dictionary.md`), and ERD Guide (`erd_guide.md`).
+* `database/setup/` – Phase III PDB (`b_197_felicien_voltswap_db`), admin user (`felicien_admin`), tablespaces (`voltswap_data`, `voltswap_idx`, `voltswap_temp`), and archive logs.
+* `database/ddl/` – Phase IV physical DDL (`01_create_tables.sql`, `02_constraints.sql`, `03_indexes.sql`, `04_views.sql`).
+* `database/dml/` – Phase IV staging load (`05_staging_load.sql`), cleaning pipeline (`06_clean.sql`), and parent-first 3NF migration (`07_load_tables.sql`).
+* `database/tests/` – Constraint violations (`08_constraint_tests.sql`), referential cascades (`09_cascade_tests.sql`), row/orphan validation (`10_validation.sql`), plus PL/SQL success & security tests.
+* `queries/` – Multi-table joins, `ROLLUP` aggregations, subqueries, and view verification (`test_queries.sql`).
+* `database/plsql/` & `database/audit/` – Phase V & VI stored functions, procedures, `PKG_VOLTSWAP_OPS` package, `AUDIT_LOG`, and triggers.
+* `screenshots/` – Database execution proof logs and verification screenshots showing PDB `b_197_felicien_voltswap_db`.
 
 ### Step 1: Run Database Setup (as SYSDBA)
 ```sql
@@ -94,7 +104,7 @@ An interactive **Python Streamlit Console** connecting live to the Oracle PDB vi
 @database/setup/05_verify.sql;
 ```
 
-### Step 2: Deploy Schema, EMBSCS Data & PL/SQL Suite
+### Step 2: Deploy Schema, EMBSCS Data, Validation Tests & PL/SQL Suite
 Connect as `felicien_admin@b_197_felicien_voltswap_db`:
 ```sql
 CONNECT felicien_admin/felicien@localhost:1521/b_197_felicien_voltswap_db;

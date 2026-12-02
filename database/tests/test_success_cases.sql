@@ -81,10 +81,11 @@ BEGIN
       AND current_soc_pct >= 90
       AND ROWNUM = 1;
 
-    -- Pick a battery currently in use or pending inspection to return
+    -- Pick a battery currently in use or pending inspection to return (depleted SoC < 90)
     SELECT battery_id INTO v_bat_in
     FROM BATTERIES
     WHERE battery_id != v_bat_out
+      AND current_soc_pct < 90
       AND ROWNUM = 1;
 
     process_battery_swap(

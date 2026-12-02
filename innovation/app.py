@@ -131,8 +131,8 @@ elif nav_choice == "⚡ Attendant Swap Terminal":
             soc_in = st.slider("Returned Battery SoC (%)", min_value=5, max_value=30, value=14)
 
         with col_b:
-            mod_req = st.selectbox("Battery Model Required", ["VoltCore-48V (3.2 kWh)", "VoltMax-60V (4.5 kWh)", "VoltPro-72V (5.8 kWh)"])
-            bat_out = st.selectbox("Select Allocated Charged Pack (SoC >= 90%)", ["BAT-0001 (95%)", "BAT-0002 (96%)", "BAT-0005 (98%)"])
+            mod_req = st.selectbox("Battery Model Required", ["VoltCar-40kWh (400V)", "VoltCar-60kWh (400V)", "VoltCar-85kWh (800V)"])
+            bat_out = st.selectbox("Select Allocated Charged Pack (SoC >= 90%)", ["BAT_0001 (95%)", "BAT_0002 (95%)", "BAT_0004 (95%)"])
             pay_method = st.selectbox("Payment Channel", ["MTN_MOMO", "AIRTEL_MONEY", "CASH", "CARD"])
             attendant = st.text_input("Attendant Name", value=f"Attendant_{selected_stn}")
 
@@ -149,8 +149,8 @@ elif nav_choice == "⚡ Attendant Swap Terminal":
                 "New_State_In": "PENDING_INSPECTION",
                 "Battery_Out": bat_out.split()[0],
                 "New_State_Out": "IN_USE",
-                "Energy_Dispensed": "2.59 kWh",
-                "Fee_Billed": "2,331 RWF",
+                "Energy_Dispensed": "32.0 kWh",
+                "Fee_Billed": "11,200 RWF",
                 "Payment_Status": "COMPLETED",
                 "Trigger_Guard": "PASSED (TRG_PREVENT_UNINSPECTED_SWAP verified)"
             })

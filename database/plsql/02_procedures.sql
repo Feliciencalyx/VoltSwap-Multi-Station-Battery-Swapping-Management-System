@@ -80,15 +80,15 @@ BEGIN
         v_net_energy_kwh := 0.50; -- Minimum nominal energy charge
     END IF;
 
-    o_fee_amount := calculate_swap_fee(v_bat_in_soc, v_bat_out_soc, v_bat_out_model, 'STANDARD');
+    o_fee_amount := calculate_swap_fee(v_bat_in_soc, v_bat_out_soc, v_bat_out_model, 'PRIVATE_CAR');
 
     -- 5. Generate Transaction Identifiers
-    SELECT NVL(MAX(TO_NUMBER(SUBSTR(swap_id, 5))), 10000) + 1
+    SELECT NVL(MAX(TO_NUMBER(REGEXP_SUBSTR(swap_id, '[0-9]+$'))), 10000) + 1
     INTO v_seq_num
     FROM SWAP_TRANSACTIONS;
 
-    v_new_swap_id := 'SWP_' || TO_CHAR(v_seq_num);
-    v_new_pay_id  := 'PAY_' || TO_CHAR(v_seq_num);
+    v_new_swap_id := 'SWP_2023_' || LPAD(TO_CHAR(v_seq_num), 5, '0');
+    v_new_pay_id  := 'PAY_2023_' || LPAD(TO_CHAR(v_seq_num), 5, '0');
 
     -- 6. Insert SWAP_TRANSACTION
     INSERT INTO SWAP_TRANSACTIONS (
@@ -179,11 +179,11 @@ IS
     v_new_insp_id VARCHAR2(25);
     v_new_status  VARCHAR2(25);
 BEGIN
-    SELECT NVL(MAX(TO_NUMBER(SUBSTR(inspection_id, 5))), 10000) + 1
+    SELECT NVL(MAX(TO_NUMBER(REGEXP_SUBSTR(inspection_id, '[0-9]+$'))), 10000) + 1
     INTO v_seq_num
     FROM BATTERY_INSPECTIONS;
 
-    v_new_insp_id := 'INS_' || TO_CHAR(v_seq_num);
+    v_new_insp_id := 'INSP_2023_' || LPAD(TO_CHAR(v_seq_num), 5, '0');
 
     INSERT INTO BATTERY_INSPECTIONS (
         inspection_id, battery_id, inspector_name, inspection_date, physical_result, remarks

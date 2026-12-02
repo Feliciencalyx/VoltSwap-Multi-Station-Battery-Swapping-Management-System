@@ -1,83 +1,112 @@
-# Logical Entity-Relationship Diagram (ERD) Specification: EMBSCS Integrated
+# Phase IV Entity Relationship Diagram (ERD) Specification: Crow's-Foot & Referential Actions
 
 **Course:** INSY 8311 – Database Development with PL/SQL  
-**Student:** NSHIMYUMUKIZA Felicien (ID: 20251SEN197)  
-**Deliverable:** `docs/design/erd.png` (Crow's-Foot Notation)  
+**Instructor:** Eric Maniraguha  
+**Student Name:** NSHIMYUMUKIZA Felicien (ID: 20251SEN197)  
+**Deliverable:** `docs/design/erd.png` (Task 1 – Final Oracle ERD)  
 
 ---
 
-## 1. Relational Architecture Diagram
+## 1. Physical Relational ERD (Crow's-Foot Notation)
 
 ```
-       +-----------------------+              1:N
-       |  STATION_DISRUPTIONS  |<-----------------------------+
-       +-----------------------+                              |
-       | PK disruption_id      |                              |
-       | FK station_id         |                              |
-       |    outage_count       |                              |
-       +-----------------------+                              |
-                                                              |
-       +-----------------------+              1:N             |
-       | STATION_DAILY_METRICS |<-----------------------------+
-       +-----------------------+                              |
-       | PK metric_id          |                              |
-       | FK station_id         |                              |
-       |    operation_date     |                              |
-       |    swap_throughput    |                              |
-       |    unique_batteries   |                              |
-       +-----------------------+                              |
-                                                              |
- +------------------+           1:N           +---------------+-----+           1:N           +---------------------+
- |    CUSTOMERS     |------------------------<|  SWAP_TRANSACTIONS  |>------------------------|      STATIONS       |
- +------------------+                         +---------------------+                         +---------------------+
- | PK  customer_id  |                         | PK  swap_id         |                         | PK  station_id      |
- |     customer_name|                         | FK  customer_id     |                         |     station_name    |
- |     customer_phone                         | FK  station_id      |                         |     district        |
- |     vehicle_plate|                         | FK  battery_in_id   |                         |     total_bays      |
- +------------------+                         | FK  battery_out_id  |                         |     vulnerability   |
-                                              +---------------------+                         +---------------------+
-                                                         | 1:1                                           |
-                                                         v                                               | 1:N (stocks)
-                                              +---------------------+                                    v
-                                              |      PAYMENTS       |                         +---------------------+
-                                              +---------------------+                         |      BATTERIES      |
-                                              | PK  payment_id      |                         +---------------------+
-                                              | FK  swap_id         |                         | PK  battery_id      |
-                                              |     amount_rwf      |                         |     serial_number   |
-                                              |     payment_method  |                         | FK  model_id        |
-                                              +---------------------+                         | FK  current_station |
-                                                                                              |     current_soc_pct |
-                                                                                              +---------------------+
-                                                                                                 ^             |
-                                                                                      N:1 (spec) |             | 1:N
-                                                                                                 |             v
-                                                                                      +----------+---+   +-----+---------------+
-                                                                                      |BATTERY_MODELS|   | BATTERY_INSPECTIONS |
-                                                                                      +--------------+   +---------------------+
-                                                                                      |PK model_id   |   | PK  inspection_id   |
-                                                                                      |   model_name |   | FK  battery_id      |
-                                                                                      |   capacity   |   |     physical_result |
-                                                                                      +--------------+   +---------------------+
+        +--------------------------------+
+        |      STATION_DISRUPTIONS       |
+        +--------------------------------+
+        | PK  disruption_id     NUMBER   |
+        | FK  station_id        VARCHAR2 |<-------------------------+
+        |     month_recorded    VARCHAR2 |                          |
+        | CK  outage_count      NUMBER   |                          |
+        +--------------------------------+                          |
+                                                                    | ON DELETE CASCADE
+        +--------------------------------+                          |
+        |     STATION_DAILY_METRICS      |                          |
+        +--------------------------------+                          |
+        | PK  metric_id         NUMBER   |                          |
+        | FK  station_id        VARCHAR2 |<-------------------------+
+        |     operation_date    DATE     |                          |
+        | CK  swap_throughput   NUMBER   |                          |
+        | CK  unique_batteries  NUMBER   |                          |
+        | CK  customers_served  NUMBER   |                          |
+        | CK  avg_swap_time_min NUMBER   |                          |
+        | CK  avg_soc_pct       NUMBER   |                          |
+        +--------------------------------+                          |
+                                                                    |
++--------------------------------+                                  |
+|           CUSTOMERS            |                                  |
++--------------------------------+                                  |
+| PK  customer_id       VARCHAR2 |                                  |
+|     customer_name     VARCHAR2 |                                  |
+| UQ  customer_phone    VARCHAR2 |                                  |
+| UQ  vehicle_plate     VARCHAR2 |                                  |
+| CK  account_status    VARCHAR2 |                                  |
++--------------------------------+                                  |
+       |                                                            |
+       | NO ACTION                                                  |
+       v                                                            |
++--------------------------------+                                  |
+|       SWAP_TRANSACTIONS        |                                  |
++--------------------------------+                                  |
+| PK  swap_id           VARCHAR2 |                                  |
+| FK  customer_id       VARCHAR2 |                                  |
+| FK  station_id        VARCHAR2 |>---------------------------------+
+| FK  battery_in_id     VARCHAR2 |         NO ACTION                |
+| FK  battery_out_id    VARCHAR2 |                                  |
+| CK  returned_soc_pct  NUMBER   |                                  |
+| CK  issued_soc_pct    NUMBER   |                                  |
+| CK  energy_consumed   NUMBER   |                                  v
++--------------------------------+                 +--------------------------------+
+       |                                           |            STATIONS            |
+       | ON DELETE CASCADE                         +--------------------------------+
+       v                                           | PK  station_id        VARCHAR2 |
++--------------------------------+                 | UQ  station_code      VARCHAR2 |
+|            PAYMENTS            |                 |     station_name      VARCHAR2 |
++--------------------------------+                 | CK  district          VARCHAR2 |
+| PK  payment_id        VARCHAR2 |                 | CK  total_bays        NUMBER   |
+| FK,UQ swap_id         VARCHAR2 |                 | CK  distance_to_hub_m NUMBER   |
+| CK  amount_rwf        NUMBER   |                 | CK  vulnerability_scr NUMBER   |
+| CK  payment_method    VARCHAR2 |                 | CK  station_status    VARCHAR2 |
+| CK  payment_status    VARCHAR2 |                 +--------------------------------+
++--------------------------------+                                  |
+                                                                    | ON DELETE SET NULL
+                                                                    v
++--------------------------------+                 +--------------------------------+
+|         BATTERY_MODELS         |                 |           BATTERIES            |
++--------------------------------+                 +--------------------------------+
+| PK  model_id          VARCHAR2 |                 | PK  battery_id        VARCHAR2 |
+| UQ  model_name        VARCHAR2 |                 | UQ  serial_number     VARCHAR2 |
+| CK  capacity_kwh      NUMBER   |<----------------| FK  model_id          VARCHAR2 |
+|     nominal_voltage   VARCHAR2 |    NO ACTION    | FK  current_station_id VARCHAR2|
+| CK  rated_cycles      NUMBER   |                 | CK  current_soc_pct   NUMBER   |
++--------------------------------+                 | CK  health_status     VARCHAR2 |
+                                                   | CK  total_swaps       NUMBER   |
+                                                   +--------------------------------+
+                                                                    |
+                                                                    | ON DELETE CASCADE
+                                                                    v
+                                                   +--------------------------------+
+                                                   |      BATTERY_INSPECTIONS       |
+                                                   +--------------------------------+
+                                                   | PK  inspection_id     VARCHAR2 |
+                                                   | FK  battery_id        VARCHAR2 |
+                                                   |     inspector_name    VARCHAR2 |
+                                                   |     inspection_date   TIMESTMP |
+                                                   | CK  physical_result   VARCHAR2 |
+                                                   +--------------------------------+
 ```
 
 ---
 
-## 2. Cardinality & Optionality Matrix
+## 2. Cardinality, Optionality & Referential Action Rule Summary
 
-1. **`STATIONS` to `STATION_DAILY_METRICS`:**
-   * One station records multiple daily telemetry observations ($1..N$).
-   * Each daily metric record is strictly associated with exactly one physical station ($1..1$).
-2. **`STATIONS` to `STATION_DISRUPTIONS`:**
-   * One station may experience zero, one, or several disruption events ($0..N$).
-   * Each disruption log references exactly one station ($1..1$).
-3. **`STATIONS` to `BATTERIES`:**
-   * One station currently holds zero, one, or multiple batteries in its charging compartments ($0..N$).
-   * A battery is held at one station or is in transit/on road (optional foreign key $0..1$).
-4. **`CUSTOMERS` to `SWAP_TRANSACTIONS`:**
-   * A registered customer executes zero, one, or multiple battery swaps ($0..N$).
-   * Each swap transaction is initiated by exactly one registered customer ($1..1$).
-5. **`SWAP_TRANSACTIONS` to `PAYMENTS`:**
-   * Each swap transaction requires exactly one financial settlement record ($1..1$).
-6. **`BATTERIES` to `BATTERY_INSPECTIONS`:**
-   * A physical battery pack undergoes periodic safety inspections ($0..N$).
-   * Each inspection log evaluates exactly one battery pack ($1..1$).
+| Relationship | Cardinality | Parent End | Child End | Delete Rule | Rationale |
+|:---|:---:|:---:|:---:|:---:|:---|
+| `STATIONS` $\rightarrow$ `STATION_DAILY_METRICS` | $1 : N$ | Mandatory (1) | Optional ($0..N$) | **`ON DELETE CASCADE`** | Aggregate metrics have no meaning without their physical station. |
+| `STATIONS` $\rightarrow$ `STATION_DISRUPTIONS` | $1 : N$ | Mandatory (1) | Optional ($0..N$) | **`ON DELETE CASCADE`** | Outage history belongs strictly to the station. |
+| `STATIONS` $\rightarrow$ `BATTERIES` | $1 : N$ | Optional (0..1) | Optional ($0..N$) | **`ON DELETE SET NULL`** | Decommissioning a station sets battery station location to NULL; packs continue to exist. |
+| `BATTERY_MODELS` $\rightarrow$ `BATTERIES` | $1 : N$ | Mandatory (1) | Optional ($0..N$) | **`NO ACTION`** | Engineering models cannot be purged if active physical packs reference them. |
+| `CUSTOMERS` $\rightarrow$ `SWAP_TRANSACTIONS` | $1 : N$ | Mandatory (1) | Optional ($0..N$) | **`NO ACTION`** | Customer records cannot be deleted if historical swap transactions exist (financial audit retention). |
+| `STATIONS` $\rightarrow$ `SWAP_TRANSACTIONS` | $1 : N$ | Mandatory (1) | Optional ($0..N$) | **`NO ACTION`** | Physical stations cannot be dropped if historical swaps occurred there. |
+| `BATTERIES` $\rightarrow$ `SWAP_TRANSACTIONS` (In/Out) | $1 : N$ | Mandatory (1) | Optional ($0..N$) | **`NO ACTION`** | Batteries cannot be purged if part of completed vehicle exchange transactions. |
+| `SWAP_TRANSACTIONS` $\rightarrow$ `PAYMENTS` | $1 : 1$ | Mandatory (1) | Mandatory (1) | **`ON DELETE CASCADE`** | Deleting a test swap transaction automatically purges its payment receipt. |
+| `BATTERIES` $\rightarrow$ `BATTERY_INSPECTIONS` | $1 : N$ | Mandatory (1) | Optional ($0..N$) | **`ON DELETE CASCADE`** | Inspection logs follow the physical pack hardware lifecycle. |
