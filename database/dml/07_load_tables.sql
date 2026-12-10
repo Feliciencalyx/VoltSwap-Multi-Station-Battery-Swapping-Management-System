@@ -42,12 +42,23 @@ DELETE FROM BATTERY_MODELS;
 DELETE FROM STATIONS;
 COMMIT;
 
+-- Country reference data: Rwanda seed plus neighboring markets for international expansion.
+INSERT INTO COUNTRIES VALUES ('RW', 'Rwanda', 'RWF', '+250');
+INSERT INTO COUNTRIES VALUES ('BI', 'Burundi', 'BIF', '+257');
+INSERT INTO COUNTRIES VALUES ('CD', 'Democratic Republic of the Congo', 'CDF', '+243');
+INSERT INTO COUNTRIES VALUES ('KE', 'Kenya', 'KES', '+254');
+INSERT INTO COUNTRIES VALUES ('TZ', 'Tanzania', 'TZS', '+255');
+INSERT INTO COUNTRIES VALUES ('UG', 'Uganda', 'UGX', '+256');
+COMMIT;
+
 -- Step 9.1: Load Parent Table: STATIONS (from STG_STATIONS_RAW)
 PROMPT 1. Loading STATIONS (Parent)...
 INSERT INTO STATIONS (
     station_id,
     station_code,
     station_name,
+    country_code,
+    admin_region,
     district,
     total_bays,
     distance_to_hub_m,
@@ -58,6 +69,8 @@ SELECT
     raw_station_id,
     raw_station_code,
     raw_station_name,
+    'RW',
+    'Kigali City',
     raw_district,
     ROUND(TO_NUMBER(raw_total_bays)),
     ROUND(TO_NUMBER(raw_distance_to_hub_m)),
@@ -97,73 +110,14 @@ FROM STG_CUSTOMERS_RAW;
 
 -- Step 9.4: Load Child Table: STATION_DISRUPTIONS (Parent: STATIONS)
 PROMPT 4. Loading STATION_DISRUPTIONS (Child of STATIONS)...
-INSERT INTO STATION_DISRUPTIONS VALUES (1, 'BS007', '2023-10', 1, 'October operational disruption events logged');
-INSERT INTO STATION_DISRUPTIONS VALUES (2, 'BS007', '2023-11', 1, 'November operational disruption events logged');
-INSERT INTO STATION_DISRUPTIONS VALUES (3, 'BS007', '2023-12', 8, 'December operational disruption events logged');
-INSERT INTO STATION_DISRUPTIONS VALUES (4, 'BS011', '2023-10', 7, 'October operational disruption events logged');
-INSERT INTO STATION_DISRUPTIONS VALUES (5, 'BS011', '2023-12', 1, 'December operational disruption events logged');
-INSERT INTO STATION_DISRUPTIONS VALUES (6, 'BS059', '2023-12', 2, 'December operational disruption events logged');
-INSERT INTO STATION_DISRUPTIONS VALUES (7, 'BS060', '2023-10', 2, 'October operational disruption events logged');
-INSERT INTO STATION_DISRUPTIONS VALUES (8, 'BS061', '2023-10', 5, 'October operational disruption events logged');
-INSERT INTO STATION_DISRUPTIONS VALUES (9, 'BS061', '2023-11', 4, 'November operational disruption events logged');
-INSERT INTO STATION_DISRUPTIONS VALUES (10, 'BS061', '2023-12', 1, 'December operational disruption events logged');
-INSERT INTO STATION_DISRUPTIONS VALUES (11, 'BS084', '2023-10', 8, 'October operational disruption events logged');
-INSERT INTO STATION_DISRUPTIONS VALUES (12, 'BS084', '2023-12', 1, 'December operational disruption events logged');
-INSERT INTO STATION_DISRUPTIONS VALUES (13, 'BS086', '2023-10', 1, 'October operational disruption events logged');
-INSERT INTO STATION_DISRUPTIONS VALUES (14, 'BS086', '2023-11', 2, 'November operational disruption events logged');
-INSERT INTO STATION_DISRUPTIONS VALUES (15, 'BS097', '2023-10', 28, 'October operational disruption events logged');
-INSERT INTO STATION_DISRUPTIONS VALUES (16, 'BS097', '2023-11', 4, 'November operational disruption events logged');
-INSERT INTO STATION_DISRUPTIONS VALUES (17, 'BS097', '2023-12', 3, 'December operational disruption events logged');
-INSERT INTO STATION_DISRUPTIONS VALUES (18, 'BS102', '2023-10', 3, 'October operational disruption events logged');
-INSERT INTO STATION_DISRUPTIONS VALUES (19, 'BS102', '2023-12', 1, 'December operational disruption events logged');
-INSERT INTO STATION_DISRUPTIONS VALUES (20, 'BS105', '2023-10', 7, 'October operational disruption events logged');
-INSERT INTO STATION_DISRUPTIONS VALUES (21, 'BS105', '2023-11', 3, 'November operational disruption events logged');
-INSERT INTO STATION_DISRUPTIONS VALUES (22, 'BS121', '2023-10', 7, 'October operational disruption events logged');
-INSERT INTO STATION_DISRUPTIONS VALUES (23, 'BS121', '2023-11', 2, 'November operational disruption events logged');
-INSERT INTO STATION_DISRUPTIONS VALUES (24, 'BS121', '2023-12', 1, 'December operational disruption events logged');
-INSERT INTO STATION_DISRUPTIONS VALUES (25, 'BS126', '2023-10', 1, 'October operational disruption events logged');
-INSERT INTO STATION_DISRUPTIONS VALUES (26, 'BS126', '2023-11', 4, 'November operational disruption events logged');
-INSERT INTO STATION_DISRUPTIONS VALUES (27, 'BS126', '2023-12', 1, 'December operational disruption events logged');
-INSERT INTO STATION_DISRUPTIONS VALUES (28, 'BS128', '2023-10', 3, 'October operational disruption events logged');
-INSERT INTO STATION_DISRUPTIONS VALUES (29, 'BS128', '2023-11', 13, 'November operational disruption events logged');
-INSERT INTO STATION_DISRUPTIONS VALUES (30, 'BS128', '2023-12', 1, 'December operational disruption events logged');
-INSERT INTO STATION_DISRUPTIONS VALUES (31, 'BS137', '2023-10', 1, 'October operational disruption events logged');
-INSERT INTO STATION_DISRUPTIONS VALUES (32, 'BS137', '2023-11', 2, 'November operational disruption events logged');
-INSERT INTO STATION_DISRUPTIONS VALUES (33, 'BS137', '2023-12', 1, 'December operational disruption events logged');
-INSERT INTO STATION_DISRUPTIONS VALUES (34, 'BS142', '2023-10', 3, 'October operational disruption events logged');
-INSERT INTO STATION_DISRUPTIONS VALUES (35, 'BS151', '2023-10', 3, 'October operational disruption events logged');
-INSERT INTO STATION_DISRUPTIONS VALUES (36, 'BS151', '2023-11', 5, 'November operational disruption events logged');
-INSERT INTO STATION_DISRUPTIONS VALUES (37, 'BS151', '2023-12', 3, 'December operational disruption events logged');
-INSERT INTO STATION_DISRUPTIONS VALUES (38, 'BS162', '2023-10', 9, 'October operational disruption events logged');
-INSERT INTO STATION_DISRUPTIONS VALUES (39, 'BS162', '2023-11', 4, 'November operational disruption events logged');
-INSERT INTO STATION_DISRUPTIONS VALUES (40, 'BS162', '2023-12', 6, 'December operational disruption events logged');
-INSERT INTO STATION_DISRUPTIONS VALUES (41, 'BS199', '2023-10', 1, 'October operational disruption events logged');
-INSERT INTO STATION_DISRUPTIONS VALUES (42, 'BS199', '2023-11', 2, 'November operational disruption events logged');
-INSERT INTO STATION_DISRUPTIONS VALUES (43, 'BS199', '2023-12', 1, 'December operational disruption events logged');
-INSERT INTO STATION_DISRUPTIONS VALUES (44, 'BS218', '2023-12', 1, 'December operational disruption events logged');
-INSERT INTO STATION_DISRUPTIONS VALUES (45, 'BS221', '2023-10', 9, 'October operational disruption events logged');
-INSERT INTO STATION_DISRUPTIONS VALUES (46, 'BS221', '2023-11', 6, 'November operational disruption events logged');
-INSERT INTO STATION_DISRUPTIONS VALUES (47, 'BS221', '2023-12', 9, 'December operational disruption events logged');
-INSERT INTO STATION_DISRUPTIONS VALUES (48, 'BS229', '2023-10', 1, 'October operational disruption events logged');
-INSERT INTO STATION_DISRUPTIONS VALUES (49, 'BS229', '2023-11', 1, 'November operational disruption events logged');
-INSERT INTO STATION_DISRUPTIONS VALUES (50, 'BS233', '2023-10', 8, 'October operational disruption events logged');
-INSERT INTO STATION_DISRUPTIONS VALUES (51, 'BS233', '2023-11', 5, 'November operational disruption events logged');
-INSERT INTO STATION_DISRUPTIONS VALUES (52, 'BS233', '2023-12', 2, 'December operational disruption events logged');
-INSERT INTO STATION_DISRUPTIONS VALUES (53, 'BS247', '2023-10', 6, 'October operational disruption events logged');
-INSERT INTO STATION_DISRUPTIONS VALUES (54, 'BS247', '2023-11', 2, 'November operational disruption events logged');
-INSERT INTO STATION_DISRUPTIONS VALUES (55, 'BS247', '2023-12', 4, 'December operational disruption events logged');
-INSERT INTO STATION_DISRUPTIONS VALUES (56, 'BS253', '2023-10', 1, 'October operational disruption events logged');
-INSERT INTO STATION_DISRUPTIONS VALUES (57, 'BS253', '2023-11', 2, 'November operational disruption events logged');
-INSERT INTO STATION_DISRUPTIONS VALUES (58, 'BS259', '2023-10', 4, 'October operational disruption events logged');
-INSERT INTO STATION_DISRUPTIONS VALUES (59, 'BS259', '2023-11', 3, 'November operational disruption events logged');
-INSERT INTO STATION_DISRUPTIONS VALUES (60, 'BS259', '2023-12', 10, 'December operational disruption events logged');
-INSERT INTO STATION_DISRUPTIONS VALUES (61, 'BS268', '2023-10', 22, 'October operational disruption events logged');
-INSERT INTO STATION_DISRUPTIONS VALUES (62, 'BS268', '2023-11', 3, 'November operational disruption events logged');
-INSERT INTO STATION_DISRUPTIONS VALUES (63, 'BS270', '2023-12', 12, 'December operational disruption events logged');
-INSERT INTO STATION_DISRUPTIONS VALUES (64, 'BS279', '2023-11', 1, 'November operational disruption events logged');
-INSERT INTO STATION_DISRUPTIONS VALUES (65, 'BS289', '2023-11', 2, 'November operational disruption events logged');
-INSERT INTO STATION_DISRUPTIONS VALUES (66, 'BS290', '2023-11', 1, 'November operational disruption events logged');
-INSERT INTO STATION_DISRUPTIONS VALUES (67, 'BS290', '2023-12', 2, 'December operational disruption events logged');
+INSERT INTO STATION_DISRUPTIONS VALUES (4, 'KGL_004', '2026-09', 2, 'Generated VoltSwap demonstration outage record');
+INSERT INTO STATION_DISRUPTIONS VALUES (8, 'KGL_008', '2026-09', 3, 'Generated VoltSwap demonstration outage record');
+INSERT INTO STATION_DISRUPTIONS VALUES (12, 'KGL_012', '2026-09', 1, 'Generated VoltSwap demonstration outage record');
+INSERT INTO STATION_DISRUPTIONS VALUES (16, 'KGL_016', '2026-09', 2, 'Generated VoltSwap demonstration outage record');
+INSERT INTO STATION_DISRUPTIONS VALUES (20, 'KGL_020', '2026-09', 3, 'Generated VoltSwap demonstration outage record');
+INSERT INTO STATION_DISRUPTIONS VALUES (24, 'KGL_024', '2026-09', 1, 'Generated VoltSwap demonstration outage record');
+INSERT INTO STATION_DISRUPTIONS VALUES (28, 'KGL_028', '2026-09', 2, 'Generated VoltSwap demonstration outage record');
+INSERT INTO STATION_DISRUPTIONS VALUES (32, 'KGL_032', '2026-09', 3, 'Generated VoltSwap demonstration outage record');
 
 -- Step 9.5: Load Child Table: STATION_DAILY_METRICS (Parent: STATIONS, from STG_DAILY_METRICS_RAW)
 PROMPT 5. Loading STATION_DAILY_METRICS (Child of STATIONS)...

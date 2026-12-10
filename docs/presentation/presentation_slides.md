@@ -1,4 +1,4 @@
-# Capstone Project Presentation Deck (12 Slides): Electric Car Swapping
+# Capstone Project Presentation Content: Electric Car Swapping
 
 **Course:** INSY 8311 – Database Development with PL/SQL  
 **Project:** VoltSwap Multi-Station Electric Car Battery Swapping Management System  
@@ -49,20 +49,16 @@
 * **Review of 6 Core Sources:**
   * *Academic Literature (IEEE / ScienceDirect):* Research focuses heavily on electrical grid dispatch algorithms, neglecting transactional safety, fleet billing reconciliation, and audit trails.
   * *Commercial Systems (Nio Power Swap & Ampersand Case Studies):* Demonstrates automated drive-through swap mechanisms requiring strict inventory synchronization.
-  * *Empirical Dataset Analysis (EMBSCS 34-Station Logs):* 144,389 swaps across 34 commercial stations, showing wide denormalized formats requiring relational 3NF design.
+  * *Open Data Analysis (GA-EVLRU):* 26,004 aggregate modeled BSS demand observations from EV charging-derived scenarios. The project keeps aggregate demand separate from operational transaction records because no station or vehicle-class identifiers are supplied.
 * **The Gap:** Need for an end-to-end relational schema with automated database-level business constraints for automotive EV battery packs.
 
 ---
 
 ## Slide 6: Data Sourcing & Raw Quality Audit
-* **Dataset:** Empirical operational logs across 34 commercial stations over 92 consecutive days (October–December 2023).
-* **Scale:** 144,389 swaps, 3,128 daily station observations per metric.
-* **Anonymization:** Driver names mapped to synthetic IDs (`Customer_1001`), phone numbers masked (`+250788***01`).
-* **Quality Audit (Counts Identified for Phase IV Cleaning):**
-  * Semicolon delimiters across 9 CSV files.
-  * Denormalized 34-station wide matrix representation.
-  * Decimal representations for integer counts (`19.0`, `44.0`).
-  * Embedded formula expressions in Excel sheets.
+* **Source:** GA-EVLRU `acn/bss.csv`, GPL-3.0, 26,004 timestamped aggregate modeled BSS demand values (2018–2021).
+* **Use:** Loaded without splitting demand across modeled stations; charted as aggregate scenario data.
+* **Limits:** Not observed passenger-car swap transactions; no station IDs or vehicle class labels. All 600 stations and 55,200 station-day rows are generated VoltSwap demonstration fixtures. The Rwanda network models 20 stations in each of its 30 districts.
+* **Quality audit:** Zero missing/duplicate timestamps; 1,084 dates with 1,082 complete 24-point days and two partial days.
 
 ---
 
@@ -71,21 +67,24 @@
 * **Innovation Layer (8 Marks):**
   * Interactive **Python Streamlit Attendant & Fleet Console** connecting live to Oracle via `python-oracledb`.
   * Allows bay operators to select incoming EV car plates, pick available high-capacity batteries, and invoke stored procedures live.
-  * Executive telemetry dashboard visualizing 34-station inventory, throughput leaderboards (`BS199`, `BS233`), and vulnerability ratings.
+  * Executive demo dashboard showing the 600-station Rwanda fixture network, station activity, and GA-EVLRU aggregate demand separately.
+  * Country and district filters are ready for international station records. Rwanda is the only country with stations seeded in this demo.
 
 ---
 
 ## Slide 8: Relational Database Architecture (3NF)
-* **Core Relational Entities:**
-  1. `STATIONS` – 34 commercial drive-in swap hubs, districts, and bay capacities.
-  2. `STATION_DAILY_METRICS` – 3,128 empirical records (daily throughput, unique batteries, EV cars served).
-  3. `STATION_DISRUPTIONS` – Monthly grid outage and disruption logs from `VEF1`.
-  4. `BATTERY_MODELS` – High-voltage car battery specs (`VoltCar-40kWh`, `VoltCar-60kWh`, `VoltCar-85kWh`).
-  5. `BATTERIES` – Hardware tracking (serials, SoC%, health status, station).
-  6. `CUSTOMERS` – EV car owners, commercial taxi drivers, and vehicle registration numbers.
-  7. `SWAP_TRANSACTIONS` – Transaction ledger tracking battery-in, battery-out, and energy dispensed.
-  8. `PAYMENTS` – Financial settlement ledger (MoMo, Airtel, Cash, Fleet Card).
-  9. `BATTERY_INSPECTIONS` – Quality-control log tracking thermal safety, insulation, and technician sign-offs.
+* **Core Relational Tables:** Ten operational tables and one separate source-data table:
+  1. `COUNTRIES` – Country name, currency code, and phone dialing code for station locations.
+  2. `STATIONS` – 600 generated Rwanda demonstration stations, with at least 20 in each of 30 districts. Country, region, and district fields support other countries.
+  3. `STATION_DAILY_METRICS` – 55,200 generated sample rows covering 92 days for 600 stations.
+  4. `STATION_DISRUPTIONS` – Generated example outage records.
+  5. `BATTERY_MODELS` – High-voltage car battery details (`VoltCar-40kWh`, `VoltCar-60kWh`, `VoltCar-85kWh`).
+  6. `BATTERIES` – Battery serial, charge, condition, and station.
+  7. `CUSTOMERS` – Drivers and vehicle plates.
+  8. `SWAP_TRANSACTIONS` – Record of returned and replacement batteries.
+  9. `PAYMENTS` – Payment record. Payment calculations currently use RWF.
+  10. `BATTERY_INSPECTIONS` – Battery check history.
+  11. `BSS_HOURLY_DEMAND` – 26,004 independent aggregate modeled demand rows; separate from station transactions.
 
 ---
 
@@ -106,7 +105,7 @@
 ## Slide 10: Expected Demonstration & Results
 * **In-Class Live Demonstration:**
   1. Query PDB status and show all tablespaces online.
-  2. Open Streamlit GUI, select car `RAA 101K` and station `BS007`.
+  2. Open Streamlit GUI, select car `RAB 101C` and station `KGL_001`.
   3. Execute a car battery swap live $\rightarrow$ Observe atomic row creation in `SWAP_TRANSACTIONS` and `PAYMENTS`.
   4. Attempt to allocate a failed/uninspected battery $\rightarrow$ Show PL/SQL trigger blocking the transaction with a clear custom error.
   5. Inspect the `AUDIT_LOG` table confirming automatic security recording.
@@ -123,8 +122,12 @@
 ---
 
 ## Slide 12: References (APA 7th)
-* EMBSCS Academic Research Consortium. (2024). *Electric Vehicle Battery Swapping and Charging Stations (EMBSCS) Empirical Telemetry Dataset across 34 Stations (October–December 2023)*. GitHub & Zenodo.
+* Fan, Q. (2025). *GA-EVLRU* [Data set, GPL-3.0]. Hugging Face / GitHub. https://huggingface.co/datasets/qingshufan/GA-EVLRU
 * Ministry of Infrastructure (MININFRA), Republic of Rwanda. (2021). *Strategic Paper on Electric Mobility Adaptation in Rwanda*. Kigali: MININFRA.
 * Oracle Corporation. (2024). *Oracle Database PL/SQL Language Reference, 19c/21c*. Redwood City, CA: Oracle.
 * Revankar, S. R., & Kalkhambkar, V. N. (2023). Grid integration and operational scheduling of battery swapping stations: A comprehensive review. *Journal of Energy Storage*, 41, 102834.
 * Zheng, Y., Dong, Z. Y., Xu, Y., Meng, K., & Zhao, J. H. (2024). Electric vehicle battery swapping station management and optimal dispatching. *IEEE Transactions on Smart Grid*, 15(2), 1420–1431.
+
+
+## Embedded Visuals (Slides 4, 5, 9)
+The final deck embeds the editable ERD export (`docs/design/erd.png`), the Phase I swimlane diagram (`docs/business_process/business_process_diagram.png`), and the pipeline graphic (`docs/pipeline/data_pipeline.png`). The editable Phase I source remains `docs/business_process/business_process_diagram.drawio`; print-ready PDFs are alongside it.

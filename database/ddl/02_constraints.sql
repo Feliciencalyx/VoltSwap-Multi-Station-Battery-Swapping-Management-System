@@ -21,6 +21,9 @@ PROMPT =========================================================================
 ALTER TABLE STATIONS 
     ADD CONSTRAINT pk_stations PRIMARY KEY (station_id);
 
+ALTER TABLE COUNTRIES ADD CONSTRAINT pk_countries PRIMARY KEY (country_code);
+ALTER TABLE STATIONS ADD CONSTRAINT fk_stations_countries FOREIGN KEY (country_code) REFERENCES COUNTRIES(country_code);
+
 ALTER TABLE BATTERY_MODELS 
     ADD CONSTRAINT pk_battery_models PRIMARY KEY (model_id);
 
@@ -125,8 +128,7 @@ PROMPT =========================================================================
 PROMPT 4. CHECK CONSTRAINTS (ck_<table>_<column>)
 PROMPT ============================================================================
 -- STATIONS
-ALTER TABLE STATIONS 
-    ADD CONSTRAINT ck_stations_district CHECK (district IN ('Nyarugenge', 'Gasabo', 'Kicukiro'));
+ALTER TABLE COUNTRIES ADD CONSTRAINT ck_countries_code CHECK (country_code = UPPER(country_code));
 
 ALTER TABLE STATIONS 
     ADD CONSTRAINT ck_stations_total_bays CHECK (total_bays > 0);

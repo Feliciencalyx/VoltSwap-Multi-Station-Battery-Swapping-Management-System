@@ -193,8 +193,8 @@ SELECT
     status,
     validated,
     COUNT(*) AS total_constraints
-FROM user_constraints
-WHERE table_name IN (
+FROM all_constraints
+WHERE owner = 'FELICIEN_ADMIN' AND table_name IN (
     'STATIONS', 'BATTERY_MODELS', 'CUSTOMERS', 'BATTERIES',
     'STATION_DAILY_METRICS', 'STATION_DISRUPTIONS',
     'SWAP_TRANSACTIONS', 'PAYMENTS', 'BATTERY_INSPECTIONS'
@@ -249,8 +249,8 @@ UNION ALL
 SELECT 
     'STATIONS',
     COUNT(*),
-    'Empirical Station Master',
-    'EXACT EMPIRICAL (34)'
+    'Generated Demo Station Master',
+    'EXACT DEMONSTRATION HUB COUNT (34)'
 FROM STATIONS;
 
 PROMPT ============================================================================

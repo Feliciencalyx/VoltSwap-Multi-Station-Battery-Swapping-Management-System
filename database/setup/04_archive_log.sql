@@ -57,6 +57,16 @@ ALTER PLUGGABLE DATABASE ALL OPEN;
 SELECT name, log_mode, checkpoint_change# FROM v$database;
 ARCHIVE LOG LIST;
 
+-- Local project verification (completed after the authorized CDB restart):
+-- FREE is OPEN READ WRITE in ARCHIVELOG mode; all six PDBs were opened and
+-- their state saved. FRA destination is configured and archive destination 1
+-- reports VALID. The restart block above remains commented so setup reruns do
+-- not unexpectedly stop the local instance.
+SELECT name, open_mode, restricted FROM v$pdbs ORDER BY name;
+SELECT dest_id, status, target, destination FROM v$archive_dest WHERE dest_id = 1;
+SHOW PARAMETER db_recovery_file_dest;
+SHOW PARAMETER db_recovery_file_dest_size;
+
 -- ============================================================================
 -- Step 4: Configure Enterprise Manager Express HTTPS Port
 -- Formula: 55xx where xx is the last 2 digits of Student ID (20251SEN197 -> 97)

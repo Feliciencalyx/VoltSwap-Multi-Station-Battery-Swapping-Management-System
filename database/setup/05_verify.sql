@@ -79,3 +79,5 @@ SELECT name, log_mode, open_mode
 FROM v$database;
 
 ARCHIVE LOG LIST;
+SELECT dest_id, status, target, destination FROM v$archive_dest WHERE dest_id = 1;
+SHOW PARAMETER db_recovery_file_dest;

@@ -7,14 +7,12 @@
   Group:        Group B
   Project Name: VoltSwap Multi-Station Electric Car Battery Swapping Management System
   Script:       database/run_all.sql
-  Description:  Master deployment and verification script running all deliverables
-                in strict architectural order:
+  Description:  Master deployment script running Phases IV, V, and VI in order:
                 - Phase IV: DDL Tables, Constraints, Indexes, Views
-                - Phase IV: DML Staging, Cleaning Pipeline, 3NF Table Loading
-                - Phase IV: Constraint Tests, Cascade Tests, Validation Audits
-                - Queries: Multi-Table Joins, Rollup Aggregations, Subqueries, Views
-                - Phase V:  PL/SQL Functions, Procedures, Packages
-                - Phase VI: Auditing Tables, Autonomous Logs, Triggers
+                - Phase IV: DML Staging, Cleaning, Parent-First 3NF Loading
+                - Phase IV: Constraint, Cascade, Validation & Analytical Tests
+                - Phase V:  Config, Functions, Procedures, Package, Window Analytics
+                - Phase VI: Holidays, Audit Log, Triggers, Security & SQLi Guard
 ============================================================================
 */
 
@@ -26,99 +24,57 @@ SET LINESIZE 200;
 SET PAGESIZE 100;
 
 PROMPT ============================================================================
-PROMPT STARTING COMPLETE VOLTSWAP ORACLE CAPSTONE DEPLOYMENT
+PROMPT STARTING COMPLETE VOLTSWAP ORACLE CAPSTONE DEPLOYMENT (PHASES IV - VI)
 PROMPT Target PDB: b_197_felicien_voltswap_db | Schema: felicien_admin
 PROMPT ============================================================================
 
--- -------------------------------------------------------------------------
--- PART A: PHASE IV DDL (TABLES, CONSTRAINTS, INDEXES, VIEWS)
--- -------------------------------------------------------------------------
-PROMPT
-PROMPT >>> STEP 1: Creating 9 Production 3NF Tables in voltswap_data (Task 1 & 2)...
-@database/ddl/01_create_tables.sql;
+-- PART A: PHASE IV DDL
+@@ddl/01_create_tables.sql
+@@ddl/02_constraints.sql
+@@ddl/03_indexes.sql
+@@ddl/04_views.sql
 
-PROMPT
-PROMPT >>> STEP 2: Adding and Validating All Constraints (pk_, fk_, uq_, ck_) (Task 2)...
-@database/ddl/02_constraints.sql;
-
-PROMPT
-PROMPT >>> STEP 3: Creating Indexes in voltswap_idx and Execution Plan Audits (Task 5)...
-@database/ddl/03_indexes.sql;
-
-PROMPT
-PROMPT >>> STEP 4: Creating Mandatory Views (Reporting, Summary, Check Option) (Task 6)...
-@database/ddl/04_views.sql;
-
--- -------------------------------------------------------------------------
 -- PART B: PHASE IV DML (STAGING, CLEANING, 3NF LOADING)
--- -------------------------------------------------------------------------
-PROMPT
-PROMPT >>> STEP 5: Loading Raw Empirical Dataset into Staging Tables (Task 7)...
-@database/dml/05_staging_load.sql;
+@@dml/05_staging_load.sql
+@@dml/06_clean.sql
+@@dml/07_load_tables.sql
+@@dml/08_bss_demand_setup.sql
+@@dml/09_seed_demo_station_metrics.sql
+@@dml/10_rescale_demo_swaps.sql
+@@dml/11_rekey_demo_hubs.sql
 
-PROMPT
-PROMPT >>> STEP 6: Executing Data Cleaning, Trimming, and Deduplication Pipeline (Task 8)...
-@database/dml/06_clean.sql;
+-- PART C: PHASE IV TESTS & ANALYTICAL QUERIES
+@@tests/08_constraint_tests.sql
+@@tests/09_cascade_tests.sql
+@@tests/10_validation.sql
+@@../queries/test_queries.sql
 
-PROMPT
-PROMPT >>> STEP 7: Loading Clean Staging Data into Production 3NF Tables (Task 9)...
-@database/dml/07_load_tables.sql;
+-- PART D: PHASE V PL/SQL BUSINESS LOGIC & ANALYTICS
+@@../plsql/packages/00_pkg_voltswap_config.sql
+@@../plsql/functions/01_fn_calculate_swap_fee.sql
+@@../plsql/functions/02_fn_validate_battery_ready.sql
+@@../plsql/functions/03_fn_check_station_availability.sql
+@@../plsql/functions/04_fn_get_battery_health_grade.sql
+@@../plsql/procedures/01_prc_register_customer.sql
+@@../plsql/procedures/02_prc_log_battery_inspection.sql
+@@../plsql/procedures/03_prc_process_battery_swap.sql
+@@../plsql/procedures/04_prc_rebalance_station_stock.sql
+@@../plsql/packages/01_pkg_voltswap_ops_spec.sql
+@@../plsql/packages/02_pkg_voltswap_ops_body.sql
+@@../tests/01_phase5_plsql_tests.sql
+@@../plsql/analytics/01_rank_stations_by_throughput.sql
+@@../plsql/analytics/02_mom_throughput_lag_lead.sql
+@@../plsql/analytics/03_running_total_revenue.sql
+@@../plsql/analytics/04_quartile_vulnerability_ntile.sql
 
--- -------------------------------------------------------------------------
--- PART C: PHASE IV TEST SUITES & VALIDATION AUDITS
--- -------------------------------------------------------------------------
-PROMPT
-PROMPT >>> STEP 8: Running Constraint Violation Test Suite (Task 3)...
-@database/tests/08_constraint_tests.sql;
+-- PART E: PHASE VI TRIGGERS, HOLIDAY GUARD, AUDITING & SECURITY
+@@../plsql/triggers/01_holiday_and_audit_setup.sql
+@@../plsql/triggers/02_fn_check_dml_allowed.sql
+@@../plsql/triggers/03_simple_and_compound_triggers.sql
+@@../plsql/triggers/04_security_roles_and_sqli_guard.sql
+@@../tests/02_phase6_security_and_trigger_tests.sql
+@@../queries/audit_queries.sql
 
-PROMPT
-PROMPT >>> STEP 9: Running Referential Integrity Cascade Test Suite (Task 4)...
-@database/tests/09_cascade_tests.sql;
-
-PROMPT
-PROMPT >>> STEP 10: Running Comprehensive Data Validation Audit (Task 10)...
-@database/tests/10_validation.sql;
-
-PROMPT
-PROMPT >>> STEP 11: Running Advanced Analytical Business Queries...
-@queries/test_queries.sql;
-
--- -------------------------------------------------------------------------
--- PART D: PHASE V & VI PL/SQL BUSINESS LOGIC & AUDITING
--- -------------------------------------------------------------------------
-PROMPT
-PROMPT >>> STEP 12: Compiling Stored Functions (Phase V)...
-@database/plsql/01_functions.sql;
-
-PROMPT
-PROMPT >>> STEP 13: Compiling Stored Procedures (Phase V)...
-@database/plsql/02_procedures.sql;
-
-PROMPT
-PROMPT >>> STEP 14: Compiling Package Specification (Phase V)...
-@database/plsql/03_package_spec.sql;
-
-PROMPT
-PROMPT >>> STEP 15: Compiling Package Body (Phase V)...
-@database/plsql/04_package_body.sql;
-
-PROMPT
-PROMPT >>> STEP 16: Creating Audit Tables and Autonomous Logging (Phase VI)...
-@database/audit/01_audit_tables.sql;
-
-PROMPT
-PROMPT >>> STEP 17: Creating Business Enforcement & Security Triggers (Phase VI)...
-@database/audit/02_triggers.sql;
-
-PROMPT
-PROMPT >>> STEP 18: Running End-to-End Test Success Cases...
-@database/tests/test_success_cases.sql;
-
-PROMPT
-PROMPT >>> STEP 19: Running Security and Exception Error Cases...
-@database/tests/test_error_cases.sql;
-
-PROMPT
 PROMPT ============================================================================
-PROMPT ALL 19 STEPS COMPLETED SUCCESSFULLY! VOLTSWAP DATABASE IS 100% OPERATIONAL.
+PROMPT FULL VOLTSWAP DEPLOYMENT COMPLETED SUCCESSFULLY!
 PROMPT ============================================================================

@@ -15,6 +15,12 @@
 -- Example: CONNECT sys/password@localhost:1521/FREE as SYSDBA;
 
 WHENEVER SQLERROR EXIT SQL.SQLCODE;
+SET ECHO OFF;
+SET VERIFY OFF;
+
+-- Enter the lab password at runtime. SQL*Plus hides the value and it is not
+-- saved in this script or the repository.
+ACCEPT voltswap_admin_password CHAR PROMPT 'Enter the lab password for felicien_admin: ' HIDE
 
 -- Ensure session is in the CDB root
 ALTER SESSION SET CONTAINER = CDB$ROOT;
@@ -24,9 +30,9 @@ SELECT name, open_mode, restricted FROM v$pdbs;
 
 -- Step 2: Create the Pluggable Database following the mandatory naming convention:
 -- Pattern: GroupName_StudentID_FirstName_ProjectName_DB
--- Name: b_197_felicien_voltswap_db (25 characters <= 30 character limit)
+-- Name: b_197_felicien_voltswap_db (26 characters <= 30 character limit)
 CREATE PLUGGABLE DATABASE b_197_felicien_voltswap_db
-  ADMIN USER pdbadmin IDENTIFIED BY PdbAdminPass123
+  ADMIN USER felicien_admin IDENTIFIED BY "&voltswap_admin_password"
   ROLES = (DBA)
   FILE_NAME_CONVERT = ('pdbseed', 'b_197_felicien_voltswap_db');
 

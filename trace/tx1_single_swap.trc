@@ -1,0 +1,967 @@
+Trace file C:\ORACLE26AI\diag\rdbms\free\free\trace\free_ora_8212_VOLTSWAP_TX1_SINGLE.trc
+Oracle AI Database 26ai Free Release 23.26.3.0.0 - Develop, Learn, and Run for Free
+Version 23.26.3.0.0
+
+Build label:	RDBMS_23.26.3.0.0DBRU_WINDOWS.X64_260704
+Microsoft Windows 10 Pro Version V10.0	OS Build 26200
+ORACLE_HOME = C:\Oracle26ai\dbhomeFree
+Node name	    : Felicien
+CPU		    : 16 - type 86648 physical cores
+Process Affinity    : 0x0000000000000000
+Memory (Avail/Total): Ph:16349M/32012M, Ph+PgF:14934M/34060M
+CLID:	P
+Instance name: free
+Instance number: 1
+Database name: FREE
+Database unique name: FREE
+Database id: 1516468075
+Database role: PRIMARY
+Redo thread mounted by this instance: 1
+Oracle binary inode: 	<none>
+Oracle process number: 25
+Windows thread id: 8212, image: ORACLE.EXE (SHAD)
+
+
+*** 2026-12-02T11:01:44.581974+02:00 (B_197_FELICIEN_VOLTSWAP_DB(6))
+
+*** SESSION ID:(202.55334) 2026-12-02T11:01:44.581974+02:00
+*** CLIENT ID:() 2026-12-02T11:01:44.581974+02:00
+*** SERVICE NAME:(b_197_felicien_voltswap_db) 2026-12-02T11:01:44.582565+02:00
+*** MODULE NAME:(SQL*Plus) 2026-12-02T11:01:44.582565+02:00
+*** ACTION NAME:() 2026-12-02T11:01:44.582565+02:00
+*** CLIENT DRIVER:(SQL*PLUS) 2026-12-02T11:01:44.582565+02:00
+*** CONTAINER ID:(6) 2026-12-02T11:01:44.582565+02:00
+*** CLIENT IP:(127.0.0.1) 2026-12-02T11:01:44.582565+02:00
+*** CONNECTION ID:(QiGno0jbTgKoSI0smQuBdQ==) 2026-12-02T11:01:44.582565+02:00
+
+WAIT #2225032356608: nam='SQL*Net message to client' ela=4 driver id=1952673792 #bytes=188 p3=0 obj#=4294967295 tim=654854906799
+WAIT #2225032356608: nam='SQL*Net message from client' ela=753 driver id=1952673792 #bytes=1 p3=0 obj#=4294967295 tim=654854913180
+CLOSE #2225032356608:c=0,e=17,dep=0,type=1,tim=654854913351
+WAIT #2225032328416: nam='Allocate CGA memory from OS' ela=20 Bytes=65536 where=1 p3=0 obj#=4294967295 tim=654854913980
+WAIT #2225032328416: nam='Allocate UGA memory from OS' ela=7 Bytes=65536 where=1 p3=0 obj#=4294967295 tim=654854914393
+WAIT #2225032328416: nam='Allocate UGA memory from OS' ela=4 Bytes=65536 where=1 p3=0 obj#=4294967295 tim=654854914526
+WAIT #2225032328416: nam='Allocate CGA memory from OS' ela=7 Bytes=65536 where=1 p3=0 obj#=4294967295 tim=654854914837
+WAIT #2225032328416: nam='Allocate CGA memory from OS' ela=6 Bytes=65536 where=1 p3=0 obj#=4294967295 tim=654854915141
+WAIT #2225032288072: nam='Allocate PGA memory from OS' ela=7 Bytes=65536 where=1 p3=0 obj#=4294967295 tim=654854915494
+WAIT #0: nam='Allocate CGA memory from OS' ela=6 Bytes=65536 where=1 p3=0 obj#=4294967295 tim=654854915748
+WAIT #2225032813104: nam='Allocate CGA memory from OS' ela=5 Bytes=65536 where=1 p3=0 obj#=4294967295 tim=654854915912
+WAIT #2225032813104: nam='Allocate CGA memory from OS' ela=7 Bytes=65536 where=1 p3=0 obj#=4294967295 tim=654854916299
+WAIT #2225032807776: nam='Allocate CGA memory from OS' ela=17 Bytes=65536 where=2 p3=0 obj#=4294967295 tim=654854917058
+WAIT #2225032793184: nam='Allocate CGA memory from OS' ela=6 Bytes=65536 where=1 p3=0 obj#=4294967295 tim=654854917382
+WAIT #2225032793184: nam='Allocate CGA memory from OS' ela=6 Bytes=65536 where=1 p3=0 obj#=4294967295 tim=654854917902
+WAIT #2225032793184: nam='Allocate CGA memory from OS' ela=6 Bytes=65536 where=1 p3=0 obj#=4294967295 tim=654854918201
+=====================
+PARSING IN CURSOR #2225032793184 len=868 dep=3 uid=0 oct=3 lid=0 tim=654854918359 hv=3633507567 ad='7ffb0e6e07b8' sqlid='121ffmrc95v7g'
+select i.obj#,i.ts#,i.file#,i.block#,i.intcols,i.type#,i.flags,i.property,i.pctfree$,i.initrans,i.maxtrans,i.blevel,i.leafcnt,i.distkey,i.lblkkey,i.dblkkey,i.clufac,i.cols,i.analyzetime,i.samplesize,i.dataobj#,nvl(i.degree,1),nvl(i.instances,1),i.rowcnt,mod(i.pctthres$,256),i.indmethod#,i.trunccnt,nvl(c.unicols,0),nvl(c.deferrable#+c.valid#,0),nvl(i.spare1,i.intcols),i.spare4,i.spare2,i.spare6,decode(i.pctthres$,null,null,mod(trunc(i.pctthres$/256),256)),nvl(i.evaledition#,1),nvl(i.unusablebefore#,0),nvl(i.unusablebeginning#,0), ist.cachedblk,ist.cachehit,ist.logicalread from ind$ i, ind_stats$ ist, (select enabled, min(intcols) unicols,min(to_number(bitand(defer,1))) deferrable#,min(to_number(bitand(defer,4))) valid# from cdef$ where obj#=:1 and enabled > 1 group by enabled) c where i.obj#=c.enabled(+) and i.obj# = ist.obj#(+) and i.bo#=:1 order by i.obj#
+END OF STMT
+PARSE #2225032793184:c=0,e=1154,p=0,cr=0,cu=0,mis=1,r=0,dep=3,og=4,plh=0,tim=654854918357
+WAIT #2225032793184: nam='Allocate CGA memory from OS' ela=10 Bytes=65536 where=1 p3=0 obj#=4294967295 tim=654854919505
+WAIT #2225032793184: nam='Allocate CGA memory from OS' ela=9 Bytes=65536 where=1 p3=0 obj#=4294967295 tim=654854919874
+WAIT #2225032793184: nam='Allocate CGA memory from OS' ela=6 Bytes=65536 where=1 p3=0 obj#=4294967295 tim=654854920081
+WAIT #2225033297888: nam='Allocate CGA memory from OS' ela=5 Bytes=65536 where=1 p3=0 obj#=4294967295 tim=654854920333
+WAIT #2225033297888: nam='Allocate CGA memory from OS' ela=7 Bytes=65536 where=1 p3=0 obj#=4294967295 tim=654854920648
+WAIT #2225033297888: nam='Allocate CGA memory from OS' ela=5 Bytes=65536 where=1 p3=0 obj#=4294967295 tim=654854920780
+=====================
+PARSING IN CURSOR #2225033297888 len=236 dep=4 uid=0 oct=3 lid=0 tim=654854920888 hv=4126578894 ad='7ffb0e6db2c8' sqlid='0sbbcuruzd66f'
+select /*+ rule */ bucket_cnt, row_cnt, cache_cnt, null_cnt, timestamp#, sample_size, minimum, maximum, distcnt, lowval, hival, density, col#, spare1, spare2, avgcln, minimum_enc, maximum_enc from hist_head$ where obj#=:1 and intcol#=:2
+END OF STMT
+PARSE #2225033297888:c=0,e=684,p=0,cr=0,cu=0,mis=1,r=0,dep=4,og=3,plh=0,tim=654854920887
+WAIT #2225033297888: nam='Allocate CGA memory from OS' ela=8 Bytes=65536 where=1 p3=0 obj#=4294967295 tim=654854921609
+EXEC #2225033297888:c=0,e=914,p=0,cr=0,cu=0,mis=1,r=0,dep=4,og=3,plh=2239883476,tim=654854921912
+FETCH #2225033297888:c=0,e=41,p=0,cr=3,cu=0,mis=0,r=1,dep=4,og=3,plh=2239883476,tim=654854921990
+STAT #2225033297888 id=1 cnt=1 pid=0 pos=1 obj=68 op='TABLE ACCESS BY INDEX ROWID HIST_HEAD$ (cr=3 pr=0 pw=0 str=1 time=42 dr=0 dw=0 us)'
+STAT #2225033297888 id=2 cnt=1 pid=1 pos=1 obj=70 op='INDEX RANGE SCAN I_HH_OBJ#_INTCOL# (cr=2 pr=0 pw=0 str=1 time=26 dr=0 dw=0 us)'
+CLOSE #2225033297888:c=0,e=117,dep=4,type=3,tim=654854922143
+=====================
+PARSING IN CURSOR #2225033284976 len=165 dep=4 uid=0 oct=3 lid=0 tim=654854922520 hv=1641257687 ad='7ffb0e6d49d8' sqlid='2sxqgx5hx76qr'
+select /*+ rule */ bucket, endpoint, col#, epvalue, epvalue_raw, ep_repeat_count, endpoint_enc from histgrm$ where obj#=:1 and intcol#=:2 and row#=:3 order by bucket
+END OF STMT
+PARSE #2225033284976:c=0,e=341,p=0,cr=0,cu=0,mis=1,r=0,dep=4,og=3,plh=0,tim=654854922520
+WAIT #2225033284976: nam='Allocate UGA memory from OS' ela=8 Bytes=65536 where=1 p3=0 obj#=4294967295 tim=654854923293
+WAIT #2225033284976: nam='Allocate UGA memory from OS' ela=4 Bytes=196608 where=1 p3=0 obj#=4294967295 tim=654854923360
+WAIT #2225033284976: nam='Allocate UGA memory from OS' ela=11 Bytes=196608 where=2 p3=0 obj#=4294967295 tim=654854923398
+WAIT #2225033284976: nam='Allocate UGA memory from OS' ela=2 Bytes=196608 where=1 p3=0 obj#=4294967295 tim=654854923427
+EXEC #2225033284976:c=7092,e=838,p=0,cr=0,cu=0,mis=1,r=0,dep=4,og=3,plh=3312420081,tim=654854923463
+FETCH #2225033284976:c=54,e=54,p=0,cr=3,cu=0,mis=0,r=12,dep=4,og=3,plh=3312420081,tim=654854923538
+STAT #2225033284976 id=1 cnt=12 pid=0 pos=1 obj=0 op='SORT ORDER BY (cr=3 pr=0 pw=0 str=1 time=53 dr=0 dw=0 us cost=0 size=0 card=0)'
+STAT #2225033284976 id=2 cnt=12 pid=1 pos=1 obj=66 op='TABLE ACCESS CLUSTER HISTGRM$ (cr=3 pr=0 pw=0 str=1 time=33 dr=0 dw=0 us)'
+STAT #2225033284976 id=3 cnt=1 pid=2 pos=1 obj=65 op='INDEX UNIQUE SCAN I_OBJ#_INTCOL# (cr=2 pr=0 pw=0 str=1 time=12 dr=0 dw=0 us)'
+CLOSE #2225033284976:c=164,e=163,dep=4,type=3,tim=654854923732
+EXEC #2225033297888:c=16,e=16,p=0,cr=0,cu=0,mis=0,r=0,dep=4,og=3,plh=2239883476,tim=654854923846
+FETCH #2225033297888:c=12,e=13,p=0,cr=3,cu=0,mis=0,r=1,dep=4,og=3,plh=2239883476,tim=654854923882
+CLOSE #2225033297888:c=5,e=5,dep=4,type=3,tim=654854923909
+WAIT #2225032793184: nam='Allocate CGA memory from OS' ela=8 Bytes=65536 where=1 p3=0 obj#=4294967295 tim=654854925334
+WAIT #2225032793184: nam='Allocate UGA memory from OS' ela=6 Bytes=196608 where=1 p3=0 obj#=4294967295 tim=654854925789
+EXEC #2225032793184:c=9495,e=7302,p=0,cr=9,cu=0,mis=1,r=0,dep=3,og=4,plh=2542797530,tim=654854925867
+WAIT #2225032793184: nam='Allocate UGA memory from OS' ela=4 Bytes=65536 where=1 p3=0 obj#=4294967295 tim=654854925999
+FETCH #2225032793184:c=194,e=193,p=0,cr=3,cu=0,mis=0,r=0,dep=3,og=4,plh=2542797530,tim=654854926082
+STAT #2225032793184 id=1 cnt=0 pid=0 pos=1 obj=0 op='SORT ORDER BY (cr=3 pr=0 pw=0 str=1 time=213 dr=0 dw=0 us cost=6 size=372 card=2)'
+STAT #2225032793184 id=2 cnt=0 pid=1 pos=1 obj=0 op='HASH JOIN OUTER (cr=3 pr=0 pw=0 str=1 time=197 dr=0 dw=0 us cost=5 size=372 card=2)'
+STAT #2225032793184 id=3 cnt=0 pid=2 pos=1 obj=0 op='NESTED LOOPS OUTER (cr=3 pr=0 pw=0 str=1 time=34 dr=0 dw=0 us cost=2 size=286 card=2)'
+STAT #2225032793184 id=4 cnt=0 pid=3 pos=1 obj=19 op='TABLE ACCESS CLUSTER IND$ (cr=3 pr=0 pw=0 str=1 time=30 dr=0 dw=0 us cost=2 size=182 card=2)'
+STAT #2225032793184 id=5 cnt=1 pid=4 pos=1 obj=3 op='INDEX UNIQUE SCAN I_OBJ# (cr=2 pr=0 pw=0 str=1 time=18 dr=0 dw=0 us cost=1 size=0 card=1)'
+STAT #2225032793184 id=6 cnt=0 pid=3 pos=2 obj=75 op='TABLE ACCESS BY INDEX ROWID IND_STATS$ (cr=0 pr=0 pw=0 str=0 time=0 dr=0 dw=0 us cost=0 size=52 card=1)'
+STAT #2225032793184 id=7 cnt=0 pid=6 pos=1 obj=76 op='INDEX UNIQUE SCAN I_IND_STATS$_OBJ# (cr=0 pr=0 pw=0 str=0 time=0 dr=0 dw=0 us cost=0 size=0 card=1)'
+STAT #2225032793184 id=8 cnt=0 pid=2 pos=2 obj=0 op='VIEW  (cr=0 pr=0 pw=0 str=0 time=0 dr=0 dw=0 us cost=3 size=43 card=1)'
+STAT #2225032793184 id=9 cnt=0 pid=8 pos=1 obj=0 op='SORT GROUP BY (cr=0 pr=0 pw=0 str=0 time=0 dr=0 dw=0 us cost=3 size=16 card=1)'
+STAT #2225032793184 id=10 cnt=0 pid=9 pos=1 obj=31 op='TABLE ACCESS CLUSTER CDEF$ (cr=0 pr=0 pw=0 str=0 time=0 dr=0 dw=0 us cost=2 size=16 card=1)'
+STAT #2225032793184 id=11 cnt=0 pid=10 pos=1 obj=30 op='INDEX UNIQUE SCAN I_COBJ# (cr=0 pr=0 pw=0 str=0 time=0 dr=0 dw=0 us cost=1 size=0 card=1)'
+CLOSE #2225032793184:c=1,e=0,dep=3,type=3,tim=654854926749
+=====================
+PARSING IN CURSOR #2225076528760 len=679 dep=3 uid=0 oct=3 lid=0 tim=654854927674 hv=1161870150 ad='7ffb0e76d158' sqlid='ajyuz252n1fu6'
+select name,intcol#,segcol#,type#,length,nvl(precision#,0),decode(type#,2,nvl(scale,-127/*MAXSB1MINAL*/),178,scale,179,scale,180,scale,181,scale,182,scale,183,scale,231,scale,119,nvl(scale,0),127,nvl(scale,0),0),null$,fixedstorage,nvl(deflength,0),default$,rowid,col#,property, nvl(charsetid,0),nvl(charsetform,0),spare1,spare2,nvl(spare3,0), nvl(evaledition#,1),nvl(unusablebefore#,0),nvl(unusablebeginning#,0), case when (type# in (1,8,9,96,112)) then nvl(collid, 16382) else (case when (type# in (119)) then	nvl(collid, 0) else 0 end ) end case, nvl(collintcol#,0), nvl(acdrrescol#, 0), nvl(spare7, 0), nvl(spare9, 0), nvl(spare10, 0) from col$ where obj#=:1 order by intcol#
+END OF STMT
+PARSE #2225076528760:c=872,e=872,p=0,cr=0,cu=0,mis=1,r=0,dep=3,og=4,plh=0,tim=654854927673
+EXEC #2225033297888:c=60,e=61,p=0,cr=0,cu=0,mis=0,r=0,dep=4,og=3,plh=2239883476,tim=654854928979
+FETCH #2225033297888:c=44,e=44,p=0,cr=3,cu=0,mis=0,r=1,dep=4,og=3,plh=2239883476,tim=654854929099
+CLOSE #2225033297888:c=11,e=11,dep=4,type=3,tim=654854929143
+WAIT #2225033284976: nam='Allocate UGA memory from OS' ela=19 Bytes=196608 where=1 p3=0 obj#=4294967295 tim=654854929230
+EXEC #2225033284976:c=93,e=93,p=0,cr=0,cu=0,mis=0,r=0,dep=4,og=3,plh=3312420081,tim=654854929275
+FETCH #2225033284976:c=61,e=61,p=0,cr=3,cu=0,mis=0,r=20,dep=4,og=3,plh=3312420081,tim=654854929355
+CLOSE #2225033284976:c=7,e=7,dep=4,type=3,tim=654854929384
+EXEC #2225033284976:c=17,e=17,p=0,cr=0,cu=0,mis=0,r=0,dep=4,og=3,plh=3312420081,tim=654854929429
+FETCH #2225033284976:c=38,e=38,p=0,cr=3,cu=0,mis=0,r=20,dep=4,og=3,plh=3312420081,tim=654854929486
+CLOSE #2225033284976:c=5,e=5,dep=4,type=3,tim=654854929511
+EXEC #2225033284976:c=13,e=12,p=0,cr=0,cu=0,mis=0,r=0,dep=4,og=3,plh=3312420081,tim=654854929553
+FETCH #2225033284976:c=65,e=66,p=0,cr=3,cu=0,mis=0,r=20,dep=4,og=3,plh=3312420081,tim=654854929751
+CLOSE #2225033284976:c=8,e=8,dep=4,type=3,tim=654854929812
+EXEC #2225033284976:c=21,e=21,p=0,cr=0,cu=0,mis=0,r=0,dep=4,og=3,plh=3312420081,tim=654854929874
+FETCH #2225033284976:c=48,e=48,p=0,cr=3,cu=0,mis=0,r=20,dep=4,og=3,plh=3312420081,tim=654854929943
+CLOSE #2225033284976:c=8,e=8,dep=4,type=3,tim=654854929987
+EXEC #2225033284976:c=34,e=34,p=0,cr=0,cu=0,mis=0,r=0,dep=4,og=3,plh=3312420081,tim=654854930065
+FETCH #2225033284976:c=67,e=68,p=0,cr=3,cu=0,mis=0,r=20,dep=4,og=3,plh=3312420081,tim=654854930172
+CLOSE #2225033284976:c=10,e=11,dep=4,type=3,tim=654854930224
+EXEC #2225033284976:c=26,e=26,p=0,cr=0,cu=0,mis=0,r=0,dep=4,og=3,plh=3312420081,tim=654854930298
+FETCH #2225033284976:c=58,e=58,p=0,cr=3,cu=0,mis=0,r=20,dep=4,og=3,plh=3312420081,tim=654854930388
+CLOSE #2225033284976:c=7,e=8,dep=4,type=3,tim=654854930430
+EXEC #2225033284976:c=39,e=39,p=0,cr=0,cu=0,mis=0,r=0,dep=4,og=3,plh=3312420081,tim=654854930505
+FETCH #2225033284976:c=40,e=40,p=0,cr=3,cu=0,mis=0,r=20,dep=4,og=3,plh=3312420081,tim=654854930574
+CLOSE #2225033284976:c=6,e=6,dep=4,type=3,tim=654854930601
+EXEC #2225033284976:c=14,e=14,p=0,cr=0,cu=0,mis=0,r=0,dep=4,og=3,plh=3312420081,tim=654854930642
+FETCH #2225033284976:c=37,e=37,p=0,cr=3,cu=0,mis=0,r=20,dep=4,og=3,plh=3312420081,tim=654854930699
+CLOSE #2225033284976:c=4,e=4,dep=4,type=3,tim=654854930734
+EXEC #2225033284976:c=13,e=13,p=0,cr=0,cu=0,mis=0,r=0,dep=4,og=3,plh=3312420081,tim=654854930771
+FETCH #2225033284976:c=44,e=44,p=0,cr=3,cu=0,mis=0,r=20,dep=4,og=3,plh=3312420081,tim=654854930857
+CLOSE #2225033284976:c=5,e=5,dep=4,type=3,tim=654854930889
+EXEC #2225033284976:c=14,e=14,p=0,cr=0,cu=0,mis=0,r=0,dep=4,og=3,plh=3312420081,tim=654854930928
+FETCH #2225033284976:c=38,e=38,p=0,cr=3,cu=0,mis=0,r=15,dep=4,og=3,plh=3312420081,tim=654854930985
+CLOSE #2225033284976:c=5,e=5,dep=4,type=3,tim=654854931018
+EXEC #2225033297888:c=19,e=20,p=0,cr=0,cu=0,mis=0,r=0,dep=4,og=3,plh=2239883476,tim=654854931259
+FETCH #2225033297888:c=25,e=25,p=0,cr=3,cu=0,mis=0,r=1,dep=4,og=3,plh=2239883476,tim=654854931306
+CLOSE #2225033297888:c=14,e=14,dep=4,type=3,tim=654854931350
+EXEC #2225033297888:c=11,e=11,p=0,cr=0,cu=0,mis=0,r=0,dep=4,og=3,plh=2239883476,tim=654854931417
+FETCH #2225033297888:c=9,e=9,p=0,cr=3,cu=0,mis=0,r=1,dep=4,og=3,plh=2239883476,tim=654854931447
+CLOSE #2225033297888:c=4,e=4,dep=4,type=3,tim=654854931471
+EXEC #2225033297888:c=10,e=10,p=0,cr=0,cu=0,mis=0,r=0,dep=4,og=3,plh=2239883476,tim=654854931610
+FETCH #2225033297888:c=8,e=8,p=0,cr=3,cu=0,mis=0,r=1,dep=4,og=3,plh=2239883476,tim=654854931640
+CLOSE #2225033297888:c=4,e=4,dep=4,type=3,tim=654854931664
+EXEC #2225033297888:c=9,e=9,p=0,cr=0,cu=0,mis=0,r=0,dep=4,og=3,plh=2239883476,tim=654854931701
+FETCH #2225033297888:c=7,e=8,p=0,cr=3,cu=0,mis=0,r=1,dep=4,og=3,plh=2239883476,tim=654854931728
+CLOSE #2225033297888:c=3,e=3,dep=4,type=3,tim=654854931750
+EXEC #2225033297888:c=9,e=9,p=0,cr=0,cu=0,mis=0,r=0,dep=4,og=3,plh=2239883476,tim=654854931786
+FETCH #2225033297888:c=7,e=7,p=0,cr=3,cu=0,mis=0,r=1,dep=4,og=3,plh=2239883476,tim=654854931812
+CLOSE #2225033297888:c=4,e=4,dep=4,type=3,tim=654854931834
+EXEC #2225033297888:c=9,e=9,p=0,cr=0,cu=0,mis=0,r=0,dep=4,og=3,plh=2239883476,tim=654854931888
+FETCH #2225033297888:c=7,e=8,p=0,cr=3,cu=0,mis=0,r=1,dep=4,og=3,plh=2239883476,tim=654854931917
+CLOSE #2225033297888:c=4,e=4,dep=4,type=3,tim=654854931940
+EXEC #2225033297888:c=10,e=10,p=0,cr=0,cu=0,mis=0,r=0,dep=4,og=3,plh=2239883476,tim=654854931989
+FETCH #2225033297888:c=7,e=7,p=0,cr=3,cu=0,mis=0,r=1,dep=4,og=3,plh=2239883476,tim=654854932016
+CLOSE #2225033297888:c=4,e=4,dep=4,type=3,tim=654854932051
+EXEC #2225033297888:c=9,e=10,p=0,cr=0,cu=0,mis=0,r=0,dep=4,og=3,plh=2239883476,tim=654854932087
+FETCH #2225033297888:c=7,e=7,p=0,cr=3,cu=0,mis=0,r=1,dep=4,og=3,plh=2239883476,tim=654854932113
+CLOSE #2225033297888:c=4,e=4,dep=4,type=3,tim=654854932135
+EXEC #2225033297888:c=9,e=9,p=0,cr=0,cu=0,mis=0,r=0,dep=4,og=3,plh=2239883476,tim=654854932175
+FETCH #2225033297888:c=8,e=8,p=0,cr=3,cu=0,mis=0,r=1,dep=4,og=3,plh=2239883476,tim=654854932221
+CLOSE #2225033297888:c=4,e=4,dep=4,type=3,tim=654854932251
+WAIT #2225076528760: nam='Allocate CGA memory from OS' ela=15 Bytes=65536 where=1 p3=0 obj#=4294967295 tim=654854932362
+WAIT #2225076528760: nam='Allocate CGA memory from OS' ela=6 Bytes=65536 where=1 p3=0 obj#=4294967295 tim=654854932641
+WAIT #2225076528760: nam='Allocate CGA memory from OS' ela=8 Bytes=65536 where=1 p3=0 obj#=4294967295 tim=654854933143
+EXEC #2225076528760:c=4810,e=5747,p=0,cr=60,cu=0,mis=1,r=0,dep=3,og=4,plh=3765558045,tim=654854933573
+FETCH #2225076528760:c=0,e=105,p=0,cr=3,cu=0,mis=0,r=1,dep=3,og=4,plh=3765558045,tim=654854933724
+FETCH #2225076528760:c=0,e=10,p=0,cr=0,cu=0,mis=0,r=1,dep=3,og=4,plh=3765558045,tim=654854933813
+FETCH #2225076528760:c=0,e=10,p=0,cr=0,cu=0,mis=0,r=1,dep=3,og=4,plh=3765558045,tim=654854933883
+FETCH #2225076528760:c=0,e=5,p=0,cr=0,cu=0,mis=0,r=1,dep=3,og=4,plh=3765558045,tim=654854933926
+FETCH #2225076528760:c=0,e=4,p=0,cr=0,cu=0,mis=0,r=1,dep=3,og=4,plh=3765558045,tim=654854933963
+FETCH #2225076528760:c=0,e=8,p=0,cr=0,cu=0,mis=0,r=0,dep=3,og=4,plh=3765558045,tim=654854933991
+STAT #2225076528760 id=1 cnt=5 pid=0 pos=1 obj=0 op='SORT ORDER BY (cr=3 pr=0 pw=0 str=1 time=86 dr=0 dw=0 us cost=3 size=923 card=13)'
+STAT #2225076528760 id=2 cnt=5 pid=1 pos=1 obj=21 op='TABLE ACCESS CLUSTER COL$ (cr=3 pr=0 pw=0 str=1 time=38 dr=0 dw=0 us cost=2 size=923 card=13)'
+STAT #2225076528760 id=3 cnt=1 pid=2 pos=1 obj=3 op='INDEX UNIQUE SCAN I_OBJ# (cr=2 pr=0 pw=0 str=1 time=21 dr=0 dw=0 us cost=1 size=0 card=1)'
+CLOSE #2225076528760:c=0,e=2,dep=3,type=3,tim=654854934244
+=====================
+PARSING IN CURSOR #2225076759520 len=226 dep=3 uid=0 oct=3 lid=0 tim=654854934951 hv=1011610568 ad='7ffb0e759d68' sqlid='9tgj4g8y4rwy8'
+select type#,blocks,extents,minexts,maxexts,extsize,extpct,user#,iniexts,NVL(lists,65535),NVL(groups,65535),cachehint,hwmincr, NVL(spare1,0),NVL(scanhint,0),NVL(bitmapranges,0) from seg$ where ts#=:1 and file#=:2 and block#=:3
+END OF STMT
+PARSE #2225076759520:c=0,e=621,p=0,cr=0,cu=0,mis=1,r=0,dep=3,og=4,plh=0,tim=654854934951
+EXEC #2225033297888:c=0,e=33,p=0,cr=0,cu=0,mis=0,r=0,dep=4,og=3,plh=2239883476,tim=654854935706
+FETCH #2225033297888:c=0,e=28,p=0,cr=3,cu=0,mis=0,r=1,dep=4,og=3,plh=2239883476,tim=654854935784
+CLOSE #2225033297888:c=0,e=6,dep=4,type=3,tim=654854935817
+EXEC #2225033284976:c=0,e=31,p=0,cr=0,cu=0,mis=0,r=0,dep=4,og=3,plh=3312420081,tim=654854935879
+FETCH #2225033284976:c=0,e=49,p=0,cr=3,cu=0,mis=0,r=5,dep=4,og=3,plh=3312420081,tim=654854935956
+CLOSE #2225033284976:c=0,e=5,dep=4,type=3,tim=654854935983
+EXEC #2225033297888:c=0,e=12,p=0,cr=0,cu=0,mis=0,r=0,dep=4,og=3,plh=2239883476,tim=654854936032
+FETCH #2225033297888:c=0,e=10,p=0,cr=3,cu=0,mis=0,r=1,dep=4,og=3,plh=2239883476,tim=654854936063
+CLOSE #2225033297888:c=0,e=4,dep=4,type=3,tim=654854936088
+EXEC #2225033297888:c=0,e=11,p=0,cr=0,cu=0,mis=0,r=0,dep=4,og=3,plh=2239883476,tim=654854936155
+FETCH #2225033297888:c=0,e=8,p=0,cr=3,cu=0,mis=0,r=1,dep=4,og=3,plh=2239883476,tim=654854936183
+CLOSE #2225033297888:c=0,e=3,dep=4,type=3,tim=654854936205
+EXEC #2225033297888:c=0,e=9,p=0,cr=0,cu=0,mis=0,r=0,dep=4,og=3,plh=2239883476,tim=654854936243
+FETCH #2225033297888:c=0,e=7,p=0,cr=3,cu=0,mis=0,r=1,dep=4,og=3,plh=2239883476,tim=654854936280
+CLOSE #2225033297888:c=0,e=4,dep=4,type=3,tim=654854936304
+EXEC #2225033297888:c=0,e=9,p=0,cr=0,cu=0,mis=0,r=0,dep=4,og=3,plh=2239883476,tim=654854936341
+FETCH #2225033297888:c=0,e=7,p=0,cr=3,cu=0,mis=0,r=1,dep=4,og=3,plh=2239883476,tim=654854936368
+CLOSE #2225033297888:c=0,e=4,dep=4,type=3,tim=654854936391
+EXEC #2225033297888:c=0,e=9,p=0,cr=0,cu=0,mis=0,r=0,dep=4,og=3,plh=2239883476,tim=654854936427
+FETCH #2225033297888:c=0,e=6,p=0,cr=3,cu=0,mis=0,r=1,dep=4,og=3,plh=2239883476,tim=654854936461
+CLOSE #2225033297888:c=0,e=3,dep=4,type=3,tim=654854936484
+EXEC #2225033297888:c=0,e=9,p=0,cr=0,cu=0,mis=0,r=0,dep=4,og=3,plh=2239883476,tim=654854936520
+FETCH #2225033297888:c=0,e=8,p=0,cr=3,cu=0,mis=0,r=1,dep=4,og=3,plh=2239883476,tim=654854936558
+CLOSE #2225033297888:c=0,e=5,dep=4,type=3,tim=654854936591
+EXEC #2225033297888:c=0,e=11,p=0,cr=0,cu=0,mis=0,r=0,dep=4,og=3,plh=2239883476,tim=654854936632
+FETCH #2225033297888:c=0,e=7,p=0,cr=3,cu=0,mis=0,r=1,dep=4,og=3,plh=2239883476,tim=654854936659
+CLOSE #2225033297888:c=0,e=11,dep=4,type=3,tim=654854936777
+EXEC #2225033297888:c=0,e=14,p=0,cr=0,cu=0,mis=0,r=0,dep=4,og=3,plh=2239883476,tim=654854936845
+FETCH #2225033297888:c=0,e=11,p=0,cr=3,cu=0,mis=0,r=1,dep=4,og=3,plh=2239883476,tim=654854936879
+CLOSE #2225033297888:c=0,e=4,dep=4,type=3,tim=654854936904
+EXEC #2225033284976:c=0,e=23,p=0,cr=0,cu=0,mis=0,r=0,dep=4,og=3,plh=3312420081,tim=654854936951
+FETCH #2225033284976:c=0,e=30,p=0,cr=3,cu=0,mis=0,r=13,dep=4,og=3,plh=3312420081,tim=654854937004
+CLOSE #2225033284976:c=0,e=4,dep=4,type=3,tim=654854937028
+EXEC #2225033297888:c=0,e=11,p=0,cr=0,cu=0,mis=0,r=0,dep=4,og=3,plh=2239883476,tim=654854937071
+FETCH #2225033297888:c=0,e=9,p=0,cr=3,cu=0,mis=0,r=1,dep=4,og=3,plh=2239883476,tim=654854937100
+CLOSE #2225033297888:c=0,e=4,dep=4,type=3,tim=654854937123
+EXEC #2225033297888:c=0,e=10,p=0,cr=0,cu=0,mis=0,r=0,dep=4,og=3,plh=2239883476,tim=654854937162
+FETCH #2225033297888:c=0,e=7,p=0,cr=3,cu=0,mis=0,r=1,dep=4,og=3,plh=2239883476,tim=654854937188
+CLOSE #2225033297888:c=0,e=4,dep=4,type=3,tim=654854937211
+EXEC #2225033297888:c=0,e=10,p=0,cr=0,cu=0,mis=0,r=0,dep=4,og=3,plh=2239883476,tim=654854937248
+FETCH #2225033297888:c=0,e=6,p=0,cr=3,cu=0,mis=0,r=1,dep=4,og=3,plh=2239883476,tim=654854937273
+CLOSE #2225033297888:c=0,e=3,dep=4,type=3,tim=654854937295
+EXEC #2225033297888:c=0,e=9,p=0,cr=0,cu=0,mis=0,r=0,dep=4,og=3,plh=2239883476,tim=654854937332
+FETCH #2225033297888:c=0,e=6,p=0,cr=3,cu=0,mis=0,r=1,dep=4,og=3,plh=2239883476,tim=654854937357
+CLOSE #2225033297888:c=0,e=3,dep=4,type=3,tim=654854937379
+EXEC #2225033297888:c=0,e=9,p=0,cr=0,cu=0,mis=0,r=0,dep=4,og=3,plh=2239883476,tim=654854937414
+FETCH #2225033297888:c=0,e=8,p=0,cr=3,cu=0,mis=0,r=1,dep=4,og=3,plh=2239883476,tim=654854937441
+CLOSE #2225033297888:c=0,e=3,dep=4,type=3,tim=654854937462
+EXEC #2225033284976:c=0,e=13,p=0,cr=0,cu=0,mis=0,r=0,dep=4,og=3,plh=3312420081,tim=654854937499
+FETCH #2225033284976:c=0,e=16,p=0,cr=3,cu=0,mis=0,r=1,dep=4,og=3,plh=3312420081,tim=654854937534
+CLOSE #2225033284976:c=0,e=4,dep=4,type=3,tim=654854937558
+EXEC #2225076759520:c=0,e=3016,p=0,cr=51,cu=0,mis=1,r=0,dep=3,og=4,plh=3755742892,tim=654854938089
+FETCH #2225076759520:c=0,e=23,p=0,cr=3,cu=0,mis=0,r=1,dep=3,og=4,plh=3755742892,tim=654854938151
+STAT #2225076759520 id=1 cnt=1 pid=0 pos=1 obj=14 op='TABLE ACCESS CLUSTER SEG$ (cr=3 pr=0 pw=0 str=1 time=20 dr=0 dw=0 us cost=2 size=69 card=1)'
+STAT #2225076759520 id=2 cnt=1 pid=1 pos=1 obj=9 op='INDEX UNIQUE SCAN I_FILE#_BLOCK# (cr=2 pr=0 pw=0 str=1 time=12 dr=0 dw=0 us cost=1 size=0 card=1)'
+CLOSE #2225076759520:c=0,e=137,dep=3,type=3,tim=654854938321
+=====================
+PARSING IN CURSOR #2225032807776 len=76 dep=2 uid=0 oct=3 lid=0 tim=654854939028 hv=1052578227 ad='7ffb0e675e88' sqlid='04kug40zbu4dm'
+select policy#, action# from aud_object_opt$ where object# = :1 and type = 2
+END OF STMT
+EXEC #2225032807776:c=22207,e=22147,p=0,cr=129,cu=0,mis=1,r=0,dep=2,og=4,plh=4006480256,tim=654854939028
+FETCH #2225032807776:c=112,e=113,p=0,cr=14,cu=0,mis=0,r=0,dep=2,og=4,plh=4006480256,tim=654854939236
+STAT #2225032807776 id=1 cnt=0 pid=0 pos=1 obj=659 op='TABLE ACCESS FULL AUD_OBJECT_OPT$ (cr=14 pr=0 pw=0 str=1 time=115 dr=0 dw=0 us cost=5 size=114 card=1)'
+CLOSE #2225032807776:c=1,e=1,dep=2,type=3,tim=654854939343
+EXEC #2225032793184:c=85,e=85,p=0,cr=0,cu=0,mis=0,r=0,dep=3,og=4,plh=2542797530,tim=654854939679
+FETCH #2225032793184:c=123,e=123,p=0,cr=3,cu=0,mis=0,r=0,dep=3,og=4,plh=2542797530,tim=654854939837
+CLOSE #2225032793184:c=0,e=1,dep=3,type=3,tim=654854939884
+EXEC #2225076528760:c=50,e=50,p=0,cr=0,cu=0,mis=0,r=0,dep=3,og=4,plh=3765558045,tim=654854939963
+FETCH #2225076528760:c=50,e=50,p=0,cr=3,cu=0,mis=0,r=1,dep=3,og=4,plh=3765558045,tim=654854940035
+FETCH #2225076528760:c=6,e=6,p=0,cr=0,cu=0,mis=0,r=1,dep=3,og=4,plh=3765558045,tim=654854940078
+FETCH #2225076528760:c=5,e=5,p=0,cr=0,cu=0,mis=0,r=1,dep=3,og=4,plh=3765558045,tim=654854940110
+FETCH #2225076528760:c=5,e=5,p=0,cr=0,cu=0,mis=0,r=1,dep=3,og=4,plh=3765558045,tim=654854940135
+FETCH #2225076528760:c=4,e=4,p=0,cr=0,cu=0,mis=0,r=0,dep=3,og=4,plh=3765558045,tim=654854940159
+CLOSE #2225076528760:c=0,e=0,dep=3,type=3,tim=654854940186
+=====================
+PARSING IN CURSOR #2225076845400 len=332 dep=3 uid=0 oct=3 lid=0 tim=654854940685 hv=2698389488 ad='7ffb0e788548' sqlid='acmvv4fhdc9zh'
+select obj#,type#,ctime,mtime,stime, status, dataobj#, flags, oid$, spare1, spare2, spare3, signature, spare7, spare8, spare9, nvl(dflcollid, 16382), creappid, creverid, modappid, modverid, crepatchid, modpatchid from obj$ where owner#=:1 and name=:2 and namespace=:3 and remoteowner is null and linkname is null and subname is null
+END OF STMT
+PARSE #2225076845400:c=448,e=448,p=0,cr=0,cu=0,mis=1,r=0,dep=3,og=4,plh=0,tim=654854940685
+EXEC #2225076845400:c=1594,e=1594,p=0,cr=0,cu=0,mis=1,r=0,dep=3,og=4,plh=813480514,tim=654854942391
+FETCH #2225076845400:c=32,e=32,p=0,cr=4,cu=0,mis=0,r=1,dep=3,og=4,plh=813480514,tim=654854942466
+STAT #2225076845400 id=1 cnt=1 pid=0 pos=1 obj=18 op='TABLE ACCESS BY INDEX ROWID BATCHED OBJ$ (cr=4 pr=0 pw=0 str=1 time=33 dr=0 dw=0 us cost=4 size=124 card=1)'
+STAT #2225076845400 id=2 cnt=1 pid=1 pos=1 obj=37 op='INDEX RANGE SCAN I_OBJ2 (cr=3 pr=0 pw=0 str=1 time=26 dr=0 dw=0 us cost=3 size=0 card=1)'
+CLOSE #2225076845400:c=140,e=140,dep=3,type=3,tim=654854942641
+EXEC #2225076759520:c=14,e=15,p=0,cr=0,cu=0,mis=0,r=0,dep=3,og=4,plh=3755742892,tim=654854942695
+FETCH #2225076759520:c=17,e=17,p=0,cr=3,cu=0,mis=0,r=1,dep=3,og=4,plh=3755742892,tim=654854942751
+CLOSE #2225076759520:c=4,e=4,dep=3,type=3,tim=654854942776
+=====================
+PARSING IN CURSOR #2225032800384 len=86 dep=2 uid=0 oct=3 lid=0 tim=654854943331 hv=706081451 ad='7ffb0e520dc0' sqlid='dkpbcdcp1bwpb'
+select policy#, action#, intcol# from sys.aud_objcol_opt$	    where object# = :1
+END OF STMT
+EXEC #2225032800384:c=3961,e=3961,p=0,cr=13,cu=0,mis=1,r=0,dep=2,og=4,plh=2013599597,tim=654854943330
+FETCH #2225032800384:c=29,e=29,p=0,cr=1,cu=0,mis=0,r=0,dep=2,og=4,plh=2013599597,tim=654854943455
+STAT #2225032800384 id=1 cnt=0 pid=0 pos=1 obj=660 op='TABLE ACCESS FULL AUD_OBJCOL_OPT$ (cr=1 pr=0 pw=0 str=1 time=30 dr=0 dw=0 us cost=2 size=91 card=1)'
+CLOSE #2225032800384:c=1,e=1,dep=2,type=3,tim=654854943557
+EXEC #2225032793184:c=75,e=75,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=2542797530,tim=654854943669
+FETCH #2225032793184:c=366,e=367,p=0,cr=8,cu=0,mis=0,r=1,dep=2,og=4,plh=2542797530,tim=654854944075
+=====================
+PARSING IN CURSOR #2225076824088 len=86 dep=2 uid=0 oct=3 lid=0 tim=654854944607 hv=2426120986 ad='7ffb0e772518' sqlid='0gwaa0289rasu'
+select /*+ rule */ pos#,intcol#,col#,spare1,bo#,spare2,spare3 from icol$ where obj#=:1
+END OF STMT
+PARSE #2225076824088:c=449,e=450,p=0,cr=0,cu=0,mis=1,r=0,dep=2,og=3,plh=0,tim=654854944606
+EXEC #2225076824088:c=957,e=958,p=0,cr=0,cu=0,mis=1,r=0,dep=2,og=3,plh=299250003,tim=654854945737
+FETCH #2225076824088:c=44,e=44,p=0,cr=3,cu=0,mis=0,r=1,dep=2,og=3,plh=299250003,tim=654854945840
+FETCH #2225076824088:c=8,e=8,p=0,cr=2,cu=0,mis=0,r=1,dep=2,og=3,plh=299250003,tim=654854945893
+FETCH #2225076824088:c=5,e=5,p=0,cr=2,cu=0,mis=0,r=1,dep=2,og=3,plh=299250003,tim=654854945928
+FETCH #2225076824088:c=5,e=5,p=0,cr=2,cu=0,mis=0,r=1,dep=2,og=3,plh=299250003,tim=654854945962
+FETCH #2225076824088:c=4,e=4,p=0,cr=1,cu=0,mis=0,r=0,dep=2,og=3,plh=299250003,tim=654854945999
+STAT #2225076824088 id=1 cnt=4 pid=0 pos=1 obj=20 op='TABLE ACCESS BY INDEX ROWID ICOL$ (cr=10 pr=0 pw=0 str=1 time=49 dr=0 dw=0 us)'
+STAT #2225076824088 id=2 cnt=4 pid=1 pos=1 obj=42 op='INDEX RANGE SCAN I_ICOL1 (cr=6 pr=0 pw=0 str=1 time=48 dr=0 dw=0 us)'
+CLOSE #2225076824088:c=2,e=2,dep=2,type=3,tim=654854946258
+FETCH #2225032793184:c=12,e=13,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=2542797530,tim=654854946324
+CLOSE #2225032793184:c=1,e=2,dep=2,type=3,tim=654854946416
+EXEC #2225076528760:c=80,e=81,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=3765558045,tim=654854946553
+FETCH #2225076528760:c=72,e=72,p=0,cr=4,cu=0,mis=0,r=1,dep=2,og=4,plh=3765558045,tim=654854946648
+FETCH #2225076528760:c=6,e=6,p=0,cr=0,cu=0,mis=0,r=1,dep=2,og=4,plh=3765558045,tim=654854946690
+FETCH #2225076528760:c=5,e=5,p=0,cr=0,cu=0,mis=0,r=1,dep=2,og=4,plh=3765558045,tim=654854946717
+FETCH #2225076528760:c=4,e=4,p=0,cr=0,cu=0,mis=0,r=1,dep=2,og=4,plh=3765558045,tim=654854946740
+FETCH #2225076528760:c=9,e=9,p=0,cr=0,cu=0,mis=0,r=1,dep=2,og=4,plh=3765558045,tim=654854946772
+FETCH #2225076528760:c=4,e=4,p=0,cr=0,cu=0,mis=0,r=1,dep=2,og=4,plh=3765558045,tim=654854946799
+FETCH #2225076528760:c=4,e=4,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=3765558045,tim=654854946823
+CLOSE #2225076528760:c=1,e=0,dep=2,type=3,tim=654854946852
+=====================
+PARSING IN CURSOR #2225032813104 len=131 dep=1 uid=0 oct=3 lid=0 tim=654854947173 hv=303352660 ad='7ffb0e6817a8' sqlid='fh5ufah919kun'
+select /*+ index(idl_sb4$ i_idl_sb41) */ piece#,length,piece from idl_sb4$ where obj#=:1 and part=:2 and version=:3 order by piece#
+END OF STMT
+PARSE #2225032813104:c=30352,e=31379,p=0,cr=194,cu=0,mis=1,r=0,dep=1,og=4,plh=0,tim=654854947173
+EXEC #2225032813104:c=1062,e=1062,p=0,cr=0,cu=0,mis=1,r=0,dep=1,og=4,plh=1697022209,tim=654854948354
+FETCH #2225032813104:c=31,e=31,p=0,cr=4,cu=0,mis=0,r=1,dep=1,og=4,plh=1697022209,tim=654854948439
+FETCH #2225032813104:c=7,e=7,p=0,cr=3,cu=0,mis=0,r=1,dep=1,og=4,plh=1697022209,tim=654854948497
+FETCH #2225032813104:c=2,e=2,p=0,cr=1,cu=0,mis=0,r=0,dep=1,og=4,plh=1697022209,tim=654854948522
+STAT #2225032813104 id=1 cnt=2 pid=0 pos=1 obj=487 op='TABLE ACCESS BY INDEX ROWID IDL_SB4$ (cr=6 pr=0 pw=0 str=1 time=30 dr=0 dw=0 us cost=3 size=19 card=1)'
+STAT #2225032813104 id=2 cnt=2 pid=1 pos=1 obj=498 op='INDEX RANGE SCAN I_IDL_SB41 (cr=4 pr=0 pw=0 str=1 time=22 dr=0 dw=0 us cost=2 size=0 card=1)'
+CLOSE #2225032813104:c=7,e=6,dep=1,type=0,tim=654854948689
+=====================
+PARSING IN CURSOR #2225032813104 len=131 dep=1 uid=0 oct=3 lid=0 tim=654854949087 hv=2863203207 ad='7ffb0e6782a8' sqlid='03guhbfpak0w7'
+select /*+ index(idl_ub1$ i_idl_ub11) */ piece#,length,piece from idl_ub1$ where obj#=:1 and part=:2 and version=:3 order by piece#
+END OF STMT
+PARSE #2225032813104:c=65,e=377,p=0,cr=0,cu=0,mis=1,r=0,dep=1,og=4,plh=0,tim=654854949087
+EXEC #2225032813104:c=0,e=893,p=0,cr=0,cu=0,mis=1,r=0,dep=1,og=4,plh=3246118364,tim=654854950098
+FETCH #2225032813104:c=0,e=25,p=0,cr=4,cu=0,mis=0,r=1,dep=1,og=4,plh=3246118364,tim=654854950174
+FETCH #2225032813104:c=0,e=4,p=0,cr=1,cu=0,mis=0,r=0,dep=1,og=4,plh=3246118364,tim=654854950211
+STAT #2225032813104 id=1 cnt=1 pid=0 pos=1 obj=484 op='TABLE ACCESS BY INDEX ROWID IDL_UB1$ (cr=4 pr=0 pw=0 str=1 time=22 dr=0 dw=0 us cost=3 size=21 card=1)'
+STAT #2225032813104 id=2 cnt=1 pid=1 pos=1 obj=495 op='INDEX RANGE SCAN I_IDL_UB11 (cr=3 pr=0 pw=0 str=1 time=21 dr=0 dw=0 us cost=2 size=0 card=1)'
+CLOSE #2225032813104:c=0,e=5,dep=1,type=0,tim=654854950375
+EXEC #2225032807776:c=0,e=26,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=4006480256,tim=654854950835
+FETCH #2225032807776:c=0,e=104,p=0,cr=14,cu=0,mis=0,r=0,dep=2,og=4,plh=4006480256,tim=654854950976
+CLOSE #2225032807776:c=0,e=1,dep=2,type=3,tim=654854951009
+EXEC #2225032800384:c=0,e=30,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=2013599597,tim=654854951060
+FETCH #2225032800384:c=0,e=14,p=0,cr=1,cu=0,mis=0,r=0,dep=2,og=4,plh=2013599597,tim=654854951097
+CLOSE #2225032800384:c=0,e=1,dep=2,type=3,tim=654854951140
+EXEC #2225032793184:c=0,e=70,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=2542797530,tim=654854951238
+FETCH #2225032793184:c=0,e=238,p=0,cr=9,cu=0,mis=0,r=1,dep=2,og=4,plh=2542797530,tim=654854951498
+EXEC #2225076824088:c=0,e=17,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=3,plh=299250003,tim=654854951555
+FETCH #2225076824088:c=0,e=30,p=0,cr=3,cu=0,mis=0,r=1,dep=2,og=3,plh=299250003,tim=654854951615
+FETCH #2225076824088:c=0,e=7,p=0,cr=2,cu=0,mis=0,r=1,dep=2,og=3,plh=299250003,tim=654854951726
+FETCH #2225076824088:c=0,e=4,p=0,cr=2,cu=0,mis=0,r=1,dep=2,og=3,plh=299250003,tim=654854951759
+FETCH #2225076824088:c=0,e=3,p=0,cr=2,cu=0,mis=0,r=1,dep=2,og=3,plh=299250003,tim=654854951781
+FETCH #2225076824088:c=0,e=2,p=0,cr=1,cu=0,mis=0,r=0,dep=2,og=3,plh=299250003,tim=654854951801
+CLOSE #2225076824088:c=0,e=1,dep=2,type=3,tim=654854951828
+FETCH #2225032793184:c=0,e=5,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=2542797530,tim=654854951850
+CLOSE #2225032793184:c=0,e=1,dep=2,type=3,tim=654854951912
+EXEC #2225076528760:c=0,e=51,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=3765558045,tim=654854951989
+FETCH #2225076528760:c=0,e=43,p=0,cr=4,cu=0,mis=0,r=1,dep=2,og=4,plh=3765558045,tim=654854952053
+FETCH #2225076528760:c=0,e=6,p=0,cr=0,cu=0,mis=0,r=1,dep=2,og=4,plh=3765558045,tim=654854952088
+FETCH #2225076528760:c=0,e=5,p=0,cr=0,cu=0,mis=0,r=1,dep=2,og=4,plh=3765558045,tim=654854952115
+FETCH #2225076528760:c=0,e=4,p=0,cr=0,cu=0,mis=0,r=1,dep=2,og=4,plh=3765558045,tim=654854952139
+FETCH #2225076528760:c=0,e=5,p=0,cr=0,cu=0,mis=0,r=1,dep=2,og=4,plh=3765558045,tim=654854952164
+FETCH #2225076528760:c=0,e=5,p=0,cr=0,cu=0,mis=0,r=1,dep=2,og=4,plh=3765558045,tim=654854952191
+FETCH #2225076528760:c=0,e=3,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=3765558045,tim=654854952215
+CLOSE #2225076528760:c=0,e=0,dep=2,type=3,tim=654854952241
+=====================
+PARSING IN CURSOR #2225032813104 len=134 dep=1 uid=0 oct=3 lid=0 tim=654854952442 hv=3938540245 ad='7ffb0e66eda8' sqlid='9tt2m0mpc2qqp'
+select /*+ index(idl_char$ i_idl_char1) */ piece#,length,piece from idl_char$ where obj#=:1 and part=:2 and version=:3 order by piece#
+END OF STMT
+PARSE #2225032813104:c=0,e=2047,p=0,cr=53,cu=0,mis=1,r=0,dep=1,og=4,plh=0,tim=654854952441
+EXEC #2225032813104:c=0,e=866,p=0,cr=0,cu=0,mis=1,r=0,dep=1,og=4,plh=1319326155,tim=654854953417
+FETCH #2225032813104:c=0,e=21,p=0,cr=4,cu=0,mis=0,r=1,dep=1,og=4,plh=1319326155,tim=654854953488
+FETCH #2225032813104:c=0,e=3,p=0,cr=1,cu=0,mis=0,r=0,dep=1,og=4,plh=1319326155,tim=654854953553
+STAT #2225032813104 id=1 cnt=1 pid=0 pos=1 obj=485 op='TABLE ACCESS BY INDEX ROWID IDL_CHAR$ (cr=4 pr=0 pw=0 str=1 time=19 dr=0 dw=0 us cost=3 size=21 card=1)'
+STAT #2225032813104 id=2 cnt=1 pid=1 pos=1 obj=496 op='INDEX RANGE SCAN I_IDL_CHAR1 (cr=3 pr=0 pw=0 str=1 time=15 dr=0 dw=0 us cost=2 size=0 card=1)'
+CLOSE #2225032813104:c=0,e=5,dep=1,type=0,tim=654854953733
+EXEC #2225032807776:c=0,e=22,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=4006480256,tim=654854954132
+FETCH #2225032807776:c=0,e=59,p=0,cr=14,cu=0,mis=0,r=0,dep=2,og=4,plh=4006480256,tim=654854954227
+CLOSE #2225032807776:c=0,e=0,dep=2,type=3,tim=654854954255
+EXEC #2225032800384:c=0,e=27,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=2013599597,tim=654854954303
+FETCH #2225032800384:c=0,e=11,p=0,cr=1,cu=0,mis=0,r=0,dep=2,og=4,plh=2013599597,tim=654854954337
+CLOSE #2225032800384:c=0,e=1,dep=2,type=3,tim=654854954362
+EXEC #2225032793184:c=0,e=52,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=2542797530,tim=654854954440
+FETCH #2225032793184:c=0,e=165,p=0,cr=8,cu=0,mis=0,r=1,dep=2,og=4,plh=2542797530,tim=654854954626
+EXEC #2225076824088:c=0,e=16,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=3,plh=299250003,tim=654854954680
+FETCH #2225076824088:c=0,e=11,p=0,cr=3,cu=0,mis=0,r=1,dep=2,og=3,plh=299250003,tim=654854954711
+FETCH #2225076824088:c=0,e=5,p=0,cr=2,cu=0,mis=0,r=1,dep=2,og=3,plh=299250003,tim=654854954738
+FETCH #2225076824088:c=0,e=3,p=0,cr=2,cu=0,mis=0,r=1,dep=2,og=3,plh=299250003,tim=654854954760
+FETCH #2225076824088:c=0,e=3,p=0,cr=2,cu=0,mis=0,r=1,dep=2,og=3,plh=299250003,tim=654854954781
+FETCH #2225076824088:c=0,e=2,p=0,cr=1,cu=0,mis=0,r=0,dep=2,og=3,plh=299250003,tim=654854954801
+CLOSE #2225076824088:c=0,e=1,dep=2,type=3,tim=654854954826
+FETCH #2225032793184:c=0,e=4,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=2542797530,tim=654854954847
+CLOSE #2225032793184:c=0,e=1,dep=2,type=3,tim=654854954879
+EXEC #2225076528760:c=5826,e=42,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=3765558045,tim=654854954964
+FETCH #2225076528760:c=41,e=41,p=0,cr=4,cu=0,mis=0,r=1,dep=2,og=4,plh=3765558045,tim=654854955088
+FETCH #2225076528760:c=6,e=6,p=0,cr=0,cu=0,mis=0,r=1,dep=2,og=4,plh=3765558045,tim=654854955133
+FETCH #2225076528760:c=5,e=5,p=0,cr=0,cu=0,mis=0,r=1,dep=2,og=4,plh=3765558045,tim=654854955160
+FETCH #2225076528760:c=3,e=4,p=0,cr=0,cu=0,mis=0,r=1,dep=2,og=4,plh=3765558045,tim=654854955183
+FETCH #2225076528760:c=4,e=4,p=0,cr=0,cu=0,mis=0,r=1,dep=2,og=4,plh=3765558045,tim=654854955207
+FETCH #2225076528760:c=4,e=4,p=0,cr=0,cu=0,mis=0,r=1,dep=2,og=4,plh=3765558045,tim=654854955233
+FETCH #2225076528760:c=4,e=4,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=3765558045,tim=654854955257
+CLOSE #2225076528760:c=0,e=0,dep=2,type=3,tim=654854955285
+=====================
+PARSING IN CURSOR #2225032813104 len=131 dep=1 uid=0 oct=3 lid=0 tim=654854955484 hv=255652757 ad='7ffb0e6658a8' sqlid='a3jpjzh7mtwwp'
+select /*+ index(idl_ub2$ i_idl_ub21) */ piece#,length,piece from idl_ub2$ where obj#=:1 and part=:2 and version=:3 order by piece#
+END OF STMT
+PARSE #2225032813104:c=6346,e=1732,p=0,cr=52,cu=0,mis=1,r=0,dep=1,og=4,plh=0,tim=654854955484
+EXEC #2225032813104:c=872,e=872,p=0,cr=0,cu=0,mis=1,r=0,dep=1,og=4,plh=2317816222,tim=654854956465
+FETCH #2225032813104:c=19,e=19,p=0,cr=4,cu=0,mis=0,r=1,dep=1,og=4,plh=2317816222,tim=654854956536
+FETCH #2225032813104:c=6,e=6,p=0,cr=3,cu=0,mis=0,r=1,dep=1,og=4,plh=2317816222,tim=654854956577
+STAT #2225032813104 id=1 cnt=2 pid=0 pos=1 obj=486 op='TABLE ACCESS BY INDEX ROWID IDL_UB2$ (cr=5 pr=0 pw=0 str=1 time=18 dr=0 dw=0 us cost=3 size=42 card=2)'
+STAT #2225032813104 id=2 cnt=2 pid=1 pos=1 obj=497 op='INDEX RANGE SCAN I_IDL_UB21 (cr=3 pr=0 pw=0 str=1 time=13 dr=0 dw=0 us cost=2 size=0 card=2)'
+CLOSE #2225032813104:c=136,e=137,dep=1,type=0,tim=654854956748
+=====================
+PARSING IN CURSOR #2225032328416 len=766 dep=0 uid=136 oct=47 lid=136 tim=654854958325 hv=3057895740 ad='7ffb21fa6780' sqlid='6tq2v9kv47k9w'
+DECLARE
+    v_ready_bat BATTERIES.battery_id%TYPE;
+    v_low_bat	BATTERIES.battery_id%TYPE;
+    v_tier	VARCHAR2(30) := 'COMMERCIAL_TAXI';
+    v_swap_id	SWAP_TRANSACTIONS.swap_id%TYPE;
+    v_fee	PAYMENTS.amount_rwf%TYPE;
+BEGIN
+    pkg_voltswap_security.set_test_date(DATE '2026-12-05');
+    SELECT battery_id INTO v_ready_bat FROM BATTERIES WHERE current_station_id = 'BS007' AND health_status = 'CHARGED' AND current_soc_pct >= 90 AND ROWNUM = 1;
+    SELECT battery_id INTO v_low_bat FROM BATTERIES WHERE health_status = 'PENDING_INSPECTION' AND ROWNUM = 1;
+    prc_process_battery_swap('CUST_1001', 'BS007', v_low_bat, v_ready_bat, 'MTN_MOMO', 'Trace_Operator', v_tier, v_swap_id, v_fee);
+    ROLLBACK;
+    pkg_voltswap_security.clear_test_date;
+END;
+
+END OF STMT
+PARSE #2225032328416:c=41141,e=44878,p=0,cr=324,cu=0,mis=1,r=0,dep=0,og=1,plh=0,tim=654854958325
+=====================
+PARSING IN CURSOR #2225076812480 len=42 dep=2 uid=0 oct=3 lid=0 tim=654854959366 hv=844002283 ad='7ffb0875b1d8' sqlid='ftj9uawt4wwzb'
+select condition from cdef$ where rowid=:1
+END OF STMT
+PARSE #2225076812480:c=294,e=294,p=0,cr=0,cu=0,mis=1,r=0,dep=2,og=4,plh=0,tim=654854959366
+EXEC #2225076812480:c=616,e=616,p=0,cr=0,cu=0,mis=1,r=0,dep=2,og=4,plh=1884964958,tim=654854960096
+FETCH #2225076812480:c=14,e=14,p=0,cr=2,cu=0,mis=0,r=1,dep=2,og=4,plh=1884964958,tim=654854960160
+STAT #2225076812480 id=1 cnt=1 pid=0 pos=1 obj=31 op='TABLE ACCESS BY USER ROWID CDEF$ (cr=1 pr=0 pw=0 str=1 time=11 dr=0 dw=0 us cost=1 size=15 card=1)'
+CLOSE #2225076812480:c=74,e=74,dep=2,type=0,tim=654854960258
+=====================
+PARSING IN CURSOR #2225076812480 len=42 dep=2 uid=0 oct=3 lid=0 tim=654854960323 hv=844002283 ad='7ffb0875b1d8' sqlid='ftj9uawt4wwzb'
+select condition from cdef$ where rowid=:1
+END OF STMT
+PARSE #2225076812480:c=17,e=17,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=654854960323
+EXEC #2225076812480:c=17,e=17,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=654854960475
+FETCH #2225076812480:c=11,e=11,p=0,cr=2,cu=0,mis=0,r=1,dep=2,og=4,plh=1884964958,tim=654854960522
+STAT #2225076812480 id=1 cnt=1 pid=0 pos=1 obj=31 op='TABLE ACCESS BY USER ROWID CDEF$ (cr=1 pr=0 pw=0 str=1 time=7 dr=0 dw=0 us cost=1 size=15 card=1)'
+CLOSE #2225076812480:c=118,e=118,dep=2,type=0,tim=654854960743
+=====================
+PARSING IN CURSOR #2225076811424 len=759 dep=2 uid=136 oct=3 lid=136 tim=654854962052 hv=3867217533 ad='7ffb00306268' sqlid='f7tmyjrm823mx'
+SELECT /* OPT_DYN_SAMP */ /*+ ALL_ROWS IGNORE_WHERE_CLAUSE RESULT_CACHE(SNAPSHOT=3600) opt_param('parallel_execution_enabled', 'false') NO_PARALLEL(SAMPLESUB) NO_PARALLEL_INDEX(SAMPLESUB) NO_SQL_TUNE */ NVL(SUM(C1),:"SYS_B_00"), NVL(SUM(C2),:"SYS_B_01"), NVL(SUM(C3),:"SYS_B_02") FROM (SELECT /*+ IGNORE_WHERE_CLAUSE NO_PARALLEL("BATTERIES") FULL("BATTERIES") NO_PARALLEL_INDEX("BATTERIES") */ :"SYS_B_03" AS C1, CASE WHEN "BATTERIES"."CURRENT_STATION_ID"=:"SYS_B_04" AND "BATTERIES"."HEALTH_STATUS"=:"SYS_B_05" AND "BATTERIES"."CURRENT_SOC_PCT">=:"SYS_B_06" THEN :"SYS_B_07" ELSE :"SYS_B_08" END AS C2, CASE WHEN "BATTERIES"."CURRENT_STATION_ID"=:"SYS_B_09" THEN :"SYS_B_10" ELSE :"SYS_B_11" END AS C3 FROM "FELICIEN_ADMIN"."BATTERIES" "BATTERIES") SAMPLESUB
+END OF STMT
+PARSE #2225076811424:c=565,e=565,p=0,cr=0,cu=0,mis=1,r=0,dep=2,og=1,plh=0,tim=654854962051
+EXEC #2225076811424:c=2040,e=2040,p=0,cr=0,cu=0,mis=1,r=0,dep=2,og=1,plh=2404164412,tim=654854964260
+FETCH #2225076811424:c=34,e=34,p=0,cr=0,cu=0,mis=0,r=1,dep=2,og=1,plh=2404164412,tim=654854964360
+STAT #2225076811424 id=1 cnt=1 pid=0 pos=1 obj=0 op='RESULT CACHE  08smqdjfmcv670kd17rn4zy0rn (cr=0 pr=0 pw=0 str=1 time=28 dr=0 dw=0 us)'
+STAT #2225076811424 id=2 cnt=0 pid=1 pos=1 obj=0 op='SORT AGGREGATE (cr=0 pr=0 pw=0 str=0 time=0 dr=0 dw=0 us)'
+STAT #2225076811424 id=3 cnt=0 pid=2 pos=1 obj=74485 op='TABLE ACCESS FULL BATTERIES (cr=0 pr=0 pw=0 str=0 time=0 dr=0 dw=0 us cost=2 size=3198 card=82)'
+CLOSE #2225076811424:c=7,e=7,dep=2,type=0,tim=654854964592
+=====================
+PARSING IN CURSOR #2225076706144 len=759 dep=2 uid=136 oct=3 lid=136 tim=654854965036 hv=3867217533 ad='7ffb00306268' sqlid='f7tmyjrm823mx'
+SELECT /* OPT_DYN_SAMP */ /*+ ALL_ROWS IGNORE_WHERE_CLAUSE RESULT_CACHE(SNAPSHOT=3600) opt_param('parallel_execution_enabled', 'false') NO_PARALLEL(SAMPLESUB) NO_PARALLEL_INDEX(SAMPLESUB) NO_SQL_TUNE */ NVL(SUM(C1),:"SYS_B_00"), NVL(SUM(C2),:"SYS_B_01"), NVL(SUM(C3),:"SYS_B_02") FROM (SELECT /*+ IGNORE_WHERE_CLAUSE NO_PARALLEL("BATTERIES") FULL("BATTERIES") NO_PARALLEL_INDEX("BATTERIES") */ :"SYS_B_03" AS C1, CASE WHEN "BATTERIES"."CURRENT_STATION_ID"=:"SYS_B_04" AND "BATTERIES"."HEALTH_STATUS"=:"SYS_B_05" AND "BATTERIES"."CURRENT_SOC_PCT">=:"SYS_B_06" THEN :"SYS_B_07" ELSE :"SYS_B_08" END AS C2, CASE WHEN "BATTERIES"."CURRENT_STATION_ID"=:"SYS_B_09" THEN :"SYS_B_10" ELSE :"SYS_B_11" END AS C3 FROM "FELICIEN_ADMIN"."BATTERIES" "BATTERIES") SAMPLESUB
+END OF STMT
+PARSE #2225076706144:c=1,e=116,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=1,plh=2404164412,tim=654854965035
+EXEC #2225076706144:c=0,e=23,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=1,plh=2404164412,tim=654854965159
+FETCH #2225076706144:c=0,e=11,p=0,cr=0,cu=0,mis=0,r=1,dep=2,og=1,plh=2404164412,tim=654854965191
+STAT #2225076706144 id=1 cnt=1 pid=0 pos=1 obj=0 op='RESULT CACHE  08smqdjfmcv670kd17rn4zy0rn (cr=0 pr=0 pw=0 str=1 time=10 dr=0 dw=0 us)'
+STAT #2225076706144 id=2 cnt=0 pid=1 pos=1 obj=0 op='SORT AGGREGATE (cr=0 pr=0 pw=0 str=0 time=0 dr=0 dw=0 us)'
+STAT #2225076706144 id=3 cnt=0 pid=2 pos=1 obj=74485 op='TABLE ACCESS FULL BATTERIES (cr=0 pr=0 pw=0 str=0 time=0 dr=0 dw=0 us cost=2 size=3198 card=82)'
+CLOSE #2225076706144:c=0,e=5,dep=2,type=0,tim=654854965377
+EXEC #2225032807776:c=0,e=28,p=0,cr=0,cu=0,mis=0,r=0,dep=3,og=4,plh=4006480256,tim=654854966067
+FETCH #2225032807776:c=0,e=72,p=0,cr=14,cu=0,mis=0,r=0,dep=3,og=4,plh=4006480256,tim=654854966179
+CLOSE #2225032807776:c=0,e=1,dep=3,type=3,tim=654854966210
+EXEC #2225032800384:c=0,e=29,p=0,cr=0,cu=0,mis=0,r=0,dep=3,og=4,plh=2013599597,tim=654854966260
+FETCH #2225032800384:c=0,e=13,p=0,cr=1,cu=0,mis=0,r=0,dep=3,og=4,plh=2013599597,tim=654854966296
+CLOSE #2225032800384:c=0,e=0,dep=3,type=3,tim=654854966335
+EXEC #2225032793184:c=0,e=89,p=0,cr=0,cu=0,mis=0,r=0,dep=3,og=4,plh=2542797530,tim=654854966465
+WAIT #2225032793184: nam='Allocate UGA memory from OS' ela=21 Bytes=131072 where=1 p3=0 obj#=4294967295 tim=654854966664
+FETCH #2225032793184:c=0,e=368,p=0,cr=7,cu=0,mis=0,r=1,dep=3,og=4,plh=2542797530,tim=654854966856
+EXEC #2225076824088:c=0,e=23,p=0,cr=0,cu=0,mis=0,r=0,dep=3,og=3,plh=299250003,tim=654854966923
+FETCH #2225076824088:c=0,e=36,p=0,cr=3,cu=0,mis=0,r=1,dep=3,og=3,plh=299250003,tim=654854966981
+FETCH #2225076824088:c=0,e=5,p=0,cr=2,cu=0,mis=0,r=1,dep=3,og=3,plh=299250003,tim=654854967012
+FETCH #2225076824088:c=0,e=2,p=0,cr=1,cu=0,mis=0,r=0,dep=3,og=3,plh=299250003,tim=654854967034
+CLOSE #2225076824088:c=0,e=1,dep=3,type=3,tim=654854967062
+FETCH #2225032793184:c=0,e=5,p=0,cr=0,cu=0,mis=0,r=0,dep=3,og=4,plh=2542797530,tim=654854967085
+CLOSE #2225032793184:c=0,e=0,dep=3,type=3,tim=654854967124
+EXEC #2225076528760:c=0,e=61,p=0,cr=0,cu=0,mis=0,r=0,dep=3,og=4,plh=3765558045,tim=654854967213
+FETCH #2225076528760:c=0,e=44,p=0,cr=3,cu=0,mis=0,r=1,dep=3,og=4,plh=3765558045,tim=654854967280
+FETCH #2225076528760:c=0,e=8,p=0,cr=0,cu=0,mis=0,r=1,dep=3,og=4,plh=3765558045,tim=654854967320
+FETCH #2225076528760:c=0,e=4,p=0,cr=0,cu=0,mis=0,r=1,dep=3,og=4,plh=3765558045,tim=654854967348
+FETCH #2225076528760:c=0,e=5,p=0,cr=0,cu=0,mis=0,r=1,dep=3,og=4,plh=3765558045,tim=654854967374
+FETCH #2225076528760:c=0,e=4,p=0,cr=0,cu=0,mis=0,r=1,dep=3,og=4,plh=3765558045,tim=654854967398
+FETCH #2225076528760:c=0,e=4,p=0,cr=0,cu=0,mis=0,r=0,dep=3,og=4,plh=3765558045,tim=654854967424
+CLOSE #2225076528760:c=0,e=1,dep=3,type=3,tim=654854967454
+=====================
+PARSING IN CURSOR #2225076707040 len=210 dep=2 uid=0 oct=3 lid=0 tim=654854967711 hv=654923690 ad='7ffb08d0ab40' sqlid='2vbuum4mhkpxa'
+select count(*) from sys.col_group_usage$  where obj# = :1 and cols = :2 and trunc(sysdate) = trunc(timestamp) and bitand(flags, :3) = :3 and (:4 is null or cols_range like '%' || replace(:4, ',' , '%') || '%')
+END OF STMT
+PARSE #2225076707040:c=0,e=2159,p=0,cr=46,cu=0,mis=1,r=0,dep=2,og=4,plh=0,tim=654854967710
+EXEC #2225076707040:c=0,e=1112,p=0,cr=0,cu=0,mis=1,r=0,dep=2,og=4,plh=1347681019,tim=654854968930
+FETCH #2225076707040:c=22,e=22,p=0,cr=2,cu=0,mis=0,r=1,dep=2,og=4,plh=1347681019,tim=654854969011
+STAT #2225076707040 id=1 cnt=1 pid=0 pos=1 obj=0 op='SORT AGGREGATE (cr=2 pr=0 pw=0 str=1 time=25 dr=0 dw=0 us)'
+STAT #2225076707040 id=2 cnt=1 pid=1 pos=1 obj=810 op='TABLE ACCESS BY INDEX ROWID COL_GROUP_USAGE$ (cr=2 pr=0 pw=0 str=1 time=22 dr=0 dw=0 us cost=1 size=22 card=1)'
+STAT #2225076707040 id=3 cnt=1 pid=2 pos=1 obj=811 op='INDEX UNIQUE SCAN PK_COL_GROUP_USAGE$ (cr=1 pr=0 pw=0 str=1 time=6 dr=0 dw=0 us cost=0 size=0 card=1)'
+CLOSE #2225076707040:c=0,e=1,dep=2,type=3,tim=654854969223
+=====================
+PARSING IN CURSOR #2225076816464 len=138 dep=1 uid=136 oct=3 lid=136 tim=654854969701 hv=151646072 ad='7ffaf9c788e0' sqlid='f2u8w4h4hmvvs'
+SELECT BATTERY_ID FROM BATTERIES WHERE CURRENT_STATION_ID = 'BS007' AND HEALTH_STATUS = 'CHARGED' AND CURRENT_SOC_PCT >= 90 AND ROWNUM = 1
+END OF STMT
+PARSE #2225076816464:c=12769,e=11169,p=0,cr=57,cu=0,mis=1,r=0,dep=1,og=1,plh=4133687714,tim=654854969700
+EXEC #2225076816464:c=19,e=18,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=1,plh=4133687714,tim=654854969814
+FETCH #2225076816464:c=20,e=20,p=0,cr=2,cu=0,mis=0,r=1,dep=1,og=1,plh=4133687714,tim=654854969866
+STAT #2225076816464 id=1 cnt=1 pid=0 pos=1 obj=0 op='COUNT STOPKEY (cr=2 pr=0 pw=0 str=1 time=22 dr=0 dw=0 us)'
+STAT #2225076816464 id=2 cnt=1 pid=1 pos=1 obj=74485 op='TABLE ACCESS BY INDEX ROWID BATCHED BATTERIES (cr=2 pr=0 pw=0 str=1 time=17 dr=0 dw=0 us cost=2 size=102 card=2)'
+STAT #2225076816464 id=3 cnt=2 pid=2 pos=1 obj=74508 op='INDEX RANGE SCAN IDX_BATTERIES_STATION_ID (cr=1 pr=0 pw=0 str=1 time=8 dr=0 dw=0 us cost=1 size=0 card=2)'
+CLOSE #2225076816464:c=1,e=1,dep=1,type=3,tim=654854970259
+=====================
+PARSING IN CURSOR #2225043675040 len=42 dep=2 uid=0 oct=3 lid=0 tim=654854970801 hv=844002283 ad='7ffb0875b1d8' sqlid='ftj9uawt4wwzb'
+select condition from cdef$ where rowid=:1
+END OF STMT
+PARSE #2225043675040:c=22,e=22,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=654854970801
+EXEC #2225043675040:c=17,e=17,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=654854970939
+FETCH #2225043675040:c=15,e=15,p=0,cr=2,cu=0,mis=0,r=1,dep=2,og=4,plh=1884964958,tim=654854970978
+STAT #2225043675040 id=1 cnt=1 pid=0 pos=1 obj=31 op='TABLE ACCESS BY USER ROWID CDEF$ (cr=1 pr=0 pw=0 str=1 time=12 dr=0 dw=0 us cost=1 size=15 card=1)'
+CLOSE #2225043675040:c=79,e=78,dep=2,type=1,tim=654854971096
+=====================
+PARSING IN CURSOR #2225043671056 len=531 dep=2 uid=136 oct=3 lid=136 tim=654854971720 hv=7776170 ad='7ffaf97dba40' sqlid='frzy8qh07d9xa'
+SELECT /* OPT_DYN_SAMP */ /*+ ALL_ROWS IGNORE_WHERE_CLAUSE RESULT_CACHE(SNAPSHOT=3600) opt_param('parallel_execution_enabled', 'false') NO_PARALLEL(SAMPLESUB) NO_PARALLEL_INDEX(SAMPLESUB) NO_SQL_TUNE */ NVL(SUM(C1),:"SYS_B_0"), NVL(SUM(C2),:"SYS_B_1") FROM (SELECT /*+ IGNORE_WHERE_CLAUSE NO_PARALLEL("BATTERIES") FULL("BATTERIES") NO_PARALLEL_INDEX("BATTERIES") */ :"SYS_B_2" AS C1, CASE WHEN "BATTERIES"."HEALTH_STATUS"=:"SYS_B_3" THEN :"SYS_B_4" ELSE :"SYS_B_5" END AS C2 FROM "FELICIEN_ADMIN"."BATTERIES" "BATTERIES") SAMPLESUB
+END OF STMT
+PARSE #2225043671056:c=272,e=272,p=0,cr=0,cu=0,mis=1,r=0,dep=2,og=1,plh=0,tim=654854971719
+EXEC #2225043671056:c=984,e=983,p=0,cr=0,cu=0,mis=1,r=0,dep=2,og=1,plh=2404164412,tim=654854972799
+FETCH #2225043671056:c=14,e=14,p=0,cr=0,cu=0,mis=0,r=1,dep=2,og=1,plh=2404164412,tim=654854972854
+STAT #2225043671056 id=1 cnt=1 pid=0 pos=1 obj=0 op='RESULT CACHE  asmjct3kuh1hyc7nnnx94df28r (cr=0 pr=0 pw=0 str=1 time=13 dr=0 dw=0 us)'
+STAT #2225043671056 id=2 cnt=0 pid=1 pos=1 obj=0 op='SORT AGGREGATE (cr=0 pr=0 pw=0 str=0 time=0 dr=0 dw=0 us)'
+STAT #2225043671056 id=3 cnt=0 pid=2 pos=1 obj=74485 op='TABLE ACCESS FULL BATTERIES (cr=0 pr=0 pw=0 str=0 time=0 dr=0 dw=0 us cost=2 size=1148 card=82)'
+CLOSE #2225043671056:c=5,e=5,dep=2,type=0,tim=654854973067
+=====================
+PARSING IN CURSOR #2225043671056 len=531 dep=2 uid=136 oct=3 lid=136 tim=654854973316 hv=7776170 ad='7ffaf97dba40' sqlid='frzy8qh07d9xa'
+SELECT /* OPT_DYN_SAMP */ /*+ ALL_ROWS IGNORE_WHERE_CLAUSE RESULT_CACHE(SNAPSHOT=3600) opt_param('parallel_execution_enabled', 'false') NO_PARALLEL(SAMPLESUB) NO_PARALLEL_INDEX(SAMPLESUB) NO_SQL_TUNE */ NVL(SUM(C1),:"SYS_B_0"), NVL(SUM(C2),:"SYS_B_1") FROM (SELECT /*+ IGNORE_WHERE_CLAUSE NO_PARALLEL("BATTERIES") FULL("BATTERIES") NO_PARALLEL_INDEX("BATTERIES") */ :"SYS_B_2" AS C1, CASE WHEN "BATTERIES"."HEALTH_STATUS"=:"SYS_B_3" THEN :"SYS_B_4" ELSE :"SYS_B_5" END AS C2 FROM "FELICIEN_ADMIN"."BATTERIES" "BATTERIES") SAMPLESUB
+END OF STMT
+PARSE #2225043671056:c=60,e=60,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=1,plh=2404164412,tim=654854973315
+EXEC #2225043671056:c=18,e=17,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=1,plh=2404164412,tim=654854973427
+FETCH #2225043671056:c=8,e=8,p=0,cr=0,cu=0,mis=0,r=1,dep=2,og=1,plh=2404164412,tim=654854973455
+STAT #2225043671056 id=1 cnt=1 pid=0 pos=1 obj=0 op='RESULT CACHE  asmjct3kuh1hyc7nnnx94df28r (cr=0 pr=0 pw=0 str=1 time=7 dr=0 dw=0 us)'
+STAT #2225043671056 id=2 cnt=0 pid=1 pos=1 obj=0 op='SORT AGGREGATE (cr=0 pr=0 pw=0 str=0 time=0 dr=0 dw=0 us)'
+STAT #2225043671056 id=3 cnt=0 pid=2 pos=1 obj=74485 op='TABLE ACCESS FULL BATTERIES (cr=0 pr=0 pw=0 str=0 time=0 dr=0 dw=0 us cost=2 size=1148 card=82)'
+CLOSE #2225043671056:c=3,e=3,dep=2,type=0,tim=654854973638
+=====================
+PARSING IN CURSOR #2225043677968 len=90 dep=1 uid=136 oct=3 lid=136 tim=654854974062 hv=1067321401 ad='7ffb2188d6d8' sqlid='9gsndgcztw21t'
+SELECT BATTERY_ID FROM BATTERIES WHERE HEALTH_STATUS = 'PENDING_INSPECTION' AND ROWNUM = 1
+END OF STMT
+PARSE #2225043677968:c=3759,e=3759,p=0,cr=7,cu=0,mis=1,r=0,dep=1,og=1,plh=96364151,tim=654854974062
+EXEC #2225043677968:c=16,e=16,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=1,plh=96364151,tim=654854974171
+FETCH #2225043677968:c=35,e=35,p=0,cr=6,cu=0,mis=0,r=1,dep=1,og=1,plh=96364151,tim=654854974233
+STAT #2225043677968 id=1 cnt=1 pid=0 pos=1 obj=0 op='COUNT STOPKEY (cr=6 pr=0 pw=0 str=1 time=38 dr=0 dw=0 us)'
+STAT #2225043677968 id=2 cnt=1 pid=1 pos=1 obj=74485 op='TABLE ACCESS FULL BATTERIES (cr=6 pr=0 pw=0 str=1 time=33 dr=0 dw=0 us cost=2 size=858 card=33)'
+CLOSE #2225043677968:c=1,e=1,dep=1,type=3,tim=654854974394
+EXEC #2225032807776:c=16,e=15,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=4,plh=4006480256,tim=654854974472
+FETCH #2225032807776:c=100,e=100,p=0,cr=14,cu=0,mis=0,r=0,dep=1,og=4,plh=4006480256,tim=654854974597
+CLOSE #2225032807776:c=0,e=0,dep=1,type=3,tim=654854974626
+EXEC #2225032800384:c=11,e=11,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=4,plh=2013599597,tim=654854974657
+FETCH #2225032800384:c=12,e=12,p=0,cr=1,cu=0,mis=0,r=0,dep=1,og=4,plh=2013599597,tim=654854974688
+CLOSE #2225032800384:c=0,e=0,dep=1,type=3,tim=654854974710
+=====================
+PARSING IN CURSOR #2225043748328 len=24 dep=1 uid=136 oct=46 lid=136 tim=654854974766 hv=956856959 ad='0' sqlid='8t6q00nwhhymz'
+SAVEPOINT SP_BEFORE_SWAP
+END OF STMT
+PARSE #2225043748328:c=5,e=5,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=0,plh=0,tim=654854974766
+EXEC #2225043748328:c=21,e=21,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=0,plh=0,tim=654854974858
+CLOSE #2225043748328:c=0,e=0,dep=1,type=3,tim=654854974879
+=====================
+PARSING IN CURSOR #2225043742472 len=74 dep=1 uid=136 oct=3 lid=136 tim=654854975102 hv=2045272383 ad='7ffb00e6da78' sqlid='gtwwjhpwyhs9z'
+SELECT ACCOUNT_STATUS FROM CUSTOMERS WHERE CUSTOMER_ID = UPPER(TRIM(:B1 ))
+END OF STMT
+PARSE #2225043742472:c=187,e=187,p=0,cr=0,cu=0,mis=1,r=0,dep=1,og=1,plh=0,tim=654854975101
+PARSE #2225043675040:c=12,e=12,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=654854975530
+EXEC #2225043675040:c=16,e=16,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=654854975596
+FETCH #2225043675040:c=11,e=11,p=0,cr=2,cu=0,mis=0,r=1,dep=2,og=4,plh=1884964958,tim=654854975631
+CLOSE #2225043675040:c=7,e=7,dep=2,type=3,tim=654854975659
+EXEC #2225043742472:c=1109,e=1109,p=0,cr=2,cu=0,mis=1,r=0,dep=1,og=1,plh=1771371671,tim=654854976297
+FETCH #2225043742472:c=13,e=13,p=0,cr=2,cu=0,mis=0,r=1,dep=1,og=1,plh=1771371671,tim=654854976356
+STAT #2225043742472 id=1 cnt=1 pid=0 pos=1 obj=74482 op='TABLE ACCESS BY INDEX ROWID CUSTOMERS (cr=2 pr=0 pw=0 str=1 time=15 dr=0 dw=0 us cost=1 size=24 card=1)'
+STAT #2225043742472 id=2 cnt=1 pid=1 pos=1 obj=74491 op='INDEX UNIQUE SCAN PK_CUSTOMERS (cr=1 pr=0 pw=0 str=1 time=9 dr=0 dw=0 us cost=1 size=0 card=1)'
+CLOSE #2225043742472:c=0,e=1,dep=1,type=3,tim=654854976527
+EXEC #2225032807776:c=14,e=14,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=4,plh=4006480256,tim=654854976601
+FETCH #2225032807776:c=63,e=63,p=0,cr=14,cu=0,mis=0,r=0,dep=1,og=4,plh=4006480256,tim=654854976688
+CLOSE #2225032807776:c=0,e=0,dep=1,type=3,tim=654854976716
+EXEC #2225032800384:c=11,e=11,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=4,plh=2013599597,tim=654854976747
+FETCH #2225032800384:c=9,e=10,p=0,cr=1,cu=0,mis=0,r=0,dep=1,og=4,plh=2013599597,tim=654854976775
+CLOSE #2225032800384:c=0,e=0,dep=1,type=3,tim=654854976797
+=====================
+PARSING IN CURSOR #2225076810192 len=109 dep=1 uid=136 oct=3 lid=136 tim=654854977060 hv=1669739922 ad='7ffb21c70598' sqlid='4y02p09jscdck'
+SELECT CURRENT_STATION_ID, CURRENT_SOC_PCT, HEALTH_STATUS FROM BATTERIES WHERE BATTERY_ID = UPPER(TRIM(:B1 ))
+END OF STMT
+PARSE #2225076810192:c=221,e=221,p=0,cr=0,cu=0,mis=1,r=0,dep=1,og=1,plh=0,tim=654854977059
+PARSE #2225043675040:c=11,e=11,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=654854977587
+EXEC #2225043675040:c=19,e=19,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=654854977681
+FETCH #2225043675040:c=12,e=13,p=0,cr=2,cu=0,mis=0,r=1,dep=2,og=4,plh=1884964958,tim=654854977718
+CLOSE #2225043675040:c=8,e=8,dep=2,type=3,tim=654854977748
+PARSE #2225043675040:c=7,e=7,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=654854977808
+EXEC #2225043675040:c=11,e=11,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=654854977849
+FETCH #2225043675040:c=6,e=6,p=0,cr=2,cu=0,mis=0,r=1,dep=2,og=4,plh=1884964958,tim=654854977876
+CLOSE #2225043675040:c=5,e=5,dep=2,type=3,tim=654854977909
+EXEC #2225076810192:c=1601,e=1601,p=0,cr=4,cu=0,mis=1,r=0,dep=1,og=1,plh=2098520921,tim=654854978799
+FETCH #2225076810192:c=19,e=19,p=0,cr=2,cu=0,mis=0,r=1,dep=1,og=1,plh=2098520921,tim=654854978877
+STAT #2225076810192 id=1 cnt=1 pid=0 pos=1 obj=74485 op='TABLE ACCESS BY INDEX ROWID BATTERIES (cr=2 pr=0 pw=0 str=1 time=21 dr=0 dw=0 us cost=1 size=51 card=1)'
+STAT #2225076810192 id=2 cnt=1 pid=1 pos=1 obj=74494 op='INDEX UNIQUE SCAN PK_BATTERIES (cr=1 pr=0 pw=0 str=1 time=12 dr=0 dw=0 us cost=1 size=0 card=1)'
+CLOSE #2225076810192:c=0,e=1,dep=1,type=3,tim=654854979094
+=====================
+PARSING IN CURSOR #2225076806048 len=95 dep=1 uid=136 oct=3 lid=136 tim=654854979381 hv=4222141421 ad='7ffb0ec6edc0' sqlid='a11vmvrxujhzd'
+SELECT CURRENT_SOC_PCT, MODEL_ID FROM BATTERIES WHERE BATTERY_ID = UPPER(TRIM(:B1 )) FOR UPDATE
+END OF STMT
+PARSE #2225076806048:c=0,e=223,p=0,cr=0,cu=0,mis=1,r=0,dep=1,og=1,plh=0,tim=654854979381
+PARSE #2225043675040:c=0,e=22,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=654854979975
+EXEC #2225043675040:c=0,e=32,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=654854980111
+FETCH #2225043675040:c=0,e=18,p=0,cr=2,cu=0,mis=0,r=1,dep=2,og=4,plh=1884964958,tim=654854980161
+CLOSE #2225043675040:c=0,e=10,dep=2,type=3,tim=654854980192
+EXEC #2225076806048:c=0,e=1977,p=0,cr=4,cu=3,mis=1,r=0,dep=1,og=1,plh=2065709407,tim=654854981510
+FETCH #2225076806048:c=0,e=4,p=0,cr=0,cu=0,mis=0,r=1,dep=1,og=1,plh=2065709407,tim=654854981571
+STAT #2225076806048 id=1 cnt=1 pid=0 pos=1 obj=0 op='FOR UPDATE  (cr=2 pr=0 pw=0 str=1 time=70 dr=0 dw=0 us)'
+STAT #2225076806048 id=2 cnt=1 pid=1 pos=1 obj=74485 op='TABLE ACCESS BY INDEX ROWID BATTERIES (cr=2 pr=0 pw=0 str=1 time=17 dr=0 dw=0 us cost=1 size=37 card=1)'
+STAT #2225076806048 id=3 cnt=1 pid=2 pos=1 obj=74494 op='INDEX UNIQUE SCAN PK_BATTERIES (cr=1 pr=0 pw=0 str=1 time=10 dr=0 dw=0 us cost=1 size=0 card=1)'
+CLOSE #2225076806048:c=0,e=1,dep=1,type=3,tim=654854981797
+=====================
+PARSING IN CURSOR #2225032982512 len=85 dep=1 uid=136 oct=3 lid=136 tim=654854982007 hv=2130219448 ad='7ffb229de100' sqlid='78ggq21zgj4ds'
+SELECT CURRENT_SOC_PCT FROM BATTERIES WHERE BATTERY_ID = UPPER(TRIM(:B1 )) FOR UPDATE
+END OF STMT
+PARSE #2225032982512:c=0,e=175,p=0,cr=0,cu=0,mis=1,r=0,dep=1,og=1,plh=0,tim=654854982007
+PARSE #2225043675040:c=0,e=13,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=654854982366
+EXEC #2225043675040:c=0,e=16,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=654854982430
+FETCH #2225043675040:c=0,e=13,p=0,cr=2,cu=0,mis=0,r=1,dep=2,og=4,plh=1884964958,tim=654854982468
+CLOSE #2225043675040:c=0,e=8,dep=2,type=3,tim=654854982497
+EXEC #2225032982512:c=0,e=1102,p=0,cr=4,cu=1,mis=1,r=0,dep=1,og=1,plh=2065709407,tim=654854983195
+FETCH #2225032982512:c=0,e=2,p=0,cr=0,cu=0,mis=0,r=1,dep=1,og=1,plh=2065709407,tim=654854983244
+STAT #2225032982512 id=1 cnt=1 pid=0 pos=1 obj=0 op='FOR UPDATE  (cr=2 pr=0 pw=0 str=1 time=20 dr=0 dw=0 us)'
+STAT #2225032982512 id=2 cnt=1 pid=1 pos=1 obj=74485 op='TABLE ACCESS BY INDEX ROWID BATTERIES (cr=2 pr=0 pw=0 str=1 time=11 dr=0 dw=0 us cost=1 size=25 card=1)'
+STAT #2225032982512 id=3 cnt=1 pid=2 pos=1 obj=74494 op='INDEX UNIQUE SCAN PK_BATTERIES (cr=1 pr=0 pw=0 str=1 time=7 dr=0 dw=0 us cost=1 size=0 card=1)'
+CLOSE #2225032982512:c=0,e=1,dep=1,type=3,tim=654854983455
+=====================
+PARSING IN CURSOR #2225032973200 len=61 dep=1 uid=136 oct=3 lid=136 tim=654854983661 hv=610700240 ad='7ffb2539dec8' sqlid='5081q1sk6d2yh'
+SELECT CAPACITY_KWH FROM BATTERY_MODELS WHERE MODEL_ID = :B1
+END OF STMT
+PARSE #2225032973200:c=0,e=177,p=0,cr=0,cu=0,mis=1,r=0,dep=1,og=1,plh=0,tim=654854983660
+PARSE #2225043675040:c=0,e=11,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=654854984020
+EXEC #2225043675040:c=0,e=15,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=654854984082
+FETCH #2225043675040:c=0,e=9,p=0,cr=2,cu=0,mis=0,r=1,dep=2,og=4,plh=1884964958,tim=654854984115
+CLOSE #2225043675040:c=0,e=7,dep=2,type=3,tim=654854984155
+EXEC #2225032973200:c=0,e=981,p=0,cr=2,cu=0,mis=1,r=0,dep=1,og=1,plh=3831126439,tim=654854984725
+FETCH #2225032973200:c=0,e=15,p=0,cr=2,cu=0,mis=0,r=1,dep=1,og=1,plh=3831126439,tim=654854984786
+STAT #2225032973200 id=1 cnt=1 pid=0 pos=1 obj=74481 op='TABLE ACCESS BY INDEX ROWID BATTERY_MODELS (cr=2 pr=0 pw=0 str=1 time=15 dr=0 dw=0 us cost=1 size=25 card=1)'
+STAT #2225032973200 id=2 cnt=1 pid=1 pos=1 obj=74490 op='INDEX UNIQUE SCAN PK_BATTERY_MODELS (cr=1 pr=0 pw=0 str=1 time=6 dr=0 dw=0 us cost=1 size=0 card=1)'
+CLOSE #2225032973200:c=1,e=1,dep=1,type=3,tim=654854984974
+EXEC #2225032807776:c=20,e=20,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=4,plh=4006480256,tim=654854985063
+FETCH #2225032807776:c=99,e=99,p=0,cr=14,cu=0,mis=0,r=0,dep=1,og=4,plh=4006480256,tim=654854985188
+CLOSE #2225032807776:c=1,e=1,dep=1,type=3,tim=654854985218
+EXEC #2225032800384:c=14,e=13,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=4,plh=2013599597,tim=654854985252
+FETCH #2225032800384:c=11,e=11,p=0,cr=1,cu=0,mis=0,r=0,dep=1,og=4,plh=2013599597,tim=654854985282
+CLOSE #2225032800384:c=0,e=1,dep=1,type=3,tim=654854985305
+=====================
+PARSING IN CURSOR #2225032959320 len=74 dep=1 uid=136 oct=3 lid=136 tim=654854985513 hv=282090552 ad='7ffb27afe2e8' sqlid='9pt1zr48d0r1s'
+SELECT CAPACITY_KWH FROM BATTERY_MODELS WHERE MODEL_ID = UPPER(TRIM(:B1 ))
+END OF STMT
+PARSE #2225032959320:c=160,e=160,p=0,cr=0,cu=0,mis=1,r=0,dep=1,og=1,plh=0,tim=654854985513
+PARSE #2225043675040:c=9,e=10,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=654854985861
+EXEC #2225043675040:c=16,e=15,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=654854985927
+FETCH #2225043675040:c=9,e=9,p=0,cr=2,cu=0,mis=0,r=1,dep=2,og=4,plh=1884964958,tim=654854985961
+CLOSE #2225043675040:c=8,e=8,dep=2,type=3,tim=654854985989
+EXEC #2225032959320:c=979,e=979,p=0,cr=2,cu=0,mis=1,r=0,dep=1,og=1,plh=3831126439,tim=654854986577
+FETCH #2225032959320:c=8,e=8,p=0,cr=2,cu=0,mis=0,r=1,dep=1,og=1,plh=3831126439,tim=654854986631
+STAT #2225032959320 id=1 cnt=1 pid=0 pos=1 obj=74481 op='TABLE ACCESS BY INDEX ROWID BATTERY_MODELS (cr=2 pr=0 pw=0 str=1 time=9 dr=0 dw=0 us cost=1 size=25 card=1)'
+STAT #2225032959320 id=2 cnt=1 pid=1 pos=1 obj=74490 op='INDEX UNIQUE SCAN PK_BATTERY_MODELS (cr=1 pr=0 pw=0 str=1 time=5 dr=0 dw=0 us cost=1 size=0 card=1)'
+CLOSE #2225032959320:c=0,e=1,dep=1,type=3,tim=654854986801
+=====================
+PARSING IN CURSOR #2225032951192 len=477 dep=2 uid=136 oct=3 lid=136 tim=654854987717 hv=2388009803 ad='7ffafc147910' sqlid='7kqwwfu75c8ub'
+SELECT /* OPT_DYN_SAMP */ /*+ ALL_ROWS IGNORE_WHERE_CLAUSE RESULT_CACHE(SNAPSHOT=3600) opt_param('parallel_execution_enabled', 'false') NO_PARALLEL(SAMPLESUB) NO_PARALLEL_INDEX(SAMPLESUB) NO_SQL_TUNE */ NVL(SUM(C1),:"SYS_B_0"), NVL(SUM(C2),:"SYS_B_1") FROM (SELECT /*+ NO_PARALLEL("SWAP_TRANSACTIONS") FULL("SWAP_TRANSACTIONS") NO_PARALLEL_INDEX("SWAP_TRANSACTIONS") */ :"SYS_B_2" AS C1, :"SYS_B_3" AS C2 FROM "FELICIEN_ADMIN"."SWAP_TRANSACTIONS" "SWAP_TRANSACTIONS") SAMPLESUB
+END OF STMT
+PARSE #2225032951192:c=258,e=258,p=0,cr=0,cu=0,mis=1,r=0,dep=2,og=1,plh=0,tim=654854987716
+EXEC #2225032951192:c=944,e=944,p=0,cr=0,cu=0,mis=1,r=0,dep=2,og=1,plh=1683414587,tim=654854988757
+FETCH #2225032951192:c=12,e=12,p=0,cr=0,cu=0,mis=0,r=1,dep=2,og=1,plh=1683414587,tim=654854988809
+STAT #2225032951192 id=1 cnt=1 pid=0 pos=1 obj=0 op='RESULT CACHE  02nq7q9antahg2uk5t7swxcdt3 (cr=0 pr=0 pw=0 str=1 time=12 dr=0 dw=0 us)'
+STAT #2225032951192 id=2 cnt=0 pid=1 pos=1 obj=0 op='SORT AGGREGATE (cr=0 pr=0 pw=0 str=0 time=0 dr=0 dw=0 us)'
+STAT #2225032951192 id=3 cnt=0 pid=2 pos=1 obj=74486 op='TABLE ACCESS FULL SWAP_TRANSACTIONS (cr=0 pr=0 pw=0 str=0 time=0 dr=0 dw=0 us cost=3 size=0 card=409)'
+CLOSE #2225032951192:c=4,e=4,dep=2,type=0,tim=654854989022
+EXEC #2225032807776:c=24,e=24,p=0,cr=0,cu=0,mis=0,r=0,dep=3,og=4,plh=4006480256,tim=654854989660
+FETCH #2225032807776:c=48,e=48,p=0,cr=14,cu=0,mis=0,r=0,dep=3,og=4,plh=4006480256,tim=654854989747
+CLOSE #2225032807776:c=1,e=1,dep=3,type=3,tim=654854989776
+EXEC #2225032800384:c=27,e=27,p=0,cr=0,cu=0,mis=0,r=0,dep=3,og=4,plh=2013599597,tim=654854989830
+FETCH #2225032800384:c=12,e=12,p=0,cr=1,cu=0,mis=0,r=0,dep=3,og=4,plh=2013599597,tim=654854989872
+CLOSE #2225032800384:c=1,e=1,dep=3,type=3,tim=654854989897
+EXEC #2225032793184:c=88,e=88,p=0,cr=0,cu=0,mis=0,r=0,dep=3,og=4,plh=2542797530,tim=654854990017
+FETCH #2225032793184:c=247,e=246,p=0,cr=7,cu=0,mis=0,r=1,dep=3,og=4,plh=2542797530,tim=654854990284
+EXEC #2225076824088:c=23,e=23,p=0,cr=0,cu=0,mis=0,r=0,dep=3,og=3,plh=299250003,tim=654854990348
+FETCH #2225076824088:c=16,e=16,p=0,cr=3,cu=0,mis=0,r=1,dep=3,og=3,plh=299250003,tim=654854990384
+FETCH #2225076824088:c=3,e=3,p=0,cr=1,cu=0,mis=0,r=0,dep=3,og=3,plh=299250003,tim=654854990408
+CLOSE #2225076824088:c=0,e=0,dep=3,type=3,tim=654854990434
+FETCH #2225032793184:c=3,e=4,p=0,cr=0,cu=0,mis=0,r=0,dep=3,og=4,plh=2542797530,tim=654854990455
+CLOSE #2225032793184:c=0,e=0,dep=3,type=3,tim=654854990491
+EXEC #2225076528760:c=59,e=59,p=0,cr=0,cu=0,mis=0,r=0,dep=3,og=4,plh=3765558045,tim=654854990578
+FETCH #2225076528760:c=40,e=40,p=0,cr=3,cu=0,mis=0,r=1,dep=3,og=4,plh=3765558045,tim=654854990639
+FETCH #2225076528760:c=6,e=6,p=0,cr=0,cu=0,mis=0,r=1,dep=3,og=4,plh=3765558045,tim=654854990676
+FETCH #2225076528760:c=5,e=5,p=0,cr=0,cu=0,mis=0,r=1,dep=3,og=4,plh=3765558045,tim=654854990702
+FETCH #2225076528760:c=4,e=4,p=0,cr=0,cu=0,mis=0,r=1,dep=3,og=4,plh=3765558045,tim=654854990726
+FETCH #2225076528760:c=4,e=4,p=0,cr=0,cu=0,mis=0,r=1,dep=3,og=4,plh=3765558045,tim=654854990750
+FETCH #2225076528760:c=4,e=4,p=0,cr=0,cu=0,mis=0,r=1,dep=3,og=4,plh=3765558045,tim=654854990776
+FETCH #2225076528760:c=4,e=4,p=0,cr=0,cu=0,mis=0,r=1,dep=3,og=4,plh=3765558045,tim=654854990800
+FETCH #2225076528760:c=4,e=3,p=0,cr=0,cu=0,mis=0,r=1,dep=3,og=4,plh=3765558045,tim=654854990823
+FETCH #2225076528760:c=4,e=4,p=0,cr=0,cu=0,mis=0,r=0,dep=3,og=4,plh=3765558045,tim=654854990864
+CLOSE #2225076528760:c=0,e=0,dep=3,type=3,tim=654854990894
+EXEC #2225076759520:c=20,e=20,p=0,cr=0,cu=0,mis=0,r=0,dep=3,og=4,plh=3755742892,tim=654854990983
+FETCH #2225076759520:c=22,e=22,p=0,cr=3,cu=0,mis=0,r=1,dep=3,og=4,plh=3755742892,tim=654854991027
+CLOSE #2225076759520:c=5,e=5,dep=3,type=3,tim=654854991053
+=====================
+PARSING IN CURSOR #2225032951640 len=124 dep=2 uid=0 oct=3 lid=0 tim=654854991225 hv=4179850718 ad='7ffb0b882f50' sqlid='10gywwmwk6xfy'
+select /* QOSD */ /*+ index(eh)*/ objn, sub_id, fixed_cost, text, col_list, flags, ctime from exp_head$ eh where exp_id = :1
+END OF STMT
+PARSE #2225032951640:c=1967,e=1967,p=0,cr=47,cu=0,mis=1,r=0,dep=2,og=4,plh=0,tim=654854991225
+EXEC #2225033297888:c=24,e=24,p=0,cr=0,cu=0,mis=0,r=0,dep=3,og=3,plh=2239883476,tim=654854991687
+FETCH #2225033297888:c=27,e=27,p=0,cr=3,cu=0,mis=0,r=1,dep=3,og=3,plh=2239883476,tim=654854991752
+CLOSE #2225033297888:c=7,e=7,dep=3,type=3,tim=654854991785
+EXEC #2225033297888:c=14,e=13,p=0,cr=0,cu=0,mis=0,r=0,dep=3,og=3,plh=2239883476,tim=654854991870
+FETCH #2225033297888:c=10,e=10,p=0,cr=3,cu=0,mis=0,r=1,dep=3,og=3,plh=2239883476,tim=654854991906
+CLOSE #2225033297888:c=5,e=5,dep=3,type=3,tim=654854991933
+WAIT #2225033284976: nam='Allocate UGA memory from OS' ela=21 Bytes=196608 where=1 p3=0 obj#=4294967295 tim=654854992014
+EXEC #2225033284976:c=91,e=91,p=0,cr=0,cu=0,mis=0,r=0,dep=3,og=3,plh=3312420081,tim=654854992060
+FETCH #2225033284976:c=43,e=43,p=0,cr=3,cu=0,mis=0,r=17,dep=3,og=3,plh=3312420081,tim=654854992122
+CLOSE #2225033284976:c=6,e=6,dep=3,type=3,tim=654854992150
+EXEC #2225033297888:c=13,e=13,p=0,cr=0,cu=0,mis=0,r=0,dep=3,og=3,plh=2239883476,tim=654854992201
+FETCH #2225033297888:c=10,e=10,p=0,cr=3,cu=0,mis=0,r=1,dep=3,og=3,plh=2239883476,tim=654854992231
+CLOSE #2225033297888:c=3,e=3,dep=3,type=3,tim=654854992255
+EXEC #2225033297888:c=10,e=10,p=0,cr=0,cu=0,mis=0,r=0,dep=3,og=3,plh=2239883476,tim=654854992293
+FETCH #2225033297888:c=8,e=8,p=0,cr=3,cu=0,mis=0,r=1,dep=3,og=3,plh=2239883476,tim=654854992321
+CLOSE #2225033297888:c=3,e=3,dep=3,type=3,tim=654854992344
+EXEC #2225033297888:c=9,e=9,p=0,cr=0,cu=0,mis=0,r=0,dep=3,og=3,plh=2239883476,tim=654854992382
+FETCH #2225033297888:c=8,e=8,p=0,cr=3,cu=0,mis=0,r=1,dep=3,og=3,plh=2239883476,tim=654854992415
+CLOSE #2225033297888:c=3,e=3,dep=3,type=3,tim=654854992443
+EXEC #2225033297888:c=10,e=10,p=0,cr=0,cu=0,mis=0,r=0,dep=3,og=3,plh=2239883476,tim=654854992486
+FETCH #2225033297888:c=8,e=8,p=0,cr=3,cu=0,mis=0,r=1,dep=3,og=3,plh=2239883476,tim=654854992515
+CLOSE #2225033297888:c=3,e=3,dep=3,type=3,tim=654854992537
+EXEC #2225033297888:c=10,e=10,p=0,cr=0,cu=0,mis=0,r=0,dep=3,og=3,plh=2239883476,tim=654854992575
+FETCH #2225033297888:c=8,e=8,p=0,cr=3,cu=0,mis=0,r=1,dep=3,og=3,plh=2239883476,tim=654854992602
+CLOSE #2225033297888:c=3,e=3,dep=3,type=3,tim=654854992624
+EXEC #2225033297888:c=10,e=10,p=0,cr=0,cu=0,mis=0,r=0,dep=3,og=3,plh=2239883476,tim=654854992660
+FETCH #2225033297888:c=7,e=7,p=0,cr=3,cu=0,mis=0,r=1,dep=3,og=3,plh=2239883476,tim=654854992686
+CLOSE #2225033297888:c=3,e=3,dep=3,type=3,tim=654854992707
+EXEC #2225032951640:c=1788,e=1788,p=0,cr=27,cu=0,mis=1,r=0,dep=2,og=4,plh=1426583507,tim=654854993111
+FETCH #2225032951640:c=12,e=12,p=0,cr=2,cu=0,mis=0,r=1,dep=2,og=4,plh=1426583507,tim=654854993162
+STAT #2225032951640 id=1 cnt=1 pid=0 pos=1 obj=859 op='TABLE ACCESS BY INDEX ROWID EXP_HEAD$ (cr=2 pr=0 pw=0 str=1 time=11 dr=0 dw=0 us cost=1 size=60 card=1)'
+STAT #2225032951640 id=2 cnt=1 pid=1 pos=1 obj=860 op='INDEX UNIQUE SCAN I_EXP_HEAD$ (cr=1 pr=0 pw=0 str=1 time=6 dr=0 dw=0 us cost=0 size=0 card=1)'
+CLOSE #2225032951640:c=0,e=1,dep=2,type=3,tim=654854993326
+=====================
+PARSING IN CURSOR #2225032956232 len=95 dep=1 uid=136 oct=3 lid=136 tim=654854994086 hv=1464317434 ad='7ffb0628fdf8' sqlid='7pvsq4jbngdgu'
+SELECT NVL(MAX(TO_NUMBER(REGEXP_SUBSTR(SWAP_ID, '[0-9]+$'))), 10000) + 1 FROM SWAP_TRANSACTIONS
+END OF STMT
+PARSE #2225032956232:c=7228,e=7228,p=0,cr=84,cu=0,mis=1,r=0,dep=1,og=1,plh=1969825124,tim=654854994084
+EXEC #2225032956232:c=52,e=52,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=1,plh=1969825124,tim=654854994513
+FETCH #2225032956232:c=0,e=1614,p=0,cr=4,cu=0,mis=0,r=1,dep=1,og=1,plh=1969825124,tim=654854996221
+STAT #2225032956232 id=1 cnt=1 pid=0 pos=1 obj=0 op='SORT AGGREGATE (cr=4 pr=0 pw=0 str=1 time=1618 dr=0 dw=0 us)'
+STAT #2225032956232 id=2 cnt=151 pid=1 pos=1 obj=74495 op='INDEX FAST FULL SCAN PK_SWAP_TRANSACTIONS (cr=4 pr=0 pw=0 str=1 time=199 dr=0 dw=0 us cost=2 size=14 card=1)'
+CLOSE #2225032956232:c=0,e=3,dep=1,type=3,tim=654854997395
+=====================
+PARSING IN CURSOR #2225032925136 len=315 dep=1 uid=136 oct=2 lid=136 tim=654854997923 hv=2468607611 ad='7ffaf9fe8980' sqlid='av5222u9k7xmv'
+INSERT INTO SWAP_TRANSACTIONS ( SWAP_ID, CUSTOMER_ID, STATION_ID, BATTERY_IN_ID, BATTERY_OUT_ID, RETURNED_SOC_PCT, ISSUED_SOC_PCT, ENERGY_CONSUMED_KWH, SWAP_TIME, ATTENDANT_NAME ) VALUES ( :B9 , UPPER(TRIM(:B8 )), UPPER(TRIM(:B7 )), UPPER(TRIM(:B6 )), UPPER(TRIM(:B5 )), :B4 , :B3 , :B2 , SYSTIMESTAMP, TRIM(:B1 ) )
+END OF STMT
+PARSE #2225032925136:c=0,e=437,p=0,cr=0,cu=0,mis=1,r=0,dep=1,og=1,plh=0,tim=654854997922
+PARSE #2225043675040:c=0,e=22,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=654854998691
+EXEC #2225043675040:c=0,e=32,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=654854998784
+FETCH #2225043675040:c=0,e=26,p=0,cr=2,cu=0,mis=0,r=1,dep=2,og=4,plh=1884964958,tim=654854998839
+CLOSE #2225043675040:c=0,e=33,dep=2,type=3,tim=654854998895
+PARSE #2225043675040:c=0,e=9,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=654854998955
+EXEC #2225043675040:c=0,e=10,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=654854998994
+FETCH #2225043675040:c=0,e=7,p=0,cr=2,cu=0,mis=0,r=1,dep=2,og=4,plh=1884964958,tim=654854999022
+CLOSE #2225043675040:c=0,e=5,dep=2,type=3,tim=654854999047
+PARSE #2225043675040:c=0,e=6,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=654854999086
+EXEC #2225043675040:c=0,e=8,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=654854999121
+FETCH #2225043675040:c=0,e=6,p=0,cr=2,cu=0,mis=0,r=1,dep=2,og=4,plh=1884964958,tim=654854999148
+CLOSE #2225043675040:c=0,e=5,dep=2,type=3,tim=654854999180
+=====================
+PARSING IN CURSOR #2225077214472 len=191 dep=2 uid=136 oct=3 lid=136 tim=654855000483 hv=3666482865 ad='7ffb2258bd60' sqlid='ahcqbmzd8n5pj'
+SELECT COUNT(*), MAX(HOLIDAY_NAME) FROM HOLIDAYS WHERE HOLIDAY_DATE = :B3 AND IS_ACTIVE = 'Y' AND ( (HOLIDAY_DATE BETWEEN :B2 AND :B1 ) OR (TRUNC(HOLIDAY_DATE, 'MM') = TRUNC(SYSDATE, 'MM')) )
+END OF STMT
+PARSE #2225077214472:c=0,e=242,p=0,cr=0,cu=0,mis=1,r=0,dep=2,og=1,plh=0,tim=654855000482
+PARSE #2225043675040:c=13,e=13,p=0,cr=0,cu=0,mis=0,r=0,dep=3,og=4,plh=1884964958,tim=654855001046
+EXEC #2225043675040:c=16,e=16,p=0,cr=0,cu=0,mis=0,r=0,dep=3,og=4,plh=1884964958,tim=654855001114
+FETCH #2225043675040:c=13,e=13,p=0,cr=2,cu=0,mis=0,r=1,dep=3,og=4,plh=1884964958,tim=654855001152
+CLOSE #2225043675040:c=8,e=8,dep=3,type=3,tim=654855001181
+EXEC #2225076707040:c=36,e=36,p=0,cr=0,cu=0,mis=0,r=0,dep=3,og=4,plh=1347681019,tim=654855001757
+FETCH #2225076707040:c=26,e=26,p=0,cr=2,cu=0,mis=0,r=1,dep=3,og=4,plh=1347681019,tim=654855001821
+CLOSE #2225076707040:c=1,e=1,dep=3,type=3,tim=654855001855
+EXEC #2225077214472:c=7396,e=1855,p=0,cr=4,cu=0,mis=1,r=0,dep=2,og=1,plh=3763173848,tim=654855002445
+FETCH #2225077214472:c=23,e=23,p=0,cr=1,cu=0,mis=0,r=1,dep=2,og=1,plh=3763173848,tim=654855002529
+STAT #2225077214472 id=1 cnt=1 pid=0 pos=1 obj=0 op='SORT AGGREGATE (cr=1 pr=0 pw=0 str=1 time=38 dr=0 dw=0 us)'
+STAT #2225077214472 id=2 cnt=0 pid=1 pos=1 obj=74539 op='TABLE ACCESS BY INDEX ROWID HOLIDAYS (cr=1 pr=0 pw=0 str=1 time=29 dr=0 dw=0 us cost=1 size=64 card=1)'
+STAT #2225077214472 id=3 cnt=0 pid=2 pos=1 obj=74542 op='INDEX UNIQUE SCAN UQ_HOLIDAYS_DATE (cr=1 pr=0 pw=0 str=1 time=25 dr=0 dw=0 us cost=1 size=0 card=1)'
+CLOSE #2225077214472:c=1,e=1,dep=2,type=3,tim=654855002776
+=====================
+PARSING IN CURSOR #2225077205256 len=75 dep=2 uid=136 oct=3 lid=136 tim=654855003159 hv=2159592232 ad='7ffb09bd5ea0' sqlid='gb47bry0bjht8'
+SELECT HEALTH_STATUS, CURRENT_SOC_PCT FROM BATTERIES WHERE BATTERY_ID = :B1
+END OF STMT
+PARSE #2225077205256:c=279,e=280,p=0,cr=0,cu=0,mis=1,r=0,dep=2,og=1,plh=0,tim=654855003159
+PARSE #2225043675040:c=17,e=18,p=0,cr=0,cu=0,mis=0,r=0,dep=3,og=4,plh=1884964958,tim=654855003776
+EXEC #2225043675040:c=42,e=42,p=0,cr=0,cu=0,mis=0,r=0,dep=3,og=4,plh=1884964958,tim=654855003916
+FETCH #2225043675040:c=23,e=23,p=0,cr=2,cu=0,mis=0,r=1,dep=3,og=4,plh=1884964958,tim=654855003968
+CLOSE #2225043675040:c=11,e=10,dep=3,type=3,tim=654855004010
+PARSE #2225043675040:c=8,e=8,p=0,cr=0,cu=0,mis=0,r=0,dep=3,og=4,plh=1884964958,tim=654855004099
+EXEC #2225043675040:c=17,e=17,p=0,cr=0,cu=0,mis=0,r=0,dep=3,og=4,plh=1884964958,tim=654855004155
+FETCH #2225043675040:c=19,e=19,p=0,cr=2,cu=0,mis=0,r=1,dep=3,og=4,plh=1884964958,tim=654855004204
+CLOSE #2225043675040:c=6,e=6,dep=3,type=3,tim=654855004230
+EXEC #2225077205256:c=1772,e=1773,p=0,cr=4,cu=0,mis=1,r=0,dep=2,og=1,plh=2098520921,tim=654855005036
+FETCH #2225077205256:c=17,e=17,p=0,cr=2,cu=0,mis=0,r=1,dep=2,og=1,plh=2098520921,tim=654855005103
+STAT #2225077205256 id=1 cnt=1 pid=0 pos=1 obj=74485 op='TABLE ACCESS BY INDEX ROWID BATTERIES (cr=2 pr=0 pw=0 str=1 time=17 dr=0 dw=0 us cost=1 size=39 card=1)'
+STAT #2225077205256 id=2 cnt=1 pid=1 pos=1 obj=74494 op='INDEX UNIQUE SCAN PK_BATTERIES (cr=1 pr=0 pw=0 str=1 time=8 dr=0 dw=0 us cost=1 size=0 card=1)'
+CLOSE #2225077205256:c=1,e=0,dep=2,type=3,tim=654855005278
+=====================
+PARSING IN CURSOR #2225077186464 len=386 dep=2 uid=136 oct=2 lid=136 tim=654855005868 hv=3305264620 ad='7ffafcbc6a58' sqlid='28cc9x72h4pgc'
+INSERT INTO AUDIT_LOG ( LOG_TIMESTAMP, DB_USER, OS_USER, CLIENT_TERMINAL, TARGET_TABLE, ACTION_TYPE, ACTION_RESULT, RECORD_ID, DETAILS, SECURITY_LEVEL ) VALUES ( SYSTIMESTAMP, USER, SYS_CONTEXT('USERENV', 'OS_USER'), SYS_CONTEXT('USERENV', 'TERMINAL'), UPPER(TRIM(:B6 )), UPPER(TRIM(:B5 )), UPPER(TRIM(NVL(:B4 , 'ALLOWED'))), :B3 , SUBSTR(:B2 , 1, 500), UPPER(TRIM(NVL(:B1 , 'INFO'))) )
+END OF STMT
+PARSE #2225077186464:c=288,e=288,p=0,cr=0,cu=0,mis=1,r=0,dep=2,og=1,plh=0,tim=654855005868
+=====================
+PARSING IN CURSOR #2225077180816 len=40 dep=3 uid=0 oct=3 lid=0 tim=654855006574 hv=2821867121 ad='7ffb0bfef000' sqlid='47r1y8yn34jmj'
+select default$ from col$ where rowid=:1
+END OF STMT
+PARSE #2225077180816:c=330,e=330,p=0,cr=0,cu=0,mis=1,r=0,dep=3,og=4,plh=0,tim=654855006574
+EXEC #2225077180816:c=645,e=644,p=0,cr=0,cu=0,mis=1,r=0,dep=3,og=4,plh=2191121161,tim=654855007333
+FETCH #2225077180816:c=17,e=17,p=0,cr=2,cu=0,mis=0,r=1,dep=3,og=4,plh=2191121161,tim=654855007391
+STAT #2225077180816 id=1 cnt=1 pid=0 pos=1 obj=21 op='TABLE ACCESS BY USER ROWID COL$ (cr=1 pr=0 pw=0 str=1 time=14 dr=0 dw=0 us cost=1 size=15 card=1)'
+CLOSE #2225077180816:c=75,e=75,dep=3,type=3,tim=654855007495
+WAIT #2225077186464: nam='Allocate PGA memory from OS' ela=21 Bytes=262144 where=1 p3=0 obj#=4294967295 tim=654855007574
+PARSE #2225043675040:c=10,e=10,p=0,cr=0,cu=0,mis=0,r=0,dep=3,og=4,plh=1884964958,tim=654855007650
+EXEC #2225043675040:c=12,e=12,p=0,cr=0,cu=0,mis=0,r=0,dep=3,og=4,plh=1884964958,tim=654855007697
+FETCH #2225043675040:c=9,e=9,p=0,cr=2,cu=0,mis=0,r=1,dep=3,og=4,plh=1884964958,tim=654855007729
+CLOSE #2225043675040:c=6,e=6,dep=3,type=3,tim=654855007756
+PARSE #2225043675040:c=7,e=7,p=0,cr=0,cu=0,mis=0,r=0,dep=3,og=4,plh=1884964958,tim=654855007799
+EXEC #2225043675040:c=8,e=8,p=0,cr=0,cu=0,mis=0,r=0,dep=3,og=4,plh=1884964958,tim=654855007835
+FETCH #2225043675040:c=6,e=6,p=0,cr=2,cu=0,mis=0,r=1,dep=3,og=4,plh=1884964958,tim=654855007863
+CLOSE #2225043675040:c=5,e=5,dep=3,type=3,tim=654855007886
+EXEC #2225077186464:c=2529,e=2529,p=0,cr=7,cu=14,mis=1,r=1,dep=2,og=1,plh=3118326850,tim=654855008505
+STAT #2225077186464 id=1 cnt=0 pid=0 pos=1 obj=74543 op='LOAD TABLE CONVENTIONAL  AUDIT_LOG (cr=1 pr=0 pw=0 str=1 time=157 dr=0 dw=0 us)'
+STAT #2225077186464 id=2 cnt=1 pid=1 pos=1 obj=74544 op='SEQUENCE  ISEQ$$_74543 (cr=0 pr=0 pw=0 str=1 time=15 dr=0 dw=0 us)'
+CLOSE #2225077186464:c=0,e=1,dep=2,type=3,tim=654855008676
+=====================
+PARSING IN CURSOR #2225077175216 len=6 dep=2 uid=136 oct=44 lid=136 tim=654855008710 hv=255718823 ad='0' sqlid='8ggw94h7mvxd7'
+COMMIT
+END OF STMT
+PARSE #2225077175216:c=5,e=5,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=0,plh=0,tim=654855008710
+XCTEND rlbk=0, rd_only=0, tim=654855009542
+EXEC #2225077175216:c=919,e=919,p=0,cr=0,cu=1,mis=0,r=0,dep=2,og=0,plh=0,tim=654855009701
+CLOSE #2225077175216:c=0,e=1,dep=2,type=3,tim=654855009759
+EXEC #2225032925136:c=14765,e=11668,p=0,cr=25,cu=37,mis=1,r=1,dep=1,og=1,plh=0,tim=654855009814
+STAT #2225032925136 id=1 cnt=0 pid=0 pos=1 obj=74486 op='LOAD TABLE CONVENTIONAL  SWAP_TRANSACTIONS (cr=19 pr=0 pw=0 str=1 time=9761 dr=0 dw=0 us)'
+CLOSE #2225032925136:c=1,e=1,dep=1,type=3,tim=654855010054
+=====================
+PARSING IN CURSOR #2225077269576 len=176 dep=1 uid=136 oct=2 lid=136 tim=654855010474 hv=1862580053 ad='7ffb08779788' sqlid='gtv8z9trh9dup'
+INSERT INTO PAYMENTS ( PAYMENT_ID, SWAP_ID, AMOUNT_RWF, PAYMENT_METHOD, PAYMENT_STATUS, PAYMENT_TIME ) VALUES ( :B4 , :B3 , :B2 , UPPER(TRIM(:B1 )), 'COMPLETED', SYSTIMESTAMP )
+END OF STMT
+PARSE #2225077269576:c=363,e=363,p=0,cr=0,cu=0,mis=1,r=0,dep=1,og=1,plh=0,tim=654855010473
+PARSE #2225043675040:c=0,e=18,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=654855011055
+EXEC #2225043675040:c=0,e=21,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=654855011134
+FETCH #2225043675040:c=0,e=20,p=0,cr=2,cu=0,mis=0,r=1,dep=2,og=4,plh=1884964958,tim=654855011179
+CLOSE #2225043675040:c=0,e=9,dep=2,type=3,tim=654855011251
+PARSE #2225043675040:c=0,e=8,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=654855011300
+EXEC #2225043675040:c=0,e=16,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=654855011348
+FETCH #2225043675040:c=0,e=9,p=0,cr=2,cu=0,mis=0,r=1,dep=2,og=4,plh=1884964958,tim=654855011398
+CLOSE #2225043675040:c=0,e=7,dep=2,type=3,tim=654855011441
+PARSE #2225043675040:c=0,e=11,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=654855011510
+EXEC #2225043675040:c=0,e=15,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=654855011573
+FETCH #2225043675040:c=0,e=12,p=0,cr=2,cu=0,mis=0,r=1,dep=2,og=4,plh=1884964958,tim=654855011623
+CLOSE #2225043675040:c=0,e=8,dep=2,type=3,tim=654855011682
+EXEC #2225077214472:c=0,e=34,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=1,plh=3763173848,tim=654855012812
+FETCH #2225077214472:c=0,e=15,p=0,cr=1,cu=0,mis=0,r=1,dep=2,og=1,plh=3763173848,tim=654855012877
+CLOSE #2225077214472:c=0,e=1,dep=2,type=3,tim=654855012922
+EXEC #2225077186464:c=0,e=225,p=0,cr=0,cu=11,mis=0,r=1,dep=2,og=1,plh=3118326850,tim=654855013233
+CLOSE #2225077186464:c=0,e=2,dep=2,type=3,tim=654855013336
+XCTEND rlbk=0, rd_only=0, tim=654855013381
+EXEC #2225077175216:c=0,e=124,p=0,cr=0,cu=1,mis=0,r=0,dep=2,og=0,plh=0,tim=654855013497
+CLOSE #2225077175216:c=0,e=0,dep=2,type=3,tim=654855013524
+EXEC #2225077269576:c=0,e=3036,p=0,cr=8,cu=23,mis=1,r=1,dep=1,og=1,plh=0,tim=654855013648
+STAT #2225077269576 id=1 cnt=0 pid=0 pos=1 obj=74487 op='LOAD TABLE CONVENTIONAL  PAYMENTS (cr=2 pr=0 pw=0 str=1 time=1043 dr=0 dw=0 us)'
+CLOSE #2225077269576:c=0,e=1,dep=1,type=3,tim=654855013778
+=====================
+PARSING IN CURSOR #2225077171776 len=165 dep=1 uid=136 oct=6 lid=136 tim=654855014027 hv=4087309509 ad='7ffb0875c508' sqlid='1tffh6zttyt65'
+UPDATE BATTERIES SET CURRENT_STATION_ID = UPPER(TRIM(:B2 )), HEALTH_STATUS = 'PENDING_INSPECTION', TOTAL_SWAPS = TOTAL_SWAPS + 1 WHERE BATTERY_ID = UPPER(TRIM(:B1 ))
+END OF STMT
+PARSE #2225077171776:c=0,e=215,p=0,cr=0,cu=0,mis=1,r=0,dep=1,og=1,plh=0,tim=654855014026
+PARSE #2225043675040:c=0,e=15,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=654855014548
+EXEC #2225043675040:c=0,e=17,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=654855014613
+FETCH #2225043675040:c=0,e=14,p=0,cr=2,cu=0,mis=0,r=1,dep=2,og=4,plh=1884964958,tim=654855014651
+CLOSE #2225043675040:c=0,e=8,dep=2,type=3,tim=654855014680
+PARSE #2225043675040:c=0,e=7,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=654855014732
+EXEC #2225043675040:c=0,e=10,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=654855014772
+FETCH #2225043675040:c=0,e=6,p=0,cr=2,cu=0,mis=0,r=1,dep=2,og=4,plh=1884964958,tim=654855014800
+CLOSE #2225043675040:c=0,e=5,dep=2,type=3,tim=654855014825
+PARSE #2225043675040:c=0,e=10,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=654855015010
+EXEC #2225043675040:c=0,e=11,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=654855015060
+FETCH #2225043675040:c=0,e=7,p=0,cr=2,cu=0,mis=0,r=1,dep=2,og=4,plh=1884964958,tim=654855015090
+CLOSE #2225043675040:c=0,e=7,dep=2,type=3,tim=654855015117
+PARSE #2225043675040:c=0,e=6,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=654855015162
+EXEC #2225043675040:c=0,e=9,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=654855015198
+FETCH #2225043675040:c=0,e=7,p=0,cr=2,cu=0,mis=0,r=1,dep=2,og=4,plh=1884964958,tim=654855015225
+CLOSE #2225043675040:c=0,e=5,dep=2,type=3,tim=654855015248
+EXEC #2225077214472:c=0,e=24,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=1,plh=3763173848,tim=654855016268
+FETCH #2225077214472:c=0,e=8,p=0,cr=1,cu=0,mis=0,r=1,dep=2,og=1,plh=3763173848,tim=654855016319
+CLOSE #2225077214472:c=0,e=2,dep=2,type=3,tim=654855016356
+EXEC #2225077186464:c=0,e=108,p=0,cr=0,cu=11,mis=0,r=1,dep=2,og=1,plh=3118326850,tim=654855016513
+CLOSE #2225077186464:c=0,e=1,dep=2,type=3,tim=654855016556
+XCTEND rlbk=0, rd_only=0, tim=654855016582
+EXEC #2225077175216:c=0,e=66,p=0,cr=0,cu=1,mis=0,r=0,dep=2,og=0,plh=0,tim=654855016644
+CLOSE #2225077175216:c=0,e=0,dep=2,type=3,tim=654855016667
+EXEC #2225077171776:c=0,e=2599,p=0,cr=10,cu=15,mis=1,r=1,dep=1,og=1,plh=1092347538,tim=654855016716
+STAT #2225077171776 id=1 cnt=0 pid=0 pos=1 obj=74485 op='UPDATE  BATTERIES (cr=2 pr=0 pw=0 str=1 time=568 dr=0 dw=0 us)'
+STAT #2225077171776 id=2 cnt=1 pid=1 pos=1 obj=74494 op='INDEX UNIQUE SCAN PK_BATTERIES (cr=1 pr=0 pw=0 str=1 time=8 dr=0 dw=0 us cost=1 size=51 card=1)'
+CLOSE #2225077171776:c=0,e=1,dep=1,type=3,tim=654855016890
+=====================
+PARSING IN CURSOR #2225077154192 len=140 dep=1 uid=136 oct=6 lid=136 tim=654855017100 hv=2647714755 ad='7ffb0ecc5d00' sqlid='dvg3qv6fx1uy3'
+UPDATE BATTERIES SET CURRENT_STATION_ID = NULL, HEALTH_STATUS = 'IN_USE', TOTAL_SWAPS = TOTAL_SWAPS + 1 WHERE BATTERY_ID = UPPER(TRIM(:B1 ))
+END OF STMT
+PARSE #2225077154192:c=0,e=181,p=0,cr=0,cu=0,mis=1,r=0,dep=1,og=1,plh=0,tim=654855017099
+PARSE #2225043675040:c=12,e=12,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=654855017501
+EXEC #2225043675040:c=15,e=15,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=654855017564
+FETCH #2225043675040:c=11,e=11,p=0,cr=2,cu=0,mis=0,r=1,dep=2,og=4,plh=1884964958,tim=654855017599
+CLOSE #2225043675040:c=8,e=8,dep=2,type=3,tim=654855017628
+PARSE #2225043675040:c=6,e=6,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=654855017677
+EXEC #2225043675040:c=10,e=10,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=654855017716
+FETCH #2225043675040:c=6,e=6,p=0,cr=2,cu=0,mis=0,r=1,dep=2,og=4,plh=1884964958,tim=654855017743
+CLOSE #2225043675040:c=5,e=5,dep=2,type=3,tim=654855017768
+PARSE #2225043675040:c=9,e=9,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=654855017916
+EXEC #2225043675040:c=11,e=11,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=654855017966
+FETCH #2225043675040:c=8,e=8,p=0,cr=2,cu=0,mis=0,r=1,dep=2,og=4,plh=1884964958,tim=654855017996
+CLOSE #2225043675040:c=6,e=6,dep=2,type=3,tim=654855018043
+PARSE #2225043675040:c=6,e=6,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=654855018087
+EXEC #2225043675040:c=8,e=9,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=4,plh=1884964958,tim=654855018122
+FETCH #2225043675040:c=6,e=6,p=0,cr=2,cu=0,mis=0,r=1,dep=2,og=4,plh=1884964958,tim=654855018147
+CLOSE #2225043675040:c=5,e=4,dep=2,type=3,tim=654855018169
+EXEC #2225077214472:c=20,e=20,p=0,cr=0,cu=0,mis=0,r=0,dep=2,og=1,plh=3763173848,tim=654855019014
+FETCH #2225077214472:c=10,e=10,p=0,cr=1,cu=0,mis=0,r=1,dep=2,og=1,plh=3763173848,tim=654855019069
+CLOSE #2225077214472:c=1,e=1,dep=2,type=3,tim=654855019123
+EXEC #2225077186464:c=201,e=201,p=0,cr=0,cu=11,mis=0,r=1,dep=2,og=1,plh=3118326850,tim=654855019389
+CLOSE #2225077186464:c=1,e=1,dep=2,type=3,tim=654855019480
+XCTEND rlbk=0, rd_only=0, tim=654855019510
+EXEC #2225077175216:c=66,e=66,p=0,cr=0,cu=1,mis=0,r=0,dep=2,og=0,plh=0,tim=654855019571
+CLOSE #2225077175216:c=1,e=1,dep=2,type=3,tim=654855019595
+EXEC #2225077154192:c=8219,e=2455,p=0,cr=10,cu=16,mis=1,r=1,dep=1,og=1,plh=1092347538,tim=654855019662
+STAT #2225077154192 id=1 cnt=0 pid=0 pos=1 obj=74485 op='UPDATE  BATTERIES (cr=2 pr=0 pw=0 str=1 time=730 dr=0 dw=0 us)'
+STAT #2225077154192 id=2 cnt=1 pid=1 pos=1 obj=74494 op='INDEX UNIQUE SCAN PK_BATTERIES (cr=1 pr=0 pw=0 str=1 time=7 dr=0 dw=0 us cost=1 size=51 card=1)'
+CLOSE #2225077154192:c=0,e=0,dep=1,type=3,tim=654855019848
+=====================
+PARSING IN CURSOR #2225077126880 len=8 dep=1 uid=136 oct=45 lid=136 tim=654855019886 hv=2761672982 ad='0' sqlid='8sst43uk9rk8q'
+ROLLBACK
+END OF STMT
+PARSE #2225077126880:c=5,e=6,p=0,cr=0,cu=0,mis=0,r=0,dep=1,og=0,plh=0,tim=654855019886
+XCTEND rlbk=1, rd_only=0, tim=654855019962
+EXEC #2225077126880:c=234,e=234,p=0,cr=1,cu=37,mis=0,r=0,dep=1,og=0,plh=0,tim=654855020189
+CLOSE #2225077126880:c=0,e=0,dep=1,type=3,tim=654855020219
+EXEC #2225032328416:c=61786,e=61811,p=0,cr=285,cu=132,mis=0,r=1,dep=0,og=1,plh=0,tim=654855020244
+WAIT #2225032328416: nam='log file sync' ela=419 buffer#=7386 sync scn=53879550 p3=0 obj#=4294967295 tim=654855020695
+WAIT #2225032328416: nam='Free private memory to OS' ela=205 Bytes=1441700 where=4 p3=0 obj#=4294967295 tim=654855021055
+WAIT #2225032328416: nam='SQL*Net message to client' ela=2 driver id=1952673792 #bytes=188 p3=0 obj#=4294967295 tim=654855021100
+WAIT #2225032328416: nam='SQL*Net message from client' ela=494 driver id=1952673792 #bytes=1 p3=0 obj#=4294967295 tim=654855021612
+CLOSE #2225032328416:c=23,e=22,dep=0,type=0,tim=654855021755
+=====================
+PARSING IN CURSOR #2225032328416 len=55 dep=0 uid=136 oct=42 lid=136 tim=654855021989 hv=2655499671 ad='0' sqlid='0kjg1c2g4gdcr'
+ALTER SESSION SET EVENTS '10046 trace name context off'
+END OF STMT
+PARSE #2225032328416:c=163,e=163,p=0,cr=0,cu=0,mis=0,r=0,dep=0,og=0,plh=0,tim=654855021988
+WAIT #2225032328416: nam='Allocate PGA memory from OS' ela=13 Bytes=65536 where=1 p3=0 obj#=4294967295 tim=654855022441
+EXEC #2225032328416:c=469,e=469,p=0,cr=0,cu=0,mis=0,r=0,dep=0,og=0,plh=0,tim=654855022609

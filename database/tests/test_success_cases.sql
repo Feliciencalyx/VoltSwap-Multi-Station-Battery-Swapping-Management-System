@@ -41,8 +41,8 @@ PROMPT =========================================================================
 DECLARE
     v_avail NUMBER;
 BEGIN
-    v_avail := check_station_availability('BS007', 'MOD_01');
-    DBMS_OUTPUT.PUT_LINE('Available Ready Car Packs at BS007 for MOD_01: ' || v_avail);
+    v_avail := check_station_availability('KGL_001', 'MOD_01');
+    DBMS_OUTPUT.PUT_LINE('Available Ready Car Packs at KGL_001 for MOD_01: ' || v_avail);
 END;
 /
 
@@ -73,10 +73,10 @@ DECLARE
     v_bat_in  VARCHAR2(20);
     v_bat_out VARCHAR2(20);
 BEGIN
-    -- Prepare a test car battery in CHARGED state at BS007
+    -- Prepare a test car battery in CHARGED state at KGL_001
     SELECT battery_id INTO v_bat_out
     FROM BATTERIES
-    WHERE current_station_id = 'BS007'
+    WHERE current_station_id = 'KGL_001'
       AND health_status = 'CHARGED'
       AND current_soc_pct >= 90
       AND ROWNUM = 1;
@@ -90,11 +90,11 @@ BEGIN
 
     process_battery_swap(
         p_customer_id    => 'CUST_1001',
-        p_station_id     => 'BS007',
+        p_station_id     => 'KGL_001',
         p_battery_in_id  => v_bat_in,
         p_battery_out_id => v_bat_out,
         p_payment_method => 'MTN_MOMO',
-        p_attendant_name => 'Bay_Operator_BS007',
+        p_attendant_name => 'Bay_Operator_KGL_001',
         o_swap_id        => v_swap_id,
         o_fee_amount     => v_fee
     );
@@ -109,11 +109,11 @@ PROMPT TEST 5: PACKAGE PKG_VOLTSWAP_OPS ROUTINES
 PROMPT ============================================================================
 BEGIN
     PKG_VOLTSWAP_OPS.generate_daily_reconciliation(
-        p_station_id  => 'BS007',
+        p_station_id  => 'KGL_001',
         p_target_date => SYSDATE
     );
 
     DBMS_OUTPUT.PUT_LINE('Overall Network Health Index: ' || PKG_VOLTSWAP_OPS.get_network_health_index() || '%');
-    DBMS_OUTPUT.PUT_LINE('Station JSON Telemetry: ' || PKG_VOLTSWAP_OPS.get_station_summary_json('BS007'));
+    DBMS_OUTPUT.PUT_LINE('Station JSON Telemetry: ' || PKG_VOLTSWAP_OPS.get_station_summary_json('KGL_001'));
 END;
 /

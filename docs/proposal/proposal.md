@@ -28,12 +28,12 @@ VoltSwap will implement a centralized, high-performance relational database arch
 * Mandatory inspection gating preventing any uncertified automotive battery from returning to the active vehicle swap pool.
 
 ## 4. Data Source
-The system utilizes an empirical real-world operational dataset (`data/raw/embscs-dataset-main/`) recording 144,389 battery swaps and 3,128 daily observations across 34 commercial stations over 92 consecutive calendar days (October 1 – December 31, 2023). The dataset captures daily swap throughput (`PI_1`), unique vehicle batteries exchanged (`PI_2`), distinct EV drivers served (`PI_3`), charging compartment capacities (`VDF9`), road distances (`VDF8`), swap durations (`VDF4`), and grid disruption logs (`VEF1`). Sensitive driver identities are strictly anonymized in compliance with academic data protection standards.
+The project uses GA-EVLRU’s openly licensed `acn/bss.csv` as a modeled aggregate BSS demand scenario. It contains 26,004 timestamped demand values derived from EV charging datasets. It provides no observed car-swap transactions, station identifiers, or vehicle classes; therefore it is used for aggregate demand analysis only. Operational customer, station, battery, and swap rows are labeled demonstration fixtures, not source observations.
 
 ## 5. Planned Database Tables (Third Normal Form)
 The dataset is normalized into relational entities in Third Normal Form:
 1. `STATIONS`: Stores 34 commercial drive-in swap hubs, administrative districts, bay capacities, and vulnerability indices.
-2. `STATION_DAILY_METRICS`: Stores 3,128 empirical daily telemetry records (swap throughput, unique batteries, EV drivers served, avg swap time).
+2. `STATION_DAILY_METRICS`: Stores generated operational-network demonstration metrics; these are not source observations.
 3. `STATION_DISRUPTIONS`: Stores operational outage records captured from station telemetry.
 4. `BATTERY_MODELS`: Standard catalog of automotive EV battery chemistry, voltages, and capacities (40 kWh, 60 kWh, 85 kWh).
 5. `BATTERIES`: Individual physical automotive packs, tracking serial numbers, current SoC, health metrics, and station locations.
@@ -58,7 +58,7 @@ VoltSwap will connect a live interactive **Python Streamlit Attendant & Operatio
 * **Executive Telemetry:** Fleet managers view real-time KPIs, station inventory heatmaps, and vulnerability curves queried dynamically from Oracle views across all 34 commercial hubs.
 
 ## 8. References (APA 7th)
-* EMBSCS Academic Research Consortium. (2024). *Electric Vehicle Battery Swapping and Charging Stations (EMBSCS) Empirical Telemetry Dataset across 34 Stations (October–December 2023)*. GitHub & Zenodo.
+* Fan, Q. (2025). *GA-EVLRU* [Data set, GPL-3.0]. Hugging Face / GitHub. https://huggingface.co/datasets/qingshufan/GA-EVLRU
 * Ministry of Infrastructure (MININFRA), Republic of Rwanda. (2021). *Strategic Paper on Electric Mobility Adaptation in Rwanda*. Kigali: Government of Rwanda.
 * Oracle Corporation. (2024). *Oracle Database PL/SQL Language Reference, 19c/21c*. Redwood City, CA: Oracle.
 * Revankar, S. R., & Kalkhambkar, V. N. (2023). Grid integration and operational scheduling of battery swapping stations: A comprehensive review. *Journal of Energy Storage*, 41, 102834.

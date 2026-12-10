@@ -1,0 +1,2 @@
+The ST-EVCDP dataset is under the MIT license. The UrbanEV dataset is under the CC0 1.0 Universal License.  The EV Load Open Data dataset is under the GPL-3.0 license. 
+And Our GA-EVLRU are under the GPL-3.0 license.

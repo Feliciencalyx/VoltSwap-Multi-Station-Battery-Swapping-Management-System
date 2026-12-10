@@ -21,20 +21,31 @@ DROP TABLE PAYMENTS CASCADE CONSTRAINTS PURGE;
 DROP TABLE SWAP_TRANSACTIONS CASCADE CONSTRAINTS PURGE;
 DROP TABLE BATTERIES CASCADE CONSTRAINTS PURGE;
 DROP TABLE STATION_DAILY_METRICS CASCADE CONSTRAINTS PURGE;
+DROP TABLE BSS_HOURLY_DEMAND CASCADE CONSTRAINTS PURGE;
 DROP TABLE STATION_DISRUPTIONS CASCADE CONSTRAINTS PURGE;
 DROP TABLE CUSTOMERS CASCADE CONSTRAINTS PURGE;
 DROP TABLE BATTERY_MODELS CASCADE CONSTRAINTS PURGE;
 DROP TABLE STATIONS CASCADE CONSTRAINTS PURGE;
+DROP TABLE COUNTRIES CASCADE CONSTRAINTS PURGE;
 
 WHENEVER SQLERROR EXIT SQL.SQLCODE;
 
 PROMPT ============================================================================
 PROMPT 1. CREATING PARENT TABLE: STATIONS
 PROMPT ============================================================================
+CREATE TABLE COUNTRIES (
+    country_code        CHAR(2)         CONSTRAINT nn_countries_code NOT NULL,
+    country_name        VARCHAR2(80)    CONSTRAINT nn_countries_name NOT NULL,
+    currency_code       CHAR(3)         CONSTRAINT nn_countries_currency NOT NULL,
+    dialing_code        VARCHAR2(8)     CONSTRAINT nn_countries_dial NOT NULL
+) TABLESPACE voltswap_data;
+
 CREATE TABLE STATIONS (
     station_id          VARCHAR2(20)    CONSTRAINT nn_stations_id       NOT NULL,
     station_code        VARCHAR2(20)    CONSTRAINT nn_stations_code     NOT NULL,
     station_name        VARCHAR2(100)   CONSTRAINT nn_stations_name     NOT NULL,
+    country_code        CHAR(2)         DEFAULT 'RW' CONSTRAINT nn_stations_country NOT NULL,
+    admin_region        VARCHAR2(80)    DEFAULT 'Kigali City' CONSTRAINT nn_stations_region NOT NULL,
     district            VARCHAR2(50)    CONSTRAINT nn_stations_district NOT NULL,
     total_bays          NUMBER(3)       DEFAULT 8     CONSTRAINT nn_stations_bays     NOT NULL,
     distance_to_hub_m   NUMBER(8)       DEFAULT 0     CONSTRAINT nn_stations_dist     NOT NULL,
@@ -101,6 +112,15 @@ CREATE TABLE BATTERIES (
     current_soc_pct     NUMBER(3)       DEFAULT 100       CONSTRAINT nn_bat_soc    NOT NULL,
     health_status       VARCHAR2(25)    DEFAULT 'CHARGED' CONSTRAINT nn_bat_status NOT NULL,
     total_swaps         NUMBER(6)       DEFAULT 0         CONSTRAINT nn_bat_swaps  NOT NULL
+) TABLESPACE voltswap_data;
+
+PROMPT Creating source table: BSS_HOURLY_DEMAND (aggregate modeled EV swap demand)...
+CREATE TABLE BSS_HOURLY_DEMAND (
+    demand_timestamp TIMESTAMP CONSTRAINT nn_bss_demand_ts NOT NULL,
+    demand_value     NUMBER(8,3) CONSTRAINT nn_bss_demand_value NOT NULL,
+    source_name      VARCHAR2(30) DEFAULT 'GA-EVLRU-ACN' CONSTRAINT nn_bss_source NOT NULL,
+    CONSTRAINT pk_bss_hourly_demand PRIMARY KEY (demand_timestamp),
+    CONSTRAINT chk_bss_demand_nonnegative CHECK (demand_value >= 0)
 ) TABLESPACE voltswap_data;
 
 PROMPT ============================================================================

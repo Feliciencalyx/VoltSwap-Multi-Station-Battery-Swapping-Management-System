@@ -74,7 +74,7 @@ BEGIN
         DBMS_OUTPUT.PUT_LINE('[TEST FAILED] Child row was not cascaded properly.');
     END IF;
 
-    COMMIT;
+    ROLLBACK;
 END;
 /
 
@@ -131,7 +131,7 @@ BEGIN
 
     -- Cleanup test battery
     DELETE FROM BATTERIES WHERE battery_id = 'BAT_TEST_NULL';
-    COMMIT;
+    ROLLBACK;
 END;
 /
 

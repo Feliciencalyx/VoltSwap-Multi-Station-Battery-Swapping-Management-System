@@ -1,0 +1,56 @@
+PDB AND ARCHIVE MODE
+
+NAME      OPEN_MODE            LOG_MODE                                                                                                                                                                                     
+--------- -------------------- ------------                                                                                                                                                                                 
+FREE      READ WRITE           ARCHIVELOG                                                                                                                                                                                   
+
+
+NAME                                                                                                                             OPEN_MODE                                                                                  
+-------------------------------------------------------------------------------------------------------------------------------- ----------                                                                                 
+B_197_FELICIEN_VOLTSWAP_DB                                                                                                       READ WRITE                                                                                 
+
+PROJECT DATA COUNTS
+
+ENTITY                 ROW_COUNT                                                                                                                                                                                            
+--------------------- ----------                                                                                                                                                                                            
+STATIONS                      34                                                                                                                                                                                            
+STATION_DAILY_METRICS       3128                                                                                                                                                                                            
+STATION_DISRUPTIONS            8                                                                                                                                                                                            
+SWAP_TRANSACTIONS            150                                                                                                                                                                                            
+PAYMENTS                     150                                                                                                                                                                                            
+BATTERIES                    100                                                                                                                                                                                            
+BSS_HOURLY_DEMAND          26004                                                                                                                                                                                            
+
+7 rows selected.
+
+TARIFF RATIO SUMMARY
+
+PAYMENT_ROWS   MIN_RATE   MAX_RATE                                                                                                                                                                                          
+------------ ---------- ----------                                                                                                                                                                                          
+         150        350        350                                                                                                                                                                                          
+
+ENABLED PROJECT TRIGGERS
+
+TRIGGER_NAME                                                                                                                     STATUS                                                                                     
+-------------------------------------------------------------------------------------------------------------------------------- --------                                                                                   
+TRG_COMPOUND_SWAPS_AUDIT                                                                                                         ENABLED                                                                                    
+TRG_GUARD_BATTERIES_DML                                                                                                          ENABLED                                                                                    
+TRG_GUARD_PAYMENTS_DML                                                                                                           ENABLED                                                                                    
+TRG_GUARD_STATIONS_DML                                                                                                           ENABLED                                                                                    
+
+INVALID PROJECT OBJECTS
+
+INVALID_OBJECTS                                                                                                                                                                                                             
+---------------                                                                                                                                                                                                             
+              0                                                                                                                                                                                                             
+
+ARCHIVE DESTINATION
+
+   DEST_ID STATUS                                                                                                                                                                                                           
+---------- ---------                                                                                                                                                                                                        
+DESTINATION                                                                                                                                                                                                                 
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+         1 VALID                                                                                                                                                                                                            
+USE_DB_RECOVERY_FILE_DEST                                                                                                                                                                                                   
+                                                                                                                                                                                                                            
+

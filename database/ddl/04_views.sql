@@ -54,7 +54,7 @@ LEFT JOIN PAYMENTS p ON sw.swap_id = p.swap_id;
 
 PROMPT ============================================================================
 PROMPT 2. SUMMARY VIEW: vw_station_monthly_summary
-PROMPT Purpose: Uses GROUP BY to aggregate 3,128 empirical daily metrics into monthly
+PROMPT Purpose: Uses GROUP BY to aggregate generated station-day fixture metrics into monthly
 PROMPT          station performance summaries (totals, averages, and throughput).
 PROMPT ============================================================================
 CREATE OR REPLACE VIEW vw_station_monthly_summary AS

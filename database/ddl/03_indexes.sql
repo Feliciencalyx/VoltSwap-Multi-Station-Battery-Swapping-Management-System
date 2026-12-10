@@ -114,7 +114,7 @@ PROMPT >>> 3A. BEFORE COMPOSITE INDEX (Full Table Scan on SWAP_TRANSACTIONS):
 EXPLAIN PLAN FOR
 SELECT swap_id, customer_id, energy_consumed_kwh, swap_time
 FROM SWAP_TRANSACTIONS
-WHERE station_id = 'BS007'
+WHERE station_id = 'KGL_001'
   AND swap_time >= TIMESTAMP '2023-10-01 00:00:00';
 
 SELECT * FROM TABLE(DBMS_XPLAN.DISPLAY);
@@ -153,7 +153,7 @@ PROMPT >>> 6A. AFTER COMPOSITE INDEX (Index Range Scan via idx_swaps_stn_time):
 EXPLAIN PLAN FOR
 SELECT swap_id, customer_id, energy_consumed_kwh, swap_time
 FROM SWAP_TRANSACTIONS
-WHERE station_id = 'BS007'
+WHERE station_id = 'KGL_001'
   AND swap_time >= TIMESTAMP '2023-10-01 00:00:00';
 
 SELECT * FROM TABLE(DBMS_XPLAN.DISPLAY);

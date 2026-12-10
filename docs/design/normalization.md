@@ -1,4 +1,4 @@
-# Database Normalization: EMBSCS Dataset to Third Normal Form (3NF)
+# Database Normalization: VoltSwap Operational Model to Third Normal Form (3NF)
 
 **Course:** INSY 8311 – Database Development with PL/SQL  
 **Student:** NSHIMYUMUKIZA Felicien (ID: 20251SEN197)  
@@ -8,21 +8,21 @@
 
 ## 1. Normalization Strategy & Theoretical Framework
 
-The primary objective of relational normalization is to eliminate update, insertion, and deletion anomalies while eliminating data redundancy. Starting from the raw, wide denormalized matrix logs in `data/raw/embscs-dataset-main/`, we progress systematically through **UNF $\rightarrow$ 1NF $\rightarrow$ 2NF $\rightarrow$ 3NF**.
+The primary objective of relational normalization is to eliminate update, insertion, and deletion anomalies while eliminating data redundancy. Starting from the denormalized demonstration transaction file `data/raw/raw_battery_swaps.csv`, we progress systematically through **UNF $\rightarrow$ 1NF $\rightarrow$ 2NF $\rightarrow$ 3NF**.
 
 ---
 
 ## 2. Step 1: Un-Normalized Form (UNF)
 
-In UNF, the raw CSV files (`PI_1_Throughput_October.csv`, etc.) store daily metrics in a wide cross-tabulation format where each row represents one date and 34 repeating station columns contain the metric values.
+In UNF, the raw CSV stores one demonstration swap per row with repeated driver, vehicle, station, battery model, returned and issued pack, payment, and inspection attributes. These rows are synthetic project fixtures, not observed car-swap transactions. The station-day examples below are the separate generated 2026-08 to 2026-10 telemetry fixtures used in Oracle; 150 operational swap examples in the Oracle staging scripts retain generated 2023-10 transaction timestamps.
 
-### Real Sample Data (UNF - Wide Format):
+### Generated Telemetry Fixture Example (UNF - Wide Format):
 
-| datetukar | BS007 | BS011 | BS016 | BS059 | BS060 | BS061 | BS084 | ... | BS290 |
+| datetukar | KGL_001 | KGL_002 | KGL_003 | KGL_004 | KGL_005 | KGL_006 | KGL_007 | ... | KGL_034 |
 |:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| 2023-10-01 | 19.0 | 44.0 | 3.0 | 33.0 | 68.0 | 71.0 | 35.0 | ... | 46.0 |
-| 2023-10-02 | 24.0 | 48.0 | 10.0 | 45.0 | 72.0 | 75.0 | 38.0 | ... | 52.0 |
-| 2023-10-03 | 23.0 | 44.0 | 15.0 | 41.0 | 65.0 | 69.0 | 33.0 | ... | 49.0 |
+| 2026-08-01 | 15 | 22 | 29 | 11 | 14 | 17 | 20 | ... | 30 |
+| 2026-08-02 | 18 | 25 | 32 | 14 | 17 | 20 | 23 | ... | 8 |
+| 2026-08-03 | 21 | 28 | 10 | 17 | 20 | 23 | 26 | ... | 11 |
 
 *Problem:* Adding a new station requires altering the schema (adding a column), and querying multi-station aggregations is difficult.
 
@@ -38,15 +38,15 @@ In UNF, the raw CSV files (`PI_1_Throughput_October.csv`, etc.) store daily metr
 > **Dependency Removed in 1NF:**  
 > *Removed repeating groups across station columns by unpivoting daily telemetry into atomic rows identified by composite key `(station_id, operation_date)`.*
 
-### Real Sample Data (1NF):
+### Generated Telemetry Fixture Example (1NF):
 
 | station_id | operation_date | swap_throughput | unique_batteries | customers_served | total_bays | distance_m | vuln_score |
 |:---|:---|:---:|:---:|:---:|:---:|:---:|:---:|
-| BS007 | 2023-10-01 | 19 | 18 | 16 | 8 | 3867 | 0.575 |
-| BS011 | 2023-10-01 | 44 | 36 | 34 | 6 | 672 | 0.912 |
-| BS016 | 2023-10-01 | 3 | 3 | 3 | 7 | 943 | 0.971 |
-| BS007 | 2023-10-02 | 24 | 22 | 20 | 8 | 3867 | 0.575 |
-| BS011 | 2023-10-02 | 48 | 41 | 38 | 6 | 672 | 0.912 |
+| KGL_001 | 2026-08-01 | 15 | 12 | 9 | 7 | 1093 | 0.370 |
+| KGL_002 | 2026-08-01 | 22 | 17 | 12 | 8 | 1686 | 0.540 |
+| KGL_003 | 2026-08-01 | 29 | 22 | 15 | 9 | 2279 | 0.710 |
+| KGL_001 | 2026-08-02 | 18 | 14 | 11 | 7 | 1093 | 0.370 |
+| KGL_002 | 2026-08-02 | 25 | 19 | 14 | 8 | 1686 | 0.540 |
 
 ---
 
@@ -61,21 +61,21 @@ In UNF, the raw CSV files (`PI_1_Throughput_October.csv`, etc.) store daily metr
 > **Dependency Removed in 2NF:**  
 > *Removed partial functional dependencies where station physical specifications and vulnerability ratings depended solely on `station_id` rather than the composite station-day key.*
 
-### Real Sample Data (2NF Relations):
+### Generated Fixture Examples (2NF Relations):
 
 #### Relation 1: `STATIONS`
 | station_id | station_code | total_bays | distance_to_hub_m | vulnerability_score | district |
 |:---|:---|:---:|:---:|:---:|:---|
-| BS007 | BS007 | 8 | 3867 | 0.575 | Nyarugenge |
-| BS011 | BS011 | 6 | 672 | 0.912 | Gasabo |
-| BS016 | BS016 | 7 | 943 | 0.971 | Kicukiro |
+| KGL_001 | KGL-001 | 7 | 1093 | 0.370 | Nyarugenge |
+| KGL_002 | KGL-002 | 8 | 1686 | 0.540 | Gasabo |
+| KGL_003 | KGL-003 | 9 | 2279 | 0.710 | Kicukiro |
 
 #### Relation 2: `STATION_DAILY_METRICS`
 | station_id (FK) | operation_date | swap_throughput | unique_batteries_swapped | customers_served |
 |:---|:---|:---:|:---:|:---:|
-| BS007 | 2023-10-01 | 19 | 18 | 16 |
-| BS011 | 2023-10-01 | 44 | 36 | 34 |
-| BS016 | 2023-10-01 | 3 | 3 | 3 |
+| KGL_001 | 2026-08-01 | 15 | 12 | 9 |
+| KGL_002 | 2026-08-01 | 22 | 17 | 12 |
+| KGL_003 | 2026-08-01 | 29 | 22 | 15 |
 
 ---
 
@@ -85,7 +85,7 @@ In UNF, the raw CSV files (`PI_1_Throughput_October.csv`, etc.) store daily metr
 * Satisfy all 2NF conditions.
 * Remove **transitive functional dependencies**: non-key attributes depending on other non-key attributes ($X \rightarrow Y \rightarrow Z$) are isolated into independent relational tables:
   * In `BATTERIES`: Model attributes (`capacity_kwh`, `nominal_voltage`, `rated_cycles`) depend on `model_id`, not on physical `battery_id`. Moved to `BATTERY_MODELS`.
-  * In `STATIONS`: Operational disruption incidents recorded across months (`VEF1`) constitute an independent event lifecycle. Moved to `STATION_DISRUPTIONS`.
+  * In `STATIONS`: Operational disruption incidents recorded across months (generated outage fixture) constitute an independent event lifecycle. Moved to `STATION_DISRUPTIONS`.
   * In `SWAP_TRANSACTIONS`: Financial receipts and payment methods depend on the payment event. Moved to `PAYMENTS`.
   * In `SWAP_TRANSACTIONS`: Quality test results depend on the physical inspection event. Moved to `BATTERY_INSPECTIONS`.
 
@@ -94,41 +94,41 @@ In UNF, the raw CSV files (`PI_1_Throughput_October.csv`, etc.) store daily metr
 
 ---
 
-## 6. Final 3NF Relations with Real Data Rows
+## 6. Final 3NF Relations with Generated Fixture Examples
 
-### Table 1: `STATIONS` (34 Commercial Swapping Hubs)
+### Table 1: `STATIONS` (34 Generated Kigali Demonstration Hubs)
 *Primary Key: `station_id`*
 
 | station_id | station_code | station_name | district | total_bays | distance_to_hub_m | vulnerability_score | status |
 |:---|:---|:---|:---|:---:|:---:|:---:|:---|
-| BS007 | BS007 | VoltSwap Station BS007 | Nyarugenge | 8 | 3867 | 0.575 | ACTIVE |
-| BS011 | BS011 | VoltSwap Station BS011 | Gasabo | 6 | 672 | 0.912 | ACTIVE |
-| BS016 | BS016 | VoltSwap Station BS016 | Kicukiro | 7 | 943 | 0.971 | ACTIVE |
-| BS059 | BS059 | VoltSwap Station BS059 | Nyarugenge | 9 | 9225 | 0.538 | ACTIVE |
+| KGL_001 | KGL-001 | VoltSwap Kigali Demo Hub 01 | Nyarugenge | 7 | 1093 | 0.370 | ACTIVE |
+| KGL_002 | KGL-002 | VoltSwap Kigali Demo Hub 02 | Gasabo | 8 | 1686 | 0.540 | ACTIVE |
+| KGL_003 | KGL-003 | VoltSwap Kigali Demo Hub 03 | Kicukiro | 9 | 2279 | 0.710 | ACTIVE |
+| KGL_004 | KGL-004 | VoltSwap Kigali Demo Hub 04 | Nyarugenge | 10 | 2872 | 0.880 | ACTIVE |
 
 ---
 
-### Table 2: `STATION_DAILY_METRICS` (3,128 Real Observations)
+### Table 2: `STATION_DAILY_METRICS` (3,128 Generated Fixture Rows)
 *Primary Key: `metric_id` | Foreign Key: `station_id` $\rightarrow$ `STATIONS`*
 
 | metric_id | station_id | operation_date | swap_throughput | unique_batteries_swapped | customers_served | avg_swap_time_min | avg_soc_pct |
 |:---:|:---|:---|:---:|:---:|:---:|:---:|:---:|
-| 1 | BS007 | 2023-10-01 | 19 | 18 | 16 | 1.34 | 14.7 |
-| 2 | BS011 | 2023-10-01 | 44 | 36 | 34 | 1.38 | 14.3 |
-| 3 | BS016 | 2023-10-01 | 3 | 3 | 3 | 1.42 | 12.5 |
-| 4 | BS059 | 2023-10-01 | 33 | 28 | 25 | 1.42 | 12.7 |
+| 1 | KGL_001 | 2026-08-01 | 15 | 12 | 9 | 2.21 | 14 |
+| 2 | KGL_002 | 2026-08-01 | 22 | 17 | 12 | 2.22 | 16 |
+| 3 | KGL_003 | 2026-08-01 | 29 | 22 | 15 | 2.23 | 18 |
+| 4 | KGL_004 | 2026-08-01 | 11 | 27 | 18 | 2.24 | 20 |
 
 ---
 
-### Table 3: `STATION_DISRUPTIONS` (Outage Telemetry from VEF1)
+### Table 3: `STATION_DISRUPTIONS` (Generated demonstration outage rows)
 *Primary Key: `disruption_id` | Foreign Key: `station_id` $\rightarrow$ `STATIONS`*
 
 | disruption_id | station_id | month_recorded | outage_count | remarks |
 |:---:|:---|:---|:---:|:---|
-| 1 | BS007 | 2023-10 | 1 | October operational disruption events logged |
-| 2 | BS007 | 2023-11 | 1 | November operational disruption events logged |
-| 3 | BS007 | 2023-12 | 8 | December operational disruption events logged |
-| 4 | BS011 | 2023-10 | 7 | October operational disruption events logged |
+| 4 | KGL_004 | 2026-09 | 1 | Generated VoltSwap demonstration outage record |
+| 8 | KGL_010 | 2026-09 | 2 | Generated VoltSwap demonstration outage record |
+| 12 | KGL_011 | 2026-09 | 1 | Generated VoltSwap demonstration outage record |
+
 
 ---
 
@@ -137,9 +137,9 @@ In UNF, the raw CSV files (`PI_1_Throughput_October.csv`, etc.) store daily metr
 
 | model_id | model_name | capacity_kwh | nominal_voltage | rated_cycles |
 |:---|:---|:---:|:---|:---:|
-| MOD_01 | VoltCore-48V | 3.2 | 48V | 1500 |
-| MOD_02 | VoltMax-60V | 4.5 | 60V | 2000 |
-| MOD_03 | VoltPro-72V | 5.8 | 72V | 2200 |
+| MOD_01 | VoltCar-40kWh | 40 | 400V | 1500 |
+| MOD_02 | VoltCar-60kWh | 60 | 400V | 2000 |
+| MOD_03 | VoltCar-85kWh | 85 | 800V | 2200 |
 
 ---
 
@@ -148,9 +148,9 @@ In UNF, the raw CSV files (`PI_1_Throughput_October.csv`, etc.) store daily metr
 
 | battery_id | serial_number | model_id | current_station_id | current_soc_pct | health_status | total_swaps |
 |:---|:---|:---|:---|:---:|:---|:---:|
-| BAT_0001 | BAT-0001 | MOD_01 | BS007 | 95 | CHARGED | 12 |
-| BAT_0002 | BAT-0002 | MOD_01 | BS011 | 95 | CHARGED | 12 |
-| BAT_0003 | BAT-0003 | MOD_01 | BS016 | 15 | PENDING_INSPECTION | 12 |
+| BAT_0001 | BAT-0001 | MOD_01 | KGL_001 | 95 | CHARGED | 12 |
+| BAT_0002 | BAT-0002 | MOD_01 | KGL_002 | 95 | CHARGED | 12 |
+| BAT_0003 | BAT-0003 | MOD_01 | KGL_003 | 15 | PENDING_INSPECTION | 12 |
 
 ---
 
@@ -159,7 +159,7 @@ In UNF, the raw CSV files (`PI_1_Throughput_October.csv`, etc.) store daily metr
 
 | customer_id | customer_name | customer_phone | vehicle_plate | registration_date | account_status |
 |:---|:---|:---|:---|:---|:---|
-| CUST_1001 | Customer_1001 | +250788000001 | RAA 101K | 2023-09-01 | ACTIVE |
+| CUST_1001 | Customer_1001 | +250788000001 | RAB 101C | 2023-09-01 | ACTIVE |
 | CUST_1002 | Customer_1002 | +250788000002 | RAB 102K | 2023-09-01 | ACTIVE |
 | CUST_1003 | Customer_1003 | +250788000003 | RAC 103K | 2023-09-01 | ACTIVE |
 
@@ -170,5 +170,5 @@ In UNF, the raw CSV files (`PI_1_Throughput_October.csv`, etc.) store daily metr
 
 | swap_id | customer_id | station_id | battery_in_id | battery_out_id | energy_kwh | swap_time | attendant_name |
 |:---|:---|:---|:---|:---|:---:|:---|:---|
-| SWP_10001 | CUST_1001 | BS007 | BAT_0003 | BAT_0001 | 2.56 | 2023-10-01 08:30:00 | Attendant_BS007 |
-| SWP_10002 | CUST_1002 | BS011 | BAT_0006 | BAT_0002 | 2.68 | 2023-10-01 09:15:00 | Attendant_BS011 |
+| SWP_10001 | CUST_1001 | KGL_001 | BAT_0003 | BAT_0001 | 2.56 | 2023-10-01 08:30:00 | Attendant_KGL_001 |
+| SWP_10002 | CUST_1002 | KGL_002 | BAT_0006 | BAT_0002 | 2.68 | 2023-10-01 09:15:00 | Attendant_KGL_002 |

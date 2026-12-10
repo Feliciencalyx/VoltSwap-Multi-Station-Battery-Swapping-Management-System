@@ -30,9 +30,9 @@ PROMPT =========================================================================
 
 -- -------------------------------------------------------------------------
 -- TEST 1: PRIMARY KEY CONSTRAINT VIOLATION (pk_stations)
--- Expecting: ORA-00001 (Duplicate station_id 'BS007')
+-- Expecting: ORA-00001 (Duplicate station_id 'KGL_001')
 -- -------------------------------------------------------------------------
-PROMPT >>> TEST 1: PRIMARY KEY VIOLATION (Inserting duplicate PK 'BS007' into STATIONS)
+PROMPT >>> TEST 1: PRIMARY KEY VIOLATION (Inserting duplicate PK 'KGL_001' into STATIONS)
 DECLARE
     v_err NUMBER;
     v_msg VARCHAR2(500);
@@ -41,7 +41,7 @@ BEGIN
         station_id, station_code, station_name, district, 
         total_bays, distance_to_hub_m, vulnerability_score, station_status
     ) VALUES (
-        'BS007', 'BS007_DUP', 'Duplicate Test Station', 'Gasabo', 
+        'KGL_001', 'KGL_001_DUP', 'Duplicate Test Station', 'Gasabo',
         8, 2000, 0.450, 'ACTIVE'
     );
     DBMS_OUTPUT.PUT_LINE('[TEST FAILED] Duplicate primary key was unexpectedly accepted!');
@@ -69,12 +69,23 @@ PROMPT >>> TEST 2: FOREIGN KEY VIOLATION (Inserting swap with non-existent custo
 DECLARE
     v_err NUMBER;
     v_msg VARCHAR2(500);
+    v_ready_battery BATTERIES.battery_id%TYPE;
+    v_in_battery BATTERIES.battery_id%TYPE;
+    v_station_id BATTERIES.current_station_id%TYPE;
 BEGIN
+    -- Satisfy the active Phase VI safety trigger so the intended customer FK is tested.
+    SELECT battery_id, current_station_id INTO v_ready_battery, v_station_id
+    FROM BATTERIES
+    WHERE health_status = 'CHARGED' AND current_soc_pct >= 90
+      AND current_station_id IS NOT NULL AND ROWNUM = 1;
+    SELECT battery_id INTO v_in_battery
+    FROM BATTERIES WHERE battery_id <> v_ready_battery AND ROWNUM = 1;
+
     INSERT INTO SWAP_TRANSACTIONS (
         swap_id, customer_id, station_id, battery_in_id, battery_out_id,
         returned_soc_pct, issued_soc_pct, energy_consumed_kwh, swap_time, attendant_name
     ) VALUES (
-        'SWP_TEST_FK_FAIL', 'CUST_NON_EXISTENT', 'BS007', 'BAT_0001', 'BAT_0002',
+        'SWP_TEST_FK_FAIL', 'CUST_NON_EXISTENT', v_station_id, v_in_battery, v_ready_battery,
         15, 95, 32.0, SYSTIMESTAMP, 'Test Operator'
     );
     DBMS_OUTPUT.PUT_LINE('[TEST FAILED] Orphan foreign key was unexpectedly accepted!');
@@ -157,37 +168,18 @@ END;
 /
 
 -- -------------------------------------------------------------------------
--- TEST 5: CHECK CONSTRAINT VIOLATION (ck_stations_district)
--- Expecting: ORA-02290 (Invalid district 'Rubavu' not in allowed list)
+-- TEST 5: INTERNATIONAL DISTRICT ACCEPTANCE
 -- -------------------------------------------------------------------------
-PROMPT >>> TEST 5: CHECK CONSTRAINT VIOLATION (Inserting invalid district into STATIONS)
-DECLARE
-    v_err NUMBER;
-    v_msg VARCHAR2(500);
-BEGIN
-    INSERT INTO STATIONS (
-        station_id, station_code, station_name, district, 
-        total_bays, distance_to_hub_m, vulnerability_score, station_status
-    ) VALUES (
-        'BS999', 'BS999', 'VoltSwap Lake Kivu Hub', 'Rubavu', 
-        8, 150000, 0.400, 'ACTIVE'
-    );
-    DBMS_OUTPUT.PUT_LINE('[TEST FAILED] Invalid CHECK constraint value was unexpectedly accepted!');
-    ROLLBACK;
-EXCEPTION
-    WHEN OTHERS THEN
-        v_err := SQLCODE;
-        v_msg := SQLERRM;
-        IF v_err = -2290 THEN
-            DBMS_OUTPUT.PUT_LINE('[TEST PASSED] ORA-02290 caught successfully.');
-            DBMS_OUTPUT.PUT_LINE('  -> Constraint Name: CK_STATIONS_DISTRICT');
-            DBMS_OUTPUT.PUT_LINE('  -> Oracle Error Message: ' || v_msg);
-        ELSE
-            DBMS_OUTPUT.PUT_LINE('[UNEXPECTED ERROR] ' || v_msg);
-        END IF;
-        ROLLBACK;
-END;
-/
+PROMPT >>> TEST 5: INTERNATIONAL DISTRICT NAME 'Rubavu' IS ACCEPTED
+INSERT INTO STATIONS (
+    station_id, station_code, station_name, district,
+    total_bays, distance_to_hub_m, vulnerability_score, station_status
+) VALUES (
+    'KGL_TEST_999', 'KGL_TEST_999', 'VoltSwap Rubavu Demo Hub', 'Rubavu',
+    8, 150000, 0.400, 'ACTIVE'
+);
+PROMPT [TEST PASSED] International district value accepted by location model.
+ROLLBACK;
 
 -- -------------------------------------------------------------------------
 -- TEST 6: CHECK CONSTRAINT VIOLATION (ck_batteries_soc)
@@ -202,7 +194,7 @@ BEGIN
         battery_id, serial_number, model_id, current_station_id,
         current_soc_pct, health_status, total_swaps
     ) VALUES (
-        'BAT_9999', 'BAT-CAR-9999', 'MOD_01', 'BS007',
+        'BAT_9999', 'BAT-CAR-9999', 'MOD_01', 'KGL_001',
         125, 'CHARGED', 0
     );
     DBMS_OUTPUT.PUT_LINE('[TEST FAILED] Invalid SoC CHECK value was unexpectedly accepted!');

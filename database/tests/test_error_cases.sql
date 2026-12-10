@@ -37,7 +37,7 @@ BEGIN
             swap_id, customer_id, station_id, battery_in_id, battery_out_id,
             returned_soc_pct, issued_soc_pct, energy_consumed_kwh, attendant_name
         ) VALUES (
-            'SWP_ERR01', 'CUST_1001', 'BS007', 'BAT_0001', 'BAT_0010', 15, 95, 32.00, 'Attendant_Test'
+            'SWP_ERR01', 'CUST_1001', 'KGL_001', 'BAT_0001', 'BAT_0010', 15, 95, 32.00, 'Attendant_Test'
         );
         DBMS_OUTPUT.PUT_LINE('FAILED: Trigger TRG_PREVENT_UNINSPECTED_SWAP did not fire!');
     EXCEPTION
@@ -74,7 +74,7 @@ BEGIN
             swap_id, customer_id, station_id, battery_in_id, battery_out_id,
             returned_soc_pct, issued_soc_pct, energy_consumed_kwh, attendant_name
         ) VALUES (
-            'SWP_ERR02', 'CUST_1001', 'BS007', 'BAT_0001', 'BAT_0010', 15, 75, 24.00, 'Attendant_Test'
+            'SWP_ERR02', 'CUST_1001', 'KGL_001', 'BAT_0001', 'BAT_0010', 15, 75, 24.00, 'Attendant_Test'
         );
         DBMS_OUTPUT.PUT_LINE('FAILED: Charge threshold trigger did not fire!');
     EXCEPTION
