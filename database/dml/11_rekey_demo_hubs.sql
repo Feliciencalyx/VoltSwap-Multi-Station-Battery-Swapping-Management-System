@@ -1,3 +1,7 @@
+-- Course: INSY 8311 - Database Development with PL/SQL
+-- Student: NSHIMYUMUKIZA Felicien | ID: 20251SEN197 | Group B
+-- Project: VoltSwap Multi-Station Electric Car Battery Swapping Management System
+
 /* Re-key legacy imported station labels to generated Kigali demo identifiers. */
 ALTER SESSION SET CURRENT_SCHEMA = FELICIEN_ADMIN;
 WHENEVER SQLERROR EXIT SQL.SQLCODE;

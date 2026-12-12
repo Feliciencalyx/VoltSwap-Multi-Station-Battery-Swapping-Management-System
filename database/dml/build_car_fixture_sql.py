@@ -1,3 +1,7 @@
+# Course: INSY 8311 - Database Development with PL/SQL
+# Student: NSHIMYUMUKIZA Felicien | ID: 20251SEN197 | Group B
+# Project: VoltSwap Multi-Station Electric Car Battery Swapping Management System
+
 """Normalize SQL staging rows into generated Kigali passenger-car demonstration fixtures.
 
 This builder writes only generated Kigali demonstration fixtures to

@@ -1,3 +1,7 @@
+# Course: INSY 8311 - Database Development with PL/SQL
+# Student: NSHIMYUMUKIZA Felicien | ID: 20251SEN197 | Group B
+# Project: VoltSwap Multi-Station Electric Car Battery Swapping Management System
+
 """Plain-language operational overview for VoltSwap station staff."""
 
 import altair as alt
@@ -5,7 +9,7 @@ import pandas as pd
 import streamlit as st
 
 from db import format_rwf, run_query_df
-from styles import DISTRICT_COLORS, STATUS_COLORS, render_hero, render_kpi_card, render_provenance_note
+from styles import STATUS_COLORS, render_hero, render_kpi_card, render_provenance_note
 
 
 def render(conn, ctx: dict[str, str]) -> None:
@@ -93,15 +97,10 @@ def render(conn, ctx: dict[str, str]) -> None:
         )
         chart_dist = (
             alt.Chart(dist_df)
-            .mark_bar(cornerRadiusTopLeft=6, cornerRadiusTopRight=6)
+            .mark_bar(color="#587261", cornerRadiusTopLeft=3, cornerRadiusTopRight=3)
             .encode(
                 x=alt.X("DISTRICT:N", title="District", sort="-y", axis=alt.Axis(labelAngle=0)),
                 y=alt.Y("TOTAL_SWAPS:Q", title="Example swaps in 92 days"),
-                color=alt.Color(
-                    "DISTRICT:N",
-                    scale=alt.Scale(domain=list(DISTRICT_COLORS.keys()), range=list(DISTRICT_COLORS.values())),
-                    legend=None,
-                ),
                 tooltip=[
                     alt.Tooltip("DISTRICT:N", title="District"),
                     alt.Tooltip("HUBS:Q", title="Stations"),
@@ -165,7 +164,7 @@ def render(conn, ctx: dict[str, str]) -> None:
             .encode(
                 y=alt.Y("PAYMENT_METHOD:N", title=None, sort="-x"),
                 x=alt.X("REVENUE_RWF:Q", title="Settled Revenue (RWF)"),
-                color=alt.Color("PAYMENT_METHOD:N", legend=None, scale=alt.Scale(scheme="tealblues")),
+                color=alt.Color("PAYMENT_METHOD:N", legend=None, scale=alt.Scale(range=["#587261", "#9A684D", "#728C8B", "#77756E"])),
                 tooltip=[
                     alt.Tooltip("PAYMENT_METHOD:N", title="Channel"),
                     alt.Tooltip("TX_COUNT:Q", title="Transactions"),
@@ -235,15 +234,8 @@ def render(conn, ctx: dict[str, str]) -> None:
             area = (
                 alt.Chart(demand_df)
                 .mark_area(
-                    line={"color": "#0284C7", "strokeWidth": 1.8},
-                    color=alt.Gradient(
-                        gradient="linear",
-                        stops=[
-                            alt.GradientStop(color="rgba(2, 132, 199, 0.35)", offset=1),
-                            alt.GradientStop(color="rgba(2, 132, 199, 0.02)", offset=0),
-                        ],
-                        x1=1, x2=1, y1=1, y2=0,
-                    ),
+                    line={"color": "#587261", "strokeWidth": 1.5},
+                    color="#dce5dc",
                 )
                 .encode(
                     x=alt.X("PERIOD_DT:T", title="Timestamp"),

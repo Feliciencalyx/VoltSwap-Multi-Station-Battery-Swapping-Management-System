@@ -1,3 +1,7 @@
+# Course: INSY 8311 - Database Development with PL/SQL
+# Student: NSHIMYUMUKIZA Felicien | ID: 20251SEN197 | Group B
+# Project: VoltSwap Multi-Station Electric Car Battery Swapping Management System
+
 """Load the sourced aggregate EV battery-swap demand series into Oracle."""
 import csv
 import datetime as dt

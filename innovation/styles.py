@@ -1,301 +1,153 @@
-"""Design system, custom CSS, and reusable HTML UI components for VoltSwap."""
+# Course: INSY 8311 - Database Development with PL/SQL
+# Student: NSHIMYUMUKIZA Felicien | ID: 20251SEN197 | Group B
+# Project: VoltSwap Multi-Station Electric Car Battery Swapping Management System
+
+"""VoltSwap app styling in a simple, low contrast palette."""
 
 import html
+
 import streamlit as st
 
+
 DISTRICT_COLORS = {
-    "Nyarugenge": "#059669",
-    "Gasabo": "#0284C7",
-    "Kicukiro": "#7C3AED",
+    "Nyarugenge": "#587261",
+    "Gasabo": "#59778B",
+    "Kicukiro": "#9A684D",
 }
 
 STATUS_COLORS = {
-    "CHARGED": "#10B981",
-    "IN_USE": "#0284C7",
-    "CHARGING": "#3B82F6",
-    "PENDING_INSPECTION": "#F59E0B",
-    "MAINTENANCE": "#EF4444",
-    "RETIRED": "#64748B",
+    "CHARGED": "#587261",
+    "IN_USE": "#59778B",
+    "CHARGING": "#728C8B",
+    "PENDING_INSPECTION": "#A77C38",
+    "MAINTENANCE": "#A24E3D",
+    "RETIRED": "#77756E",
 }
 
 
 def inject_global_css() -> None:
-    """Inject enterprise fleet command-center CSS across the Streamlit app."""
+    """Use a quiet, practical style for the operations screens."""
     st.markdown(
         """
         <style>
-        /* Layout & Typography */
+        :root {
+            --ink: #303630;
+            --muted: #686e67;
+            --line: #d9d8d1;
+            --paper: #f7f6f2;
+            --accent: #587261;
+            --accent-soft: #e8eee8;
+            --clay: #9a684d;
+        }
         .block-container {
-            padding-top: 1.4rem;
+            max-width: 1360px;
+            padding-top: 1.35rem;
             padding-bottom: 2.5rem;
-            max-width: 1440px;
         }
-        h1, h2, h3, h4 {
-            letter-spacing: -0.02em;
-            color: #0F172A;
+        body, [data-testid="stAppViewContainer"] {
+            color: var(--ink);
+            background: var(--paper);
         }
-
-        /* Dark Executive Sidebar */
+        h1, h2, h3, h4 { color: var(--ink); letter-spacing: 0; }
         [data-testid="stSidebar"] {
-            background: linear-gradient(180deg, #0B1324 0%, #111C33 100%);
-            border-right: 1px solid #1E293B;
+            background: #efeee8;
+            border-right: 1px solid var(--line);
         }
-        [data-testid="stSidebar"] * {
-            color: #E2E8F0;
-        }
+        [data-testid="stSidebar"] * { color: var(--ink); }
         [data-testid="stSidebar"] .stCaption,
-        [data-testid="stSidebar"] small {
-            color: #94A3B8 !important;
-        }
+        [data-testid="stSidebar"] small { color: var(--muted) !important; }
         [data-testid="stSidebar"] input {
-            background-color: #1E293B !important;
-            color: #F8FAFC !important;
-            border: 1px solid #334155 !important;
-            border-radius: 8px !important;
+            background: #fff !important;
+            color: var(--ink) !important;
+            border: 1px solid var(--line) !important;
+            border-radius: 4px !important;
         }
-        [data-testid="stSidebar"] .stRadio > div {
-            gap: 0.3rem;
-        }
+        [data-testid="stSidebar"] .stRadio > div { gap: 0.2rem; }
         [data-testid="stSidebar"] .stRadio label {
-            padding: 0.45rem 0.65rem;
-            border-radius: 8px;
-            transition: background-color 0.15s ease;
+            padding: 0.38rem 0.55rem;
+            border-radius: 3px;
         }
-        [data-testid="stSidebar"] .stRadio label:hover {
-            background-color: rgba(16, 185, 129, 0.12);
-        }
+        [data-testid="stSidebar"] .stRadio label:hover { background: var(--accent-soft); }
         [data-testid="stSidebar"] button {
-            background-color: #1E293B !important;
-            color: #F8FAFC !important;
-            border: 1px solid #334155 !important;
-            border-radius: 8px !important;
+            background: #fff !important;
+            color: var(--ink) !important;
+            border: 1px solid var(--line) !important;
+            border-radius: 4px !important;
         }
-        [data-testid="stSidebar"] button:hover {
-            border-color: #10B981 !important;
-            color: #34D399 !important;
-        }
+        [data-testid="stSidebar"] button:hover { border-color: var(--accent) !important; }
 
-        /* Sidebar Brand Header */
         .vs-brand {
-            display: flex;
-            align-items: center;
-            gap: 0.7rem;
-            padding: 0.25rem 0 0.75rem 0;
-            border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+            display: flex; align-items: center; gap: 0.65rem;
+            padding: 0.25rem 0 0.8rem; border-bottom: 1px solid var(--line);
             margin-bottom: 0.9rem;
         }
         .vs-brand-icon {
-            width: 38px;
-            height: 38px;
-            border-radius: 10px;
-            background: linear-gradient(135deg, #10B981, #0284C7);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.25rem;
-            font-weight: 800;
-            color: #FFFFFF !important;
-            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.35);
+            width: 34px; height: 34px; display: flex; align-items: center;
+            justify-content: center; font-size: 1.1rem; color: #fff !important;
+            background: var(--accent); border-radius: 4px;
         }
-        .vs-brand-name {
-            font-size: 1.15rem;
-            font-weight: 700;
-            color: #F8FAFC !important;
-            line-height: 1.1;
-        }
-        .vs-brand-sub {
-            font-size: 0.74rem;
-            color: #94A3B8 !important;
-            margin-top: 2px;
-        }
-
-        /* Status Pill inside Sidebar */
+        .vs-brand-name { font-size: 1.1rem; font-weight: 700; color: var(--ink) !important; }
+        .vs-brand-sub { font-size: 0.76rem; color: var(--muted) !important; }
         .vs-sidebar-pill {
-            background: rgba(15, 23, 42, 0.7);
-            border: 1px solid rgba(148, 163, 184, 0.22);
-            border-radius: 10px;
-            padding: 0.65rem 0.75rem;
-            margin: 0.55rem 0;
-            font-size: 0.8rem;
-            line-height: 1.45;
+            padding: 0.6rem 0.7rem; margin: 0.5rem 0; font-size: 0.82rem;
+            line-height: 1.45; background: #fff; border: 1px solid var(--line);
+            border-radius: 4px;
         }
-        .vs-dot-green {
-            display: inline-block;
-            width: 8px; height: 8px;
-            border-radius: 50%;
-            background: #10B981;
-            margin-right: 6px;
-            box-shadow: 0 0 8px #10B981;
+        .vs-dot-green, .vs-dot-red, .vs-dot-amber {
+            display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px;
         }
-        .vs-dot-red {
-            display: inline-block;
-            width: 8px; height: 8px;
-            border-radius: 50%;
-            background: #EF4444;
-            margin-right: 6px;
-            box-shadow: 0 0 8px #EF4444;
-        }
-        .vs-dot-amber {
-            display: inline-block;
-            width: 8px; height: 8px;
-            border-radius: 50%;
-            background: #F59E0B;
-            margin-right: 6px;
-        }
+        .vs-dot-green { background: #587261; }
+        .vs-dot-red { background: #a24e3d; }
+        .vs-dot-amber { background: #a77c38; }
 
-        /* Hero Page Header */
         .vs-hero {
-            background: linear-gradient(135deg, #0F172A 0%, #173A63 65%, #0F4C5C 100%);
-            border-radius: 14px;
-            padding: 1.25rem 1.5rem;
-            color: #F8FAFC;
-            margin-bottom: 1.15rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 1rem;
-            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+            padding: 1rem 1.2rem; margin-bottom: 1rem; color: var(--ink);
+            background: #fff; border: 1px solid var(--line); border-left: 4px solid var(--accent);
+            display: flex; justify-content: space-between; align-items: center;
+            flex-wrap: wrap; gap: 0.8rem;
         }
         .vs-hero-kicker {
-            font-size: 0.72rem;
-            text-transform: uppercase;
-            letter-spacing: 0.09em;
-            font-weight: 700;
-            color: #34D399;
+            font-size: 0.72rem; font-weight: 700; color: var(--accent);
             margin-bottom: 0.25rem;
         }
-        .vs-hero-title {
-            font-size: 1.55rem;
-            font-weight: 800;
-            color: #FFFFFF;
-            margin: 0;
-            line-height: 1.2;
-        }
-        .vs-hero-sub {
-            font-size: 0.88rem;
-            color: #CBD5E1;
-            margin: 0.3rem 0 0 0;
-        }
-        .vs-hero-badges {
-            display: flex;
-            gap: 0.5rem;
-            flex-wrap: wrap;
-            align-items: center;
-        }
+        .vs-hero-title { font-size: 1.55rem; font-weight: 700; color: var(--ink); margin: 0; line-height: 1.2; }
+        .vs-hero-sub { font-size: 0.9rem; color: var(--muted); margin: 0.3rem 0 0; }
+        .vs-hero-badges { display: flex; gap: 0.35rem; flex-wrap: wrap; align-items: center; }
         .vs-badge {
-            padding: 0.35rem 0.75rem;
-            border-radius: 999px;
-            font-size: 0.76rem;
-            font-weight: 600;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            background: rgba(255, 255, 255, 0.1);
-            color: #F8FAFC;
-            white-space: nowrap;
+            padding: 0.25rem 0.5rem; font-size: 0.75rem; color: var(--ink);
+            background: #f3f2ed; border: 1px solid var(--line); border-radius: 3px;
         }
-        .vs-badge-ok {
-            background: rgba(16, 185, 129, 0.22);
-            border-color: rgba(52, 211, 153, 0.5);
-            color: #A7F3D0;
-        }
-        .vs-badge-warn {
-            background: rgba(245, 158, 11, 0.22);
-            border-color: rgba(251, 191, 36, 0.5);
-            color: #FDE68A;
-        }
-        .vs-badge-err {
-            background: rgba(239, 68, 68, 0.24);
-            border-color: rgba(248, 113, 113, 0.55);
-            color: #FECACA;
-        }
+        .vs-badge-ok { background: var(--accent-soft); border-color: #c5d2c5; color: #3d5a45; }
+        .vs-badge-warn { background: #f5efe2; border-color: #dfcfaa; color: #765b27; }
+        .vs-badge-err { background: #f5e9e5; border-color: #dfc1b7; color: #873f33; }
 
-        /* Elevated KPI Cards */
         .vs-kpi {
-            background: #FFFFFF;
-            border: 1px solid #E2E8F0;
-            border-radius: 12px;
-            padding: 0.95rem 1.05rem;
-            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-            border-top: 3px solid #10B981;
-            height: 100%;
+            background: #fff; border: 1px solid var(--line); border-top: 2px solid var(--accent);
+            padding: 0.8rem 0.9rem; height: 100%;
         }
-        .vs-kpi.blue { border-top-color: #0284C7; }
-        .vs-kpi.amber { border-top-color: #F59E0B; }
-        .vs-kpi.red { border-top-color: #EF4444; }
-        .vs-kpi.purple { border-top-color: #7C3AED; }
-        .vs-kpi.slate { border-top-color: #334155; }
-        .vs-kpi-label {
-            font-size: 0.75rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-            color: #64748B;
-            margin-bottom: 0.35rem;
-        }
-        .vs-kpi-value {
-            font-size: 1.55rem;
-            font-weight: 800;
-            color: #0F172A;
-            font-variant-numeric: tabular-nums;
-            line-height: 1.15;
-        }
-        .vs-kpi-foot {
-            font-size: 0.77rem;
-            color: #64748B;
-            margin-top: 0.35rem;
-        }
-
-        /* Section Cards */
+        .vs-kpi.blue { border-top-color: #59778b; }
+        .vs-kpi.amber { border-top-color: #a77c38; }
+        .vs-kpi.red { border-top-color: #a24e3d; }
+        .vs-kpi.purple { border-top-color: #746579; }
+        .vs-kpi.slate { border-top-color: #77756e; }
+        .vs-kpi-label { font-size: 0.75rem; color: var(--muted); margin-bottom: 0.3rem; }
+        .vs-kpi-value { font-size: 1.5rem; font-weight: 700; color: var(--ink); line-height: 1.15; }
+        .vs-kpi-foot { font-size: 0.77rem; color: var(--muted); margin-top: 0.3rem; }
         .vs-card {
-            background: #FFFFFF;
-            border: 1px solid #E2E8F0;
-            border-radius: 12px;
-            padding: 1rem 1.15rem;
-            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
-            margin-bottom: 1rem;
+            background: #fff; border: 1px solid var(--line); padding: 0.9rem 1rem;
+            margin-bottom: 0.9rem;
         }
-        .vs-section-title {
-            font-size: 1.02rem;
-            font-weight: 700;
-            color: #0F172A;
-            margin-bottom: 0.25rem;
-        }
-        .vs-section-sub {
-            font-size: 0.82rem;
-            color: #64748B;
-            margin-bottom: 0.75rem;
-        }
-
-        /* Tabs Polish */
+        .vs-section-title { font-size: 1rem; font-weight: 700; color: var(--ink); margin-bottom: 0.25rem; }
+        .vs-section-sub { font-size: 0.82rem; color: var(--muted); margin-bottom: 0.7rem; }
         .stTabs [data-baseweb="tab-list"] {
-            gap: 0.45rem;
-            background: #FFFFFF;
-            padding: 0.35rem;
-            border-radius: 10px;
-            border: 1px solid #E2E8F0;
-            margin-bottom: 0.9rem;
+            gap: 0.35rem; background: transparent; padding: 0;
+            border-bottom: 1px solid var(--line); margin-bottom: 0.85rem;
         }
-        .stTabs [data-baseweb="tab"] {
-            border-radius: 8px;
-            padding: 0.45rem 0.9rem;
-            font-weight: 600;
-            color: #475569;
-        }
-        .stTabs [aria-selected="true"] {
-            background: #0F172A !important;
-            color: #FFFFFF !important;
-        }
-
-        /* Provenance Banner */
+        .stTabs [data-baseweb="tab"] { padding: 0.45rem 0.7rem; color: var(--muted); }
+        .stTabs [aria-selected="true"] { color: var(--ink) !important; border-bottom: 2px solid var(--accent); }
         .vs-provenance {
-            background: #EFF6FF;
-            border: 1px solid #BFDBFE;
-            border-left: 4px solid #0284C7;
-            border-radius: 8px;
-            padding: 0.65rem 0.9rem;
-            font-size: 0.82rem;
-            color: #1E3A8A;
-            margin-bottom: 0.9rem;
+            background: #f2f0e9; border: 1px solid var(--line); border-left: 3px solid var(--clay);
+            padding: 0.6rem 0.8rem; font-size: 0.82rem; color: #4c4b45; margin-bottom: 0.85rem;
         }
         </style>
         """,
@@ -309,10 +161,7 @@ def render_hero(
     subtitle: str,
     badges: list[tuple[str, str]] | None = None,
 ) -> None:
-    """Render a consistent top hero header.
-
-    badges: list of (text, tone) where tone is 'ok', 'warn', 'err', or 'neutral'.
-    """
+    """Render a plain heading with optional connection status labels."""
     badge_html = ""
     if badges:
         parts = []
@@ -340,14 +189,8 @@ def render_hero(
     )
 
 
-def render_kpi_card(
-    col,
-    label: str,
-    value: str,
-    footnote: str,
-    accent: str = "emerald",
-) -> None:
-    """Render an elevated KPI stat card inside a Streamlit column."""
+def render_kpi_card(col, label: str, value: str, footnote: str, accent: str = "emerald") -> None:
+    """Render one metric with a short label and explanation."""
     accent_cls = "" if accent == "emerald" else f" {accent}"
     col.markdown(
         f"""
@@ -362,7 +205,7 @@ def render_kpi_card(
 
 
 def render_provenance_note(message: str) -> None:
-    """Display a clean data-scope / provenance banner."""
+    """Explain what source data or example values mean."""
     st.markdown(
         f'<div class="vs-provenance">{html.escape(message)}</div>',
         unsafe_allow_html=True,

@@ -1,3 +1,7 @@
+# Course: INSY 8311 - Database Development with PL/SQL
+# Student: NSHIMYUMUKIZA Felicien | ID: 20251SEN197 | Group B
+# Project: VoltSwap Multi-Station Electric Car Battery Swapping Management System
+
 """Swap & Payment Ledger plus EV Car Driver Directory & Onboarding."""
 
 import altair as alt
@@ -99,7 +103,7 @@ def render(conn, ctx: dict[str, str]) -> None:
                     .encode(
                         x=alt.X("PAYMENT_METHOD:N", title="Payment Method", axis=alt.Axis(labelAngle=0)),
                         y=alt.Y("AMOUNT_RWF:Q", title="Revenue (RWF)"),
-                        color=alt.Color("PAYMENT_METHOD:N", legend=None, scale=alt.Scale(scheme="greens")),
+                        color=alt.Color("PAYMENT_METHOD:N", legend=None, scale=alt.Scale(range=["#587261", "#9A684D", "#728C8B", "#77756E"])),
                         tooltip=["PAYMENT_METHOD:N", alt.Tooltip("AMOUNT_RWF:Q", title="Revenue (RWF)", format=",.0f")],
                     )
                     .properties(height=230, title="Revenue by Payment Channel")
@@ -113,7 +117,7 @@ def render(conn, ctx: dict[str, str]) -> None:
                     .encode(
                         x=alt.X("BATTERY_MODEL:N", title="Car Battery Model", axis=alt.Axis(labelAngle=0)),
                         y=alt.Y("ENERGY:Q", title="Total Energy Dispensed (kWh)"),
-                        color=alt.Color("BATTERY_MODEL:N", legend=None, scale=alt.Scale(scheme="blues")),
+                        color=alt.Color("BATTERY_MODEL:N", legend=None, scale=alt.Scale(range=["#59778B", "#587261", "#9A684D", "#77756E"])),
                         tooltip=["BATTERY_MODEL:N", "SWAPS:Q", alt.Tooltip("ENERGY:Q", title="kWh", format=",.2f")],
                     )
                     .properties(height=230, title="Energy Dispensed by Battery Class")

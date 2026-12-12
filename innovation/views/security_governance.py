@@ -1,3 +1,7 @@
+# Course: INSY 8311 - Database Development with PL/SQL
+# Student: NSHIMYUMUKIZA Felicien | ID: 20251SEN197 | Group B
+# Project: VoltSwap Multi-Station Electric Car Battery Swapping Management System
+
 """Security settings and activity history for VoltSwap operators."""
 
 import datetime
@@ -95,7 +99,7 @@ def render(conn, ctx: dict[str, str]) -> None:
                         y=alt.Y("EVENTS:Q", title="Audit Events"),
                         color=alt.Color(
                             "ACTION_RESULT:N",
-                            scale=alt.Scale(domain=["ALLOWED", "DENIED"], range=["#10B981", "#EF4444"]),
+                            scale=alt.Scale(domain=["ALLOWED", "DENIED"], range=["#587261", "#9A684D"]),
                         ),
                         tooltip=["TARGET_TABLE:N", "ACTION_RESULT:N", "EVENTS:Q"],
                     )
@@ -114,7 +118,7 @@ def render(conn, ctx: dict[str, str]) -> None:
                             "SECURITY_LEVEL:N",
                             scale=alt.Scale(
                                 domain=["INFO", "WARNING", "VIOLATION", "CRITICAL"],
-                                range=["#0284C7", "#F59E0B", "#EF4444", "#7F1D1D"],
+                                range=["#59778B", "#A77C38", "#9A684D", "#713f32"],
                             ),
                         ),
                         tooltip=["SECURITY_LEVEL:N", "EVENTS:Q"],

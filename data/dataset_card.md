@@ -2,7 +2,7 @@
 
 ## Selection and scope
 
-VoltSwap remains a passenger-car battery-swap management project. The replacement source is the openly published **GA-EVLRU** scenario dataset, specifically its `acn/bss.csv` file. It provides a modeled hourly BSS (battery swapping station) demand series derived from EV charging datasets. It is suitable for a car/EV swap-demand simulation and demand-analysis exercise, but it is **not observed car-swap transaction data**, does not identify individual stations or vehicle classes, and must not be described as 34 stations' empirical transactions.
+VoltSwap remains a passenger-car battery-swap management project. The selected source is the openly published **GA-EVLRU** scenario dataset, specifically its `acn/bss.csv` file. It provides a modeled hourly battery-swapping demand series derived from EV charging datasets. It can support a demand-analysis exercise, but it is **not observed car-swap transaction data**, does not identify individual stations or vehicle classes, and must not be described as actual activity at VoltSwap stations.
 
 - Source dataset and terms: [GA-EVLRU on Hugging Face](https://huggingface.co/datasets/qingshufan/GA-EVLRU), GPL-3.0 as stated by the dataset repository.
 - Upstream project and methodology: [GA-EVLRU source repository](https://github.com/qingshufan/GA-EVLRU).
@@ -14,7 +14,7 @@ VoltSwap remains a passenger-car battery-swap management project. The replacemen
 
 ## Boundary between source and operational fixtures
 
-`BSS_HOURLY_DEMAND` is the source-backed, aggregate demand table. It has no station/customer/transaction keys, so it is deliberately not joined to or divided among the 34 modeled Kigali stations. The 34-station inventory, customer profiles, and swap examples in the operational schema are **project demonstration fixtures**, not observations from GA-EVLRU or EMBSCS. Do not cite the old Jakarta motorcycle EMBSCS source as car evidence; its untouched files are retained under `data/raw/embscs-dataset-main/` only as historical source material.
+`BSS_HOURLY_DEMAND` is the source-backed, aggregate demand table. It has no station, customer, or transaction keys, so it is not joined to or divided among the 600 generated Rwanda demo stations. The station inventory, customer profiles, and swap examples in the operational schema are **project demonstration fixtures**, not observations from GA-EVLRU or EMBSCS. Do not cite the old Jakarta motorcycle EMBSCS source as car evidence; its untouched files are retained under `data/raw/embscs-dataset-main/` only as historical source material.
 
 ## Reproduction
 

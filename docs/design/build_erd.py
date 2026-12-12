@@ -1,3 +1,7 @@
+# Course: INSY 8311 - Database Development with PL/SQL
+# Student: NSHIMYUMUKIZA Felicien | ID: 20251SEN197 | Group B
+# Project: VoltSwap Multi-Station Electric Car Battery Swapping Management System
+
 """Build the Phase II/IV ERD PNG; edit this source to change the diagram."""
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont

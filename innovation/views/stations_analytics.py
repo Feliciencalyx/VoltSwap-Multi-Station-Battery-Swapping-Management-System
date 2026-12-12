@@ -1,3 +1,7 @@
+# Course: INSY 8311 - Database Development with PL/SQL
+# Student: NSHIMYUMUKIZA Felicien | ID: 20251SEN197 | Group B
+# Project: VoltSwap Multi-Station Electric Car Battery Swapping Management System
+
 """Station status, activity comparisons, and service trends."""
 
 import json
@@ -6,7 +10,7 @@ import pandas as pd
 import streamlit as st
 
 from db import check_station_availability, format_rwf, run_query_df, run_scalar
-from styles import DISTRICT_COLORS, render_hero, render_kpi_card
+from styles import render_hero, render_kpi_card
 
 
 def render(conn, ctx: dict[str, str]) -> None:
@@ -196,7 +200,7 @@ def render(conn, ctx: dict[str, str]) -> None:
                 x=alt.X("TOTAL_92D_SWAPS:Q", title="Total 92-Day Swaps"),
                 color=alt.Color(
                     "DISTRICT:N",
-                    scale=alt.Scale(domain=list(DISTRICT_COLORS.keys()), range=list(DISTRICT_COLORS.values())),
+                    scale=alt.Scale(range=["#587261", "#59778B", "#9A684D", "#728C8B", "#A77C38"]),
                 ),
                 tooltip=[
                     alt.Tooltip("STATION_ID:N", title="Hub"),
@@ -360,14 +364,14 @@ def render(conn, ctx: dict[str, str]) -> None:
         )
 
         tier_palette = {
-            "Q4 CRITICAL PRIORITY": "#EF4444",
-            "Q3 ELEVATED WATCH": "#F59E0B",
-            "Q2 MODERATE": "#0284C7",
-            "Q1 RESILIENT": "#10B981",
+            "Q4 CRITICAL PRIORITY": "#9A684D",
+            "Q3 ELEVATED WATCH": "#A77C38",
+            "Q2 MODERATE": "#59778B",
+            "Q1 RESILIENT": "#587261",
         }
         scatter = (
             alt.Chart(vuln_df)
-            .mark_circle(opacity=0.85, stroke="#0F172A", strokeWidth=0.6)
+            .mark_circle(opacity=0.85, stroke="#303630", strokeWidth=0.6)
             .encode(
                 x=alt.X("VULN_SCORE:Q", title="Vulnerability Score (0 - 5)"),
                 y=alt.Y("TOTAL_SWAPS:Q", title="92-Day Fixture Throughput"),

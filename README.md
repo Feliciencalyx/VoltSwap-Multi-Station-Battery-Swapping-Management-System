@@ -38,12 +38,12 @@ With the rapid adoption of **electric passenger cars, commercial EV taxis, and c
 
 ## 2. Data Source Status
 
-The selected open source is GA-EVLRU’s `acn/bss.csv`: 26,004 modeled aggregate hourly BSS demand values derived from EV charging datasets. It supports an EV swap-demand scenario but is not observed passenger-car transactions, does not identify stations, and is not split by vehicle class. VoltSwap station, customer, battery, and swap records are demonstration fixtures. The older Jakarta motorcycle dataset is preserved but excluded from passenger-EV evidence. See [`data/dataset_card.md`](data/dataset_card.md) for provenance, scope, and transformations.
+The selected open source is GA-EVLRU’s [`acn/bss.csv`](https://huggingface.co/datasets/qingshufan/GA-EVLRU): 26,004 modeled aggregate hourly BSS demand values derived from EV charging datasets, published under GPL-3.0. It supports an EV swap-demand scenario but is not observed passenger-car transactions, does not identify stations, and is not split by vehicle class. VoltSwap station, customer, battery, and swap records are demonstration fixtures. The older Jakarta motorcycle dataset is preserved but excluded from passenger-EV evidence. See [`data/dataset_card.md`](data/dataset_card.md) for provenance, scope, and transformations.
 
 ---
 
 ## 3. Business Process & Database Design
-* **Business Process (Phase I):** Modeled shape-by-shape in **draw.io** across 5 swimlanes (EV Car Driver, Drive-In Bay Attendant, Charging & QC Technician, Payment Gateway, System/Oracle Database). Documentation in [`docs/business_process/`](docs/business_process/).
+* **Business Process (Phase I):** A five-lane EV battery swap flow, stored in [`docs/business_process/`](docs/business_process/). The Draw.io file keeps the supplied diagram as one image; its BPMN shapes are not individually editable.
 * **Database Design (Phase II & IV):**
   * **Normalization:** `UNF -> 1NF -> 2NF -> 3NF` documented in [`docs/design/normalization.md`](docs/design/normalization.md).
   * **ERD:** Crow's-foot schema specification in [`docs/design/erd_guide.md`](docs/design/erd_guide.md) with generated diagram [`docs/design/erd.png`](docs/design/erd.png) and editable source [`docs/design/build_erd.py`](docs/design/build_erd.py).
@@ -66,65 +66,37 @@ CONNECT / AS SYSDBA;
 @database/setup/05_verify.sql;
 ```
 
-### Step 2: Build Tables, Constraints, Indexes, Views & Load/Clean Data (Phase IV)
+### Step 2: Build the schema and run the database scripts (Phases IV–VI)
 ```sql
-CONNECT felicien_admin/<felicien_admin_password>@localhost:1521/b_197_felicien_voltswap_db;
-SET DEFINE OFF;
-@database/ddl/01_create_tables.sql;
-@database/ddl/02_constraints.sql;
-@database/ddl/03_indexes.sql;
-@database/ddl/04_views.sql;
-@database/dml/05_staging_load.sql;
-@database/dml/06_clean.sql;
-@database/dml/07_load_tables.sql;
-@database/dml/08_bss_demand_setup.sql;
-@database/dml/09_seed_demo_station_metrics.sql;
-@database/dml/10_rescale_demo_swaps.sql;
-@database/dml/11_rekey_demo_hubs.sql;
-@database/tests/08_constraint_tests.sql;
-@database/tests/09_cascade_tests.sql;
-@database/tests/10_validation.sql;
-@queries/test_queries.sql;
+CONNECT felicien_admin@localhost:1521/b_197_felicien_voltswap_db;
+@database/run_all.sql;
 ```
 
-After the SQL scripts complete, load the source-backed aggregate demand series using SQL*Loader (requires the `felicien_admin` account):
+SQL*Plus asks for the admin password after `CONNECT`. `run_all.sql` runs the Phase IV table setup and demo-data loading, then deploys and tests the Phase V and VI code in order. It drops and rebuilds project tables, so use it only for a fresh setup or when you are willing to replace the existing project data. `database/migrations/12_international_station_network.sql` is an older upgrade script and is not part of the current setup.
+
+### Step 3: Load the separate demand file
+After `run_all.sql` completes, load the source-backed aggregate demand series with SQL*Loader. In PowerShell, enter the admin password when asked; the password is kept in memory only for this command:
 
 ```powershell
 $env:DB_USER = "felicien_admin"
-$env:DB_PASS = "<felicien_admin password>"
+$pw = Read-Host "Enter the felicien_admin password" -AsSecureString
+$env:DB_PASS = [System.Net.NetworkCredential]::new("", $pw).Password
 py -3.10 database/dml/load_bss_demand.py
 Remove-Item Env:DB_PASS
+Remove-Item Env:DB_USER
+Remove-Variable pw
 ```
 
-### Step 3: Deploy & Test Phase V PL/SQL Business Logic & Analytics
-```sql
-@plsql/packages/00_pkg_voltswap_config.sql;
-@plsql/functions/01_fn_calculate_swap_fee.sql;
-@plsql/functions/02_fn_validate_battery_ready.sql;
-@plsql/functions/03_fn_check_station_availability.sql;
-@plsql/functions/04_fn_get_battery_health_grade.sql;
-@plsql/procedures/01_prc_register_customer.sql;
-@plsql/procedures/02_prc_log_battery_inspection.sql;
-@plsql/procedures/03_prc_process_battery_swap.sql;
-@plsql/procedures/04_prc_rebalance_station_stock.sql;
-@plsql/packages/01_pkg_voltswap_ops_spec.sql;
-@plsql/packages/02_pkg_voltswap_ops_body.sql;
-@tests/01_phase5_plsql_tests.sql;
-@plsql/analytics/01_rank_stations_by_throughput.sql;
-@plsql/analytics/02_mom_throughput_lag_lead.sql;
-@plsql/analytics/03_running_total_revenue.sql;
-@plsql/analytics/04_quartile_vulnerability_ntile.sql;
+### Step 4: Start the app with its restricted user
+Install the app packages if needed, then run Streamlit from the project root. Use `voltswap_app` for the app connection; do not leave `felicien_admin` set in `DB_USER`.
+
+```powershell
+py -3.10 -m pip install -r innovation/requirements.txt
+$env:DB_USER = "voltswap_app"
+py -3.10 -m streamlit run innovation/app.py
 ```
 
-### Step 4: Deploy & Test Phase VI Triggers, Security, Auditing & SQL Trace
-```sql
-@plsql/triggers/01_holiday_and_audit_setup.sql;
-@plsql/triggers/02_fn_check_dml_allowed.sql;
-@plsql/triggers/03_simple_and_compound_triggers.sql;
-@plsql/triggers/04_security_roles_and_sqli_guard.sql;
-@tests/02_phase6_security_and_trigger_tests.sql;
-@queries/audit_queries.sql;
-```
+The app asks for the `voltswap_app` password in its connection panel. The detailed deployment order is in [`database/run_all.sql`](database/run_all.sql); do not rerun its individual Phase V/VI scripts after the master script.
 
 ---
 
@@ -144,13 +116,13 @@ Remove-Item Env:DB_PASS
 ---
 
 ## 6. Innovation Layer
-* **Tool:** Python `3.10` + **Streamlit** + **`python-oracledb`** (Thin Mode) — see [`innovation/`](innovation/) and [`innovation/README.md`](innovation/README.md).
+* **Tool:** Python `3.10.7`, Streamlit `1.65.0`, and `python-oracledb` `26.1.0` (Thin Mode) — see [`innovation/`](innovation/) and [`innovation/README.md`](innovation/README.md). These are the versions installed for the local project check.
 * **Capabilities:** Live dashboard for the 600-station generated Rwanda network, Attendant Car Swap screen executing `prc_process_battery_swap` directly on `b_197_felicien_voltswap_db`, battery checks, activity log, and safe driver search. The international country list is ready for station records to be added.
 
 ---
 
 ## 7. Data Pipeline, Challenges & Future Work
-* **Data Pipeline:** 8-stage architecture documented in [`docs/pipeline/data_pipeline_guide.md`](docs/pipeline/data_pipeline_guide.md) (`docs/pipeline/data_pipeline.png`).
+* **Data Pipeline:** The eight stages from source data to user results are in [`docs/pipeline/data_pipeline_guide.md`](docs/pipeline/data_pipeline_guide.md) and [`docs/pipeline/data_pipeline.png`](docs/pipeline/data_pipeline.png). The diagram source is [`docs/pipeline/data_pipeline.drawio`](docs/pipeline/data_pipeline.drawio).
 * **Real Challenges & Resolutions:**
   1. *Operational fixture CSV:* cleaned through staging and parent-first loading. The separate 26,004-row aggregate demand series is loaded into `BSS_HOURLY_DEMAND` and is not expanded into station transactions.
   2. *Fixture Vulnerability Bounds:* Generated demonstration scores use the documented `[0.000, 5.000]` bounds; they are illustrative values, not measured station risk.
@@ -193,7 +165,7 @@ VoltSwap-Multi-Station-Battery-Swapping-Management-System/
 ├── tests/              (01_phase5_plsql_tests.sql, 02_phase6_security_and_trigger_tests.sql + logs)
 ├── trace/              (run_sql_trace.sql, TKPROF outputs tkprof_tx1_single_swap.txt & tkprof_tx2_bulk_analytics.txt)
 ├── innovation/         (app.py, views/, README.md, requirements.txt, screenshots/)
-└── screenshots/        (execution proof logs & PDB verification screenshots)
+└── screenshots/        (ERD, live PDB app captures, source/test excerpts, execution logs)
 ```
 
 ---
