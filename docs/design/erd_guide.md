@@ -1,4 +1,4 @@
-# Phase II/IV Entity Relationship Diagram (ERD): Crow's-Foot & Referential Actions
+# Phase II/IV Entity Relationship Diagram (ERD)
 
 **Course:** INSY 8311 – Database Development with PL/SQL  
 **Instructor:** Eric Maniraguha  
@@ -9,7 +9,7 @@ The diagram reflects the VoltSwap operational model. Operational station and swa
 
 ---
 
-## 1. Physical Relational ERD (Crow's-Foot Notation)
+## 1. Physical Relational ERD
 
 ```
         +--------------------------------+

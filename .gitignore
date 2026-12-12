@@ -3,6 +3,9 @@ __pycache__/
 *.py[cod]
 *$py.class
 tmp/
+.codex-ppt-build/
+.codex-ppt-output/
+.tmp_style_review/
 .venv/
 venv/
 env/

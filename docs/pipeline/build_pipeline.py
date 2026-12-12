@@ -16,14 +16,14 @@ HERE = Path(__file__).resolve().parent
 PNG_OUT = HERE / "data_pipeline.png"
 DRAWIO_OUT = HERE / "data_pipeline.drawio"
 WIDTH, HEIGHT = 2000, 1260
-BG = "#FBFAF6"
-INK = "#343831"
-MUTED = "#666B64"
-LINE = "#8B9088"
-EDGE = "#858A83"
-GREEN = "#587261"
-CLAY = "#9A684D"
-CARD = "#FFFDF9"
+BG = "#FFFFFF"
+INK = "#000000"
+MUTED = "#333333"
+LINE = "#666666"
+EDGE = "#555555"
+GREEN = "#000000"
+CLAY = "#000000"
+CARD = "#FFFFFF"
 
 STAGES = [
     ("Source data", [
@@ -112,14 +112,14 @@ def build_png() -> None:
 
     draw.text((60, 35), "VoltSwap data pipeline", font=title, fill=INK)
     draw.text((60, 98), "From the source file to the results shown in the app", font=subtitle, fill=MUTED)
-    draw.line((60, 145, WIDTH - 60, 145), fill=GREEN, width=3)
+    draw.line((60, 145, WIDTH - 60, 145), fill="#666666", width=2)
 
     for index, ((name, lines), (x, y)) in enumerate(zip(STAGES, POSITIONS)):
         color = CLAY if index in (0, 7) else GREEN if index in (2, 6) else INK
         draw.rectangle((x, y, x + BOX_W, y + BOX_H), fill=CARD, outline=LINE, width=2)
         draw.text((x + 20, y + 18), f"{index + 1:02d}", font=heading, fill=color)
         draw.text((x + 73, y + 18), name, font=heading, fill=INK)
-        draw.line((x + 20, y + 62, x + BOX_W - 20, y + 62), fill="#D4D3CC", width=2)
+        draw.line((x + 20, y + 62, x + BOX_W - 20, y + 62), fill="#999999", width=1)
         cursor_y = y + 88
         for text in lines:
             wrap = textwrap.wrap(text, width=34) or [""]
@@ -140,7 +140,7 @@ def build_png() -> None:
         arrow(draw, (x - 8, y + BOX_H // 2), (next_x + BOX_W + 8, next_y + BOX_H // 2))
 
     note = "GA-EVLRU contains modeled aggregate demand. VoltSwap station, swap, and payment records are generated examples."
-    draw.line((60, 1120, WIDTH - 60, 1120), fill="#D4D3CC", width=2)
+    draw.line((60, 1120, WIDTH - 60, 1120), fill="#999999", width=1)
     draw.text((60, 1145), note, font=foot, fill=MUTED)
     image.save(PNG_OUT)
 
@@ -157,7 +157,7 @@ def build_drawio() -> None:
         cell_id = f"stage{index + 1}"
         ids.append(cell_id)
         color = CLAY if index in (0, 7) else GREEN if index in (2, 6) else INK
-        label = f"<b><font color='{color}'>{index + 1:02d}</font> &nbsp; {html.escape(name)}</b><hr>{'<br>'.join(html.escape(s) for s in lines)}"
+        label = f"<b>{index + 1:02d} &nbsp; {html.escape(name)}</b><hr>{'<br>'.join(html.escape(s) for s in lines)}"
         cell = SubElement(root, "mxCell", {"id": cell_id, "value": label, "style": f"rounded=0;whiteSpace=wrap;html=1;fillColor={CARD};strokeColor={LINE};strokeWidth=2;fontColor={INK};fontSize=18;align=left;verticalAlign=middle;spacingLeft=18;spacingRight=14;spacingTop=10;spacingBottom=10;", "vertex": "1", "parent": "1"})
         SubElement(cell, "mxGeometry", {"x": str(x), "y": str(y), "width": str(BOX_W), "height": str(BOX_H), "as": "geometry"})
     for index in range(7):

@@ -30,21 +30,22 @@ def inline(text: str) -> str:
 
 
 styles = getSampleStyleSheet()
-styles.add(ParagraphStyle(name="TitleCustom", parent=styles["Title"], fontName="Helvetica-Bold", fontSize=20, leading=25, textColor=colors.HexColor("#12304A"), alignment=TA_CENTER, spaceAfter=14))
-styles.add(ParagraphStyle(name="H2Custom", parent=styles["Heading2"], fontSize=13, leading=16, textColor=colors.HexColor("#0B5875"), spaceBefore=12, spaceAfter=6, keepWithNext=True))
+styles.add(ParagraphStyle(name="TitleCustom", parent=styles["Title"], fontName="Helvetica-Bold", fontSize=18, leading=22, textColor=colors.black, alignment=TA_CENTER, spaceAfter=11))
+styles.add(ParagraphStyle(name="H2Custom", parent=styles["Heading2"], fontName="Helvetica-Bold", fontSize=12, leading=15, textColor=colors.black, spaceBefore=9, spaceAfter=5, keepWithNext=True))
+styles.add(ParagraphStyle(name="H3Custom", parent=styles["Heading3"], fontName="Helvetica-Bold", fontSize=10.5, leading=13, textColor=colors.black, spaceBefore=6, spaceAfter=3, keepWithNext=True))
 styles.add(ParagraphStyle(name="BodyCustom", parent=styles["BodyText"], fontSize=9.1, leading=13, spaceAfter=5))
 styles.add(ParagraphStyle(name="BulletCustom", parent=styles["BodyText"], fontSize=9.1, leading=12.5, leftIndent=14, firstLineIndent=-8, spaceAfter=3))
-styles.add(ParagraphStyle(name="CodeCustom", parent=styles["Code"], fontName="Courier", fontSize=7.7, leading=10, leftIndent=10, rightIndent=10, backColor=colors.HexColor("#F2F5F7"), borderPadding=6, spaceBefore=4, spaceAfter=8))
+styles.add(ParagraphStyle(name="CodeCustom", parent=styles["Code"], fontName="Courier", fontSize=7.7, leading=10, leftIndent=10, rightIndent=10, textColor=colors.black, backColor=colors.white, borderPadding=4, spaceBefore=4, spaceAfter=7))
 styles.add(ParagraphStyle(name="TableCustom", parent=styles["BodyText"], fontSize=7.4, leading=9.5))
 
 
 def draw_page(canvas, doc):
     canvas.saveState()
     width, height = A4
-    canvas.setStrokeColor(colors.HexColor("#D8E2E8"))
+    canvas.setStrokeColor(colors.HexColor("#888888"))
     canvas.line(18 * mm, 15 * mm, width - 18 * mm, 15 * mm)
     canvas.setFont("Helvetica", 8)
-    canvas.setFillColor(colors.HexColor("#526675"))
+    canvas.setFillColor(colors.black)
     canvas.drawString(18 * mm, 10 * mm, "VoltSwap | Phase VI Advanced Programming and Auditing")
     canvas.drawRightString(width - 18 * mm, 10 * mm, f"Page {doc.page}")
     canvas.restoreState()
@@ -81,8 +82,8 @@ def parse_markdown(text):
             widths = [None] * n
             tab = Table(rows, colWidths=widths, repeatRows=1, hAlign="LEFT")
             tab.setStyle(TableStyle([
-                ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#E4F0F4")),
-                ("TEXTCOLOR", (0, 0), (-1, 0), colors.HexColor("#12304A")),
+                ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#EEEEEE")),
+                ("TEXTCOLOR", (0, 0), (-1, -1), colors.black),
                 ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
                 ("GRID", (0, 0), (-1, -1), 0.35, colors.HexColor("#B9C8D0")),
                 ("VALIGN", (0, 0), (-1, -1), "TOP"),
@@ -124,7 +125,7 @@ def parse_markdown(text):
             story.append(Paragraph(inline(line[3:]), styles["H2Custom"]))
         elif line.startswith("### "):
             flush_paragraph()
-            story.append(Paragraph(inline(line[4:]), styles["Heading3"]))
+            story.append(Paragraph(inline(line[4:]), styles["H3Custom"]))
         elif line.startswith("---"):
             flush_paragraph()
             story.append(Spacer(1, 4))
@@ -135,7 +136,7 @@ def parse_markdown(text):
             story.append(Paragraph(f"{marker} {inline(body)}", styles["BulletCustom"]))
         elif line.startswith("> "):
             flush_paragraph()
-            story.append(Paragraph(f'<font color="#526675"><i>{inline(line[2:])}</i></font>', styles["BodyCustom"]))
+            story.append(Paragraph(f'<i>{inline(line[2:])}</i>', styles["BodyCustom"]))
         else:
             paragraph.append(line)
     flush_paragraph()

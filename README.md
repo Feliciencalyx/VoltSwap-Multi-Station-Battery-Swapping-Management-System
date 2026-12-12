@@ -74,6 +74,8 @@ CONNECT felicien_admin@localhost:1521/b_197_felicien_voltswap_db;
 
 SQL*Plus asks for the admin password after `CONNECT`. `run_all.sql` runs the Phase IV table setup and demo-data loading, then deploys and tests the Phase V and VI code in order. It drops and rebuilds project tables, so use it only for a fresh setup or when you are willing to replace the existing project data. `database/migrations/12_international_station_network.sql` is an older upgrade script and is not part of the current setup.
 
+For a focused test run without rebuilding the schema, use `@database/tests/run_phase5_local.sql` or `@database/tests/run_phase6_local.sql` from the project root. Test output is saved under `database/tests/evidence/`.
+
 ### Step 3: Load the separate demand file
 After `run_all.sql` completes, load the source-backed aggregate demand series with SQL*Loader. In PowerShell, enter the admin password when asked; the password is kept in memory only for this command:
 
@@ -101,17 +103,17 @@ The app asks for the `voltswap_app` password in its connection panel. The detail
 ---
 
 ## 5. PL/SQL, Triggers & Security Summary
-* **PL/SQL Design ([`plsql/README.md`](plsql/README.md)):**
+* **PL/SQL Design ([`database/plsql/README.md`](database/plsql/README.md)):**
   * **Config:** `pkg_voltswap_config` centralizes tariffs (`350 RWF/kWh`), discounts (`10%`/`15%`), and `90%` minimum release SoC.
-  * **Functions (`plsql/functions/`):** `fn_calculate_swap_fee`, `fn_validate_battery_ready`, `fn_check_station_availability`, `fn_get_battery_health_grade`.
-  * **Procedures (`plsql/procedures/`):** `prc_register_customer`, `prc_log_battery_inspection`, `prc_process_battery_swap`, `prc_rebalance_station_stock` (covering `IN`, `OUT`, `IN OUT`, `%TYPE`, and `SAVEPOINT` atomicity).
-  * **Package (`plsql/packages/`):** `pkg_voltswap_ops` with private helpers (`priv_assert_station_exists`, `priv_format_rwf`), explicit cursor `cur_station_swaps`, and `BULK COLLECT` + `FORALL`.
-  * **Window Analytics (`plsql/analytics/`):** `RANK`/`DENSE_RANK`, `LAG`/`LEAD`, cumulative `SUM() OVER` + 7-day moving average, and `NTILE(4)` vulnerability quartiles.
-* **Triggers, Auditing & Security (`plsql/triggers/`, [`docs/phase6_report.pdf`](docs/phase6_report.pdf)):**
+  * **Functions (`database/plsql/functions/`):** `fn_calculate_swap_fee`, `fn_validate_battery_ready`, `fn_check_station_availability`, `fn_get_battery_health_grade`.
+  * **Procedures (`database/plsql/procedures/`):** `prc_register_customer`, `prc_log_battery_inspection`, `prc_process_battery_swap`, `prc_rebalance_station_stock` (covering `IN`, `OUT`, `IN OUT`, `%TYPE`, and `SAVEPOINT` atomicity).
+  * **Package (`database/plsql/packages/`):** `pkg_voltswap_ops` with private helpers (`priv_assert_station_exists`, `priv_format_rwf`), explicit cursor `cur_station_swaps`, and `BULK COLLECT` + `FORALL`.
+  * **Window Analytics (`database/plsql/analytics/`):** `RANK`/`DENSE_RANK`, `LAG`/`LEAD`, cumulative `SUM() OVER` + 7-day moving average, and `NTILE(4)` vulnerability quartiles.
+* **Triggers, Auditing & Security (`database/plsql/triggers/`, [`docs/phase6_report.pdf`](docs/phase6_report.pdf)):**
   * `HOLIDAYS` table + `fn_check_dml_allowed` blocking employee `INSERT/UPDATE/DELETE` on weekdays (Mon–Fri) and upcoming-month holidays (`ADD_MONTHS`/`LAST_DAY` rollover-safe).
   * Simple triggers on `STATIONS`, `BATTERIES`, `PAYMENTS` plus compound trigger `trg_compound_swaps_audit` on `SWAP_TRANSACTIONS`.
   * Autonomous logger (`PRAGMA AUTONOMOUS_TRANSACTION`) persists every `ALLOWED` and `DENIED` attempt into `AUDIT_LOG`.
-  * Least-privilege account `voltswap_clerk` restricted solely to `SELECT ON vw_public_station_telemetry`, bind-variable SQLi prevention (`prc_safe_customer_lookup`), and TKPROF trace comparison in [`trace/`](trace/).
+  * Least-privilege account `voltswap_clerk` restricted solely to `SELECT ON vw_public_station_telemetry`, bind-variable SQLi prevention (`prc_safe_customer_lookup`), and TKPROF trace comparison in [`database/performance/`](database/performance/).
 
 ---
 
@@ -153,19 +155,14 @@ VoltSwap-Multi-Station-Battery-Swapping-Management-System/
 │   ├── ddl/            (01_create_tables.sql ... 04_views.sql)
 │   ├── dml/            (05_staging_load.sql ... 11_rekey_demo_hubs.sql)
 │   ├── migrations/     (safe updates for an existing PDB)
-│   └── tests/          (database constraints, relationships, validation)
-├── plsql/
-│   ├── README.md
-│   ├── functions/      (01..04)
-│   ├── procedures/     (01..04)
-│   ├── packages/       (00_pkg_voltswap_config.sql, 01..02 pkg_voltswap_ops)
-│   ├── analytics/      (01..04 window function queries)
-│   └── triggers/       (01..04 Phase VI triggers, holiday guard & SQLi security)
-├── queries/            (test_queries.sql, audit_queries.sql)
-├── tests/              (01_phase5_plsql_tests.sql, 02_phase6_security_and_trigger_tests.sql + logs)
-├── trace/              (run_sql_trace.sql, TKPROF outputs tkprof_tx1_single_swap.txt & tkprof_tx2_bulk_analytics.txt)
+│   ├── plsql/          (functions/, procedures/, packages/, analytics/, triggers/)
+│   ├── queries/        (test_queries.sql, audit_queries.sql)
+│   ├── tests/          (database and PL/SQL tests, with evidence/ logs)
+│   └── performance/   (run_sql_trace.sql and TKPROF outputs)
 ├── innovation/         (app.py, views/, README.md, requirements.txt, screenshots/)
-└── screenshots/        (ERD, live PDB app captures, source/test excerpts, execution logs)
+├── screenshots/        (ERD, live PDB app captures, source/test excerpts, execution logs)
+├── .streamlit/         (non-secret app appearance and server settings)
+└── .gitignore
 ```
 
 ---

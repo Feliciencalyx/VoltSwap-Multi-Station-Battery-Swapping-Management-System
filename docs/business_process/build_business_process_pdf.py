@@ -13,8 +13,8 @@ from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, Tabl
 
 OUT = Path(__file__).with_name("business_process_explanation.pdf")
 styles = getSampleStyleSheet()
-styles.add(ParagraphStyle(name="MainTitle", parent=styles["Title"], fontName="Helvetica-Bold", fontSize=20, leading=24, textColor=colors.HexColor("#163B62"), alignment=TA_CENTER, spaceAfter=10))
-styles.add(ParagraphStyle(name="Section", parent=styles["Heading2"], fontSize=13, leading=15, textColor=colors.HexColor("#1D5C83"), spaceBefore=6, spaceAfter=3))
+styles.add(ParagraphStyle(name="MainTitle", parent=styles["Title"], fontName="Helvetica-Bold", fontSize=18, leading=21, textColor=colors.black, alignment=TA_CENTER, spaceAfter=8))
+styles.add(ParagraphStyle(name="Section", parent=styles["Heading2"], fontName="Helvetica-Bold", fontSize=11, leading=13, textColor=colors.black, spaceBefore=5, spaceAfter=2))
 styles.add(ParagraphStyle(name="SmallBody", parent=styles["BodyText"], fontSize=8.5, leading=10.5, spaceAfter=3))
 styles.add(ParagraphStyle(name="SmallCell", parent=styles["BodyText"], fontSize=8, leading=10))
 
@@ -35,7 +35,7 @@ rows = [
  [P("Payment gateway", "SmallCell"), P("Authorizes selected payment and returns approved/declined result.", "SmallCell"), P("Payment method, amount and authorization outcome.", "SmallCell")],
 ]
 t=Table(rows,colWidths=[1.55*inch,4.65*inch,3.4*inch],repeatRows=1)
-t.setStyle(TableStyle([("BACKGROUND",(0,0),(-1,0),colors.HexColor("#1D5278")),("TEXTCOLOR",(0,0),(-1,0),colors.white),("GRID",(0,0),(-1,-1),0.45,colors.HexColor("#B7C7D5")),("VALIGN",(0,0),(-1,-1),"TOP"),("ROWBACKGROUNDS",(0,1),(-1,-1),[colors.white,colors.HexColor("#F3F7FA")]),("LEFTPADDING",(0,0),(-1,-1),6),("RIGHTPADDING",(0,0),(-1,-1),6),("TOPPADDING",(0,0),(-1,-1),3),("BOTTOMPADDING",(0,0),(-1,-1),3)]))
+t.setStyle(TableStyle([("BACKGROUND",(0,0),(-1,0),colors.HexColor("#EEEEEE")),("TEXTCOLOR",(0,0),(-1,-1),colors.black),("FONTNAME",(0,0),(-1,0),"Helvetica-Bold"),("GRID",(0,0),(-1,-1),0.45,colors.HexColor("#777777")),("VALIGN",(0,0),(-1,-1),"TOP"),("LEFTPADDING",(0,0),(-1,-1),6),("RIGHTPADDING",(0,0),(-1,-1),6),("TOPPADDING",(0,0),(-1,-1),3),("BOTTOMPADDING",(0,0),(-1,-1),3)]))
 story += [t, Spacer(1,6), P("Normal flow", "Section")]
 steps = [
     "1. The driver arrives and requests an exchange. The attendant scans the vehicle plate and returned battery serial.",
@@ -53,7 +53,7 @@ story += [P("<br/>".join(steps)), P("Decision and exception paths", "Section"),
           P("Reference files: business_process_diagram.drawio (editable) and business_process_diagram.pdf (visual process).", "SmallBody")]
 
 def footer(canvas, doc):
-    canvas.saveState(); canvas.setFont("Helvetica",8); canvas.setFillColor(colors.HexColor("#60758A"))
+    canvas.saveState(); canvas.setFont("Helvetica",8); canvas.setFillColor(colors.black)
     canvas.drawString(0.55*inch,0.35*inch,"VoltSwap | Phase I Business Process")
     canvas.drawRightString(10.4*inch,0.35*inch,f"Page {doc.page}")
     canvas.restoreState()

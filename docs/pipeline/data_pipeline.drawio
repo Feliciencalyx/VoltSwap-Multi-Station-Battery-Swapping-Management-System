@@ -5,49 +5,49 @@
       <root>
         <mxCell id="0"/>
         <mxCell id="1" parent="0"/>
-        <mxCell id="stage1" value="&lt;b&gt;&lt;font color='#9A684D'&gt;01&lt;/font&gt; &amp;nbsp; Source data&lt;/b&gt;&lt;hr&gt;huggingface.co/datasets/&lt;br&gt;qingshufan/GA-EVLRU&lt;br&gt;GPL-3.0; 26,004 modeled rows&lt;br&gt;data/raw/ga-evlru-acn/bss.csv" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFDF9;strokeColor=#8B9088;strokeWidth=2;fontColor=#343831;fontSize=18;align=left;verticalAlign=middle;spacingLeft=18;spacingRight=14;spacingTop=10;spacingBottom=10;" vertex="1" parent="1">
+        <mxCell id="stage1" value="&lt;b&gt;01 &amp;nbsp; Source data&lt;/b&gt;&lt;hr&gt;huggingface.co/datasets/&lt;br&gt;qingshufan/GA-EVLRU&lt;br&gt;GPL-3.0; 26,004 modeled rows&lt;br&gt;data/raw/ga-evlru-acn/bss.csv" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#666666;strokeWidth=2;fontColor=#000000;fontSize=18;align=left;verticalAlign=middle;spacingLeft=18;spacingRight=14;spacingTop=10;spacingBottom=10;" vertex="1" parent="1">
           <mxGeometry x="60" y="185" width="410" height="365" as="geometry"/>
         </mxCell>
-        <mxCell id="stage2" value="&lt;b&gt;&lt;font color='#343831'&gt;02&lt;/font&gt; &amp;nbsp; Quality and design&lt;/b&gt;&lt;hr&gt;26,004 checked; no missing or duplicate rows&lt;br&gt;UNF to 3NF normalization&lt;br&gt;ERD and data dictionary&lt;br&gt;Limits listed in the dataset card" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFDF9;strokeColor=#8B9088;strokeWidth=2;fontColor=#343831;fontSize=18;align=left;verticalAlign=middle;spacingLeft=18;spacingRight=14;spacingTop=10;spacingBottom=10;" vertex="1" parent="1">
+        <mxCell id="stage2" value="&lt;b&gt;02 &amp;nbsp; Quality and design&lt;/b&gt;&lt;hr&gt;26,004 checked; no missing or duplicate rows&lt;br&gt;UNF to 3NF normalization&lt;br&gt;ERD and data dictionary&lt;br&gt;Limits listed in the dataset card" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#666666;strokeWidth=2;fontColor=#000000;fontSize=18;align=left;verticalAlign=middle;spacingLeft=18;spacingRight=14;spacingTop=10;spacingBottom=10;" vertex="1" parent="1">
           <mxGeometry x="550" y="185" width="410" height="365" as="geometry"/>
         </mxCell>
-        <mxCell id="stage3" value="&lt;b&gt;&lt;font color='#587261'&gt;03&lt;/font&gt; &amp;nbsp; Oracle database&lt;/b&gt;&lt;hr&gt;PDB: b_197_felicien_voltswap_db&lt;br&gt;Admin owner and restricted app user&lt;br&gt;Project tablespaces&lt;br&gt;ARCHIVELOG enabled" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFDF9;strokeColor=#8B9088;strokeWidth=2;fontColor=#343831;fontSize=18;align=left;verticalAlign=middle;spacingLeft=18;spacingRight=14;spacingTop=10;spacingBottom=10;" vertex="1" parent="1">
+        <mxCell id="stage3" value="&lt;b&gt;03 &amp;nbsp; Oracle database&lt;/b&gt;&lt;hr&gt;PDB: b_197_felicien_voltswap_db&lt;br&gt;Admin owner and restricted app user&lt;br&gt;Project tablespaces&lt;br&gt;ARCHIVELOG enabled" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#666666;strokeWidth=2;fontColor=#000000;fontSize=18;align=left;verticalAlign=middle;spacingLeft=18;spacingRight=14;spacingTop=10;spacingBottom=10;" vertex="1" parent="1">
           <mxGeometry x="1040" y="185" width="410" height="365" as="geometry"/>
         </mxCell>
-        <mxCell id="stage4" value="&lt;b&gt;&lt;font color='#343831'&gt;04&lt;/font&gt; &amp;nbsp; Clean and load&lt;/b&gt;&lt;hr&gt;Raw CSV to staging, then clean tables&lt;br&gt;26,004 demand rows loaded as supplied&lt;br&gt;600 generated Rwanda demo stations&lt;br&gt;55,200 generated station-day rows" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFDF9;strokeColor=#8B9088;strokeWidth=2;fontColor=#343831;fontSize=18;align=left;verticalAlign=middle;spacingLeft=18;spacingRight=14;spacingTop=10;spacingBottom=10;" vertex="1" parent="1">
+        <mxCell id="stage4" value="&lt;b&gt;04 &amp;nbsp; Clean and load&lt;/b&gt;&lt;hr&gt;Raw CSV to staging, then clean tables&lt;br&gt;26,004 demand rows loaded as supplied&lt;br&gt;600 generated Rwanda demo stations&lt;br&gt;55,200 generated station-day rows" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#666666;strokeWidth=2;fontColor=#000000;fontSize=18;align=left;verticalAlign=middle;spacingLeft=18;spacingRight=14;spacingTop=10;spacingBottom=10;" vertex="1" parent="1">
           <mxGeometry x="1530" y="185" width="410" height="365" as="geometry"/>
         </mxCell>
-        <mxCell id="stage5" value="&lt;b&gt;&lt;font color='#343831'&gt;05&lt;/font&gt; &amp;nbsp; PL/SQL work&lt;/b&gt;&lt;hr&gt;Functions, procedures, and packages&lt;br&gt;Explicit cursor and bulk operations&lt;br&gt;Ranking, trends, and running totals&lt;br&gt;Swap work updates records together" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFDF9;strokeColor=#8B9088;strokeWidth=2;fontColor=#343831;fontSize=18;align=left;verticalAlign=middle;spacingLeft=18;spacingRight=14;spacingTop=10;spacingBottom=10;" vertex="1" parent="1">
+        <mxCell id="stage5" value="&lt;b&gt;05 &amp;nbsp; PL/SQL work&lt;/b&gt;&lt;hr&gt;Functions, procedures, and packages&lt;br&gt;Explicit cursor and bulk operations&lt;br&gt;Ranking, trends, and running totals&lt;br&gt;Swap work updates records together" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#666666;strokeWidth=2;fontColor=#000000;fontSize=18;align=left;verticalAlign=middle;spacingLeft=18;spacingRight=14;spacingTop=10;spacingBottom=10;" vertex="1" parent="1">
           <mxGeometry x="1530" y="690" width="410" height="365" as="geometry"/>
         </mxCell>
-        <mxCell id="stage6" value="&lt;b&gt;&lt;font color='#343831'&gt;06&lt;/font&gt; &amp;nbsp; Rules and security&lt;/b&gt;&lt;hr&gt;Triggers allow or deny data changes&lt;br&gt;Weekday and holiday checks&lt;br&gt;Audit log records the result&lt;br&gt;Restricted access and bind variables" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFDF9;strokeColor=#8B9088;strokeWidth=2;fontColor=#343831;fontSize=18;align=left;verticalAlign=middle;spacingLeft=18;spacingRight=14;spacingTop=10;spacingBottom=10;" vertex="1" parent="1">
+        <mxCell id="stage6" value="&lt;b&gt;06 &amp;nbsp; Rules and security&lt;/b&gt;&lt;hr&gt;Triggers allow or deny data changes&lt;br&gt;Weekday and holiday checks&lt;br&gt;Audit log records the result&lt;br&gt;Restricted access and bind variables" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#666666;strokeWidth=2;fontColor=#000000;fontSize=18;align=left;verticalAlign=middle;spacingLeft=18;spacingRight=14;spacingTop=10;spacingBottom=10;" vertex="1" parent="1">
           <mxGeometry x="1040" y="690" width="410" height="365" as="geometry"/>
         </mxCell>
-        <mxCell id="stage7" value="&lt;b&gt;&lt;font color='#587261'&gt;07&lt;/font&gt; &amp;nbsp; Innovation app&lt;/b&gt;&lt;hr&gt;Streamlit 1.65.0; Oracle driver 26.1.0&lt;br&gt;Connects as voltswap_app&lt;br&gt;Reads views and calls PL/SQL routines&lt;br&gt;Local password stays outside Git" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFDF9;strokeColor=#8B9088;strokeWidth=2;fontColor=#343831;fontSize=18;align=left;verticalAlign=middle;spacingLeft=18;spacingRight=14;spacingTop=10;spacingBottom=10;" vertex="1" parent="1">
+        <mxCell id="stage7" value="&lt;b&gt;07 &amp;nbsp; Innovation app&lt;/b&gt;&lt;hr&gt;Streamlit 1.65.0; Oracle driver 26.1.0&lt;br&gt;Connects as voltswap_app&lt;br&gt;Reads views and calls PL/SQL routines&lt;br&gt;Local password stays outside Git" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#666666;strokeWidth=2;fontColor=#000000;fontSize=18;align=left;verticalAlign=middle;spacingLeft=18;spacingRight=14;spacingTop=10;spacingBottom=10;" vertex="1" parent="1">
           <mxGeometry x="550" y="690" width="410" height="365" as="geometry"/>
         </mxCell>
-        <mxCell id="stage8" value="&lt;b&gt;&lt;font color='#9A684D'&gt;08&lt;/font&gt; &amp;nbsp; User results&lt;/b&gt;&lt;hr&gt;Station status and activity reports&lt;br&gt;Swap and payment outcomes&lt;br&gt;Battery checks and audit history&lt;br&gt;Generated records are labelled as examples" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFDF9;strokeColor=#8B9088;strokeWidth=2;fontColor=#343831;fontSize=18;align=left;verticalAlign=middle;spacingLeft=18;spacingRight=14;spacingTop=10;spacingBottom=10;" vertex="1" parent="1">
+        <mxCell id="stage8" value="&lt;b&gt;08 &amp;nbsp; User results&lt;/b&gt;&lt;hr&gt;Station status and activity reports&lt;br&gt;Swap and payment outcomes&lt;br&gt;Battery checks and audit history&lt;br&gt;Generated records are labelled as examples" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#666666;strokeWidth=2;fontColor=#000000;fontSize=18;align=left;verticalAlign=middle;spacingLeft=18;spacingRight=14;spacingTop=10;spacingBottom=10;" vertex="1" parent="1">
           <mxGeometry x="60" y="690" width="410" height="365" as="geometry"/>
         </mxCell>
-        <mxCell id="flow1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#858A83;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="stage1" target="stage2">
+        <mxCell id="flow1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="stage1" target="stage2">
           <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="flow2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#858A83;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="stage2" target="stage3">
+        <mxCell id="flow2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="stage2" target="stage3">
           <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="flow3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#858A83;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="stage3" target="stage4">
+        <mxCell id="flow3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="stage3" target="stage4">
           <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="flow4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#858A83;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="stage4" target="stage5">
+        <mxCell id="flow4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="stage4" target="stage5">
           <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="flow5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#858A83;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="stage5" target="stage6">
+        <mxCell id="flow5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="stage5" target="stage6">
           <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="flow6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#858A83;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="stage6" target="stage7">
+        <mxCell id="flow6" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="stage6" target="stage7">
           <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="flow7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#858A83;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="stage7" target="stage8">
+        <mxCell id="flow7" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#555555;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="1" source="stage7" target="stage8">
           <mxGeometry relative="1" as="geometry"/>
         </mxCell>
       </root>

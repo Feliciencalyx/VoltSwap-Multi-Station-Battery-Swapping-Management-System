@@ -11,5 +11,7 @@ These screenshots were captured from the running Streamlit app connected to the 
 | `05_station_list.png` | Connected station list with sample rows from the 600-station demo network. |
 | `06_code_excerpt.png` | Clearly labeled excerpt rendered from the safe lookup PL/SQL source file. |
 | `07_test_log_excerpt.png` | Clearly labeled excerpt rendered from the saved Phase VI test log (recorded 2026-12-07). |
+| `08_station_summary_query.png` | VS Code SQL worksheet result: PDB name, 600 stations, 30 districts and 5,400 swap spaces. |
+| `09_swap_details_query.png` | VS Code SQL worksheet result: six recent swap records with customer, district, energy use and payment details. |
 
-The first five images are app captures; the last two are labeled source and test-log excerpts, not app screenshots. Captures do not include passwords or connection secrets. The live presentation still needs to be demonstrated from the student's machine.
+The first five images and the last two query images are app captures. Images 06 and 07 are labeled source and test-log excerpts, not app screenshots. Captures do not include passwords or connection secrets. The live presentation still needs to be demonstrated from the student's machine.
