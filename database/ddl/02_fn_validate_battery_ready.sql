@@ -6,7 +6,7 @@
   Student ID:   20251SEN197
   Group:        Group B
   Project Name: VoltSwap Multi-Station Electric Car Battery Swapping Management System
-  Script:       database/plsql/functions/02_fn_validate_battery_ready.sql
+  Script:       database/ddl/functions/02_fn_validate_battery_ready.sql
   Description:  Validation Function - Verifies whether an automotive battery
                 pack exists, sits at the specified station, holds CHARGED status,
                 and satisfies the minimum release SoC (>= 90%).

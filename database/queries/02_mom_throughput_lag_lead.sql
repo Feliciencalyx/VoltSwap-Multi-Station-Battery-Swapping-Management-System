@@ -6,7 +6,7 @@
   Student ID:   20251SEN197
   Group:        Group B
   Project Name: VoltSwap Multi-Station Electric Car Battery Swapping Management System
-  Script:       database/plsql/analytics/02_mom_throughput_lag_lead.sql
+  Script:       database/ddl/analytics/02_mom_throughput_lag_lead.sql
   Business Q2:  How did each station's monthly EV swap throughput change from
                 October -> November -> December 2023 compared with the prior
                 month (LAG) and upcoming month (LEAD), and did outage spikes

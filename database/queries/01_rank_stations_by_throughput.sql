@@ -6,7 +6,7 @@
   Student ID:   20251SEN197
   Group:        Group B
   Project Name: VoltSwap Multi-Station Electric Car Battery Swapping Management System
-  Script:       database/plsql/analytics/01_rank_stations_by_throughput.sql
+  Script:       database/ddl/analytics/01_rank_stations_by_throughput.sql
   Business Q1:  Which electric car swapping stations rank highest and lowest
                 within each district (Nyarugenge, Gasabo, Kicukiro) across the
                 92-day generated demonstration window, and how should spare battery inventory

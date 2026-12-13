@@ -6,7 +6,7 @@
   Student ID:   20251SEN197
   Group:        Group B
   Project Name: VoltSwap Multi-Station Electric Car Battery Swapping Management System
-  Script:       database/plsql/packages/00_pkg_voltswap_config.sql
+  Script:       database/ddl/packages/00_pkg_voltswap_config.sql
   Description:  Centralized configuration package specification holding tunable
                 tariffs, safety thresholds, discount rates, and lifecycle rules
                 so zero business magic numbers are hardcoded inside subprograms.

@@ -6,7 +6,7 @@
   Student ID:   20251SEN197
   Group:        Group B
   Project Name: VoltSwap Multi-Station Electric Car Battery Swapping Management System
-  Script:       database/plsql/functions/03_fn_check_station_availability.sql
+  Script:       database/ddl/functions/03_fn_check_station_availability.sql
   Description:  Lookup Function - Returns the number of ready CHARGED car packs
                 (SoC >= minimum threshold) for a requested station and model.
 ============================================================================

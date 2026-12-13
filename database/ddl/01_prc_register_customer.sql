@@ -6,7 +6,7 @@
   Student ID:   20251SEN197
   Group:        Group B
   Project Name: VoltSwap Multi-Station Electric Car Battery Swapping Management System
-  Script:       database/plsql/procedures/01_prc_register_customer.sql
+  Script:       database/ddl/procedures/01_prc_register_customer.sql
   Description:  Onboards a new electric car driver / fleet account using IN
                 and OUT parameters, validating Rwandan phone numbers and
                 handling duplicate registrations cleanly.

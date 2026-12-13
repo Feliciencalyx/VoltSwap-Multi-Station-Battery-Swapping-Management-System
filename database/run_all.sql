@@ -50,28 +50,28 @@ PROMPT =========================================================================
 @@queries/test_queries.sql
 
 -- PART D: PHASE V PL/SQL BUSINESS LOGIC & ANALYTICS
-@@plsql/packages/00_pkg_voltswap_config.sql
-@@plsql/functions/01_fn_calculate_swap_fee.sql
-@@plsql/functions/02_fn_validate_battery_ready.sql
-@@plsql/functions/03_fn_check_station_availability.sql
-@@plsql/functions/04_fn_get_battery_health_grade.sql
-@@plsql/procedures/01_prc_register_customer.sql
-@@plsql/procedures/02_prc_log_battery_inspection.sql
-@@plsql/procedures/03_prc_process_battery_swap.sql
-@@plsql/procedures/04_prc_rebalance_station_stock.sql
-@@plsql/packages/01_pkg_voltswap_ops_spec.sql
-@@plsql/packages/02_pkg_voltswap_ops_body.sql
+@@ddl/00_pkg_voltswap_config.sql
+@@ddl/01_fn_calculate_swap_fee.sql
+@@ddl/02_fn_validate_battery_ready.sql
+@@ddl/03_fn_check_station_availability.sql
+@@ddl/04_fn_get_battery_health_grade.sql
+@@ddl/01_prc_register_customer.sql
+@@ddl/02_prc_log_battery_inspection.sql
+@@ddl/03_prc_process_battery_swap.sql
+@@ddl/04_prc_rebalance_station_stock.sql
+@@ddl/01_pkg_voltswap_ops_spec.sql
+@@ddl/02_pkg_voltswap_ops_body.sql
 @@tests/01_phase5_plsql_tests.sql
-@@plsql/analytics/01_rank_stations_by_throughput.sql
-@@plsql/analytics/02_mom_throughput_lag_lead.sql
-@@plsql/analytics/03_running_total_revenue.sql
-@@plsql/analytics/04_quartile_vulnerability_ntile.sql
+@@queries/01_rank_stations_by_throughput.sql
+@@queries/02_mom_throughput_lag_lead.sql
+@@queries/03_running_total_revenue.sql
+@@queries/04_quartile_vulnerability_ntile.sql
 
 -- PART E: PHASE VI TRIGGERS, HOLIDAY GUARD, AUDITING & SECURITY
-@@plsql/triggers/01_holiday_and_audit_setup.sql
-@@plsql/triggers/02_fn_check_dml_allowed.sql
-@@plsql/triggers/03_simple_and_compound_triggers.sql
-@@plsql/triggers/04_security_roles_and_sqli_guard.sql
+@@ddl/01_holiday_and_audit_setup.sql
+@@ddl/02_fn_check_dml_allowed.sql
+@@ddl/03_simple_and_compound_triggers.sql
+@@ddl/04_security_roles_and_sqli_guard.sql
 @@tests/02_phase6_security_and_trigger_tests.sql
 @@queries/audit_queries.sql
 

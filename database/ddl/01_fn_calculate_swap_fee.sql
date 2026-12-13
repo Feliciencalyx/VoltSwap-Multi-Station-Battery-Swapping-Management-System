@@ -6,7 +6,7 @@
   Student ID:   20251SEN197
   Group:        Group B
   Project Name: VoltSwap Multi-Station Electric Car Battery Swapping Management System
-  Script:       database/plsql/functions/01_fn_calculate_swap_fee.sql
+  Script:       database/ddl/functions/01_fn_calculate_swap_fee.sql
   Description:  Calculation Function - Computes swap tariff in RWF based on
                 net energy replenished (kWh) for EV car packs and customer tier
                 discounts pulled dynamically from pkg_voltswap_config.

@@ -6,7 +6,7 @@
   Student ID:   20251SEN197
   Group:        Group B
   Project Name: VoltSwap Multi-Station Electric Car Battery Swapping Management System
-  Script:       database/plsql/triggers/01_holiday_and_audit_setup.sql
+  Script:       database/ddl/triggers/01_holiday_and_audit_setup.sql
   Description:  Phase VI Task 1 - Creates the HOLIDAYS table (populated with
                 current and upcoming-month Rwandan public holidays) and updates
                 AUDIT_LOG + autonomous logger log_audit_event to capture user,

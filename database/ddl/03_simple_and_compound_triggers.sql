@@ -6,7 +6,7 @@
   Student ID:   20251SEN197
   Group:        Group B
   Project Name: VoltSwap Multi-Station Electric Car Battery Swapping Management System
-  Script:       database/plsql/triggers/03_simple_and_compound_triggers.sql
+  Script:       database/ddl/triggers/03_simple_and_compound_triggers.sql
   Description:  Phase VI Task 3 & 4 - Implements simple row triggers on
                 STATIONS, BATTERIES, and PAYMENTS, plus a COMPOUND TRIGGER on
                 SWAP_TRANSACTIONS (avoids mutating-table ORA-04091 and performs

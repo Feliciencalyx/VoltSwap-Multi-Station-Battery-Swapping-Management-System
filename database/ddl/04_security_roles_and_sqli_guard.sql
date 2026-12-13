@@ -6,7 +6,7 @@
   Student ID:   20251SEN197
   Group:        Group B
   Project Name: VoltSwap Multi-Station Electric Car Battery Swapping Management System
-  Script:       database/plsql/triggers/04_security_roles_and_sqli_guard.sql
+  Script:       database/ddl/triggers/04_security_roles_and_sqli_guard.sql
   Description:  Phase VI Task 6 - Security architecture:
                 1. Least-Privilege Clerk User (voltswap_clerk) granted SELECT
                    only on public read-only view vw_public_station_telemetry.

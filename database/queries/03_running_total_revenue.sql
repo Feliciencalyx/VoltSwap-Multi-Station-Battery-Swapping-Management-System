@@ -6,7 +6,7 @@
   Student ID:   20251SEN197
   Group:        Group B
   Project Name: VoltSwap Multi-Station Electric Car Battery Swapping Management System
-  Script:       database/plsql/analytics/03_running_total_revenue.sql
+  Script:       database/ddl/analytics/03_running_total_revenue.sql
   Business Q3:  What is the cumulative (running total) swap volume and 7-day
                 rolling moving average across October–December 2023, and how
                 does live transactional revenue accumulate by payment date?

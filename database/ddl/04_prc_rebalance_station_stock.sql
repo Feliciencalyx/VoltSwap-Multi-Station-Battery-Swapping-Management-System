@@ -6,7 +6,7 @@
   Student ID:   20251SEN197
   Group:        Group B
   Project Name: VoltSwap Multi-Station Electric Car Battery Swapping Management System
-  Script:       database/plsql/procedures/04_prc_rebalance_station_stock.sql
+  Script:       database/ddl/procedures/04_prc_rebalance_station_stock.sql
   Description:  Logistics Rebalancing Procedure - Moves ready CHARGED car packs
                 from a surplus station to a high-demand station using an
                 explicit cursor, IN/OUT/IN OUT parameters, and SAVEPOINT.

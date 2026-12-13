@@ -6,7 +6,7 @@
   Student ID:   20251SEN197
   Group:        Group B
   Project Name: VoltSwap Multi-Station Electric Car Battery Swapping Management System
-  Script:       database/plsql/procedures/03_prc_process_battery_swap.sql
+  Script:       database/ddl/procedures/03_prc_process_battery_swap.sql
   Description:  Core Atomic Swap Transaction Procedure using IN, OUT, and IN OUT
                 parameters plus SAVEPOINT protection. Updates 4 tables in one
                 unit of work: SWAP_TRANSACTIONS, PAYMENTS, and BATTERIES (in/out).

@@ -6,7 +6,7 @@
   Student ID:   20251SEN197
   Group:        Group B
   Project Name: VoltSwap Multi-Station Electric Car Battery Swapping Management System
-  Script:       database/plsql/packages/02_pkg_voltswap_ops_body.sql
+  Script:       database/ddl/packages/02_pkg_voltswap_ops_body.sql
   Description:  Package body for pkg_voltswap_ops implementing private helpers
                 (hidden from external callers), explicit cursor FETCH loop,
                 BULK COLLECT + FORALL cycle recalculation, and exception safety.

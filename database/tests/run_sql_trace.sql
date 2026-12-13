@@ -6,7 +6,7 @@
   Student ID:   20251SEN197
   Group:        Group B
   Project Name: VoltSwap Multi-Station Electric Car Battery Swapping Management System
-  Script:       database/performance/run_sql_trace.sql
+  Script:       database/tests/run_sql_trace.sql
   Description:  Phase VI Task 5 - Executes two distinct traced transactions
                 (TX1: Single Swap DML Transaction vs TX2: Bulk Cycle Update +
                 3,128-Row Window Function Analytics) with SQL Trace enabled

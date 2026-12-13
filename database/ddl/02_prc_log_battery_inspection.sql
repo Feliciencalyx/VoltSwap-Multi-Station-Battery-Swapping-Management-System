@@ -6,7 +6,7 @@
   Student ID:   20251SEN197
   Group:        Group B
   Project Name: VoltSwap Multi-Station Electric Car Battery Swapping Management System
-  Script:       database/plsql/procedures/02_prc_log_battery_inspection.sql
+  Script:       database/ddl/procedures/02_prc_log_battery_inspection.sql
   Description:  Records bench diagnostic inspection for an automotive pack and
                 updates battery health status. Uses IN, OUT, and IN OUT
                 parameters and protects atomicity with a SAVEPOINT.

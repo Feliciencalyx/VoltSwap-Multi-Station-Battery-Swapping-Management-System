@@ -6,7 +6,7 @@
   Student ID:   20251SEN197
   Group:        Group B
   Project Name: VoltSwap Multi-Station Electric Car Battery Swapping Management System
-  Script:       database/plsql/functions/04_fn_get_battery_health_grade.sql
+  Script:       database/ddl/functions/04_fn_get_battery_health_grade.sql
   Description:  Lookup and Grading Function - Evaluates automotive battery pack
                 degradation based on lifetime cycles vs rated_cycles and
                 inspection history (FAILED_DEGRADED checks).

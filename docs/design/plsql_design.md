@@ -52,7 +52,7 @@ Business values that change over time include:
 * Battery model capacities (`40`, `60`, `85` kWh) and rated cycle lives (`1500`, `2000`, `2200`)
 
 **How hardcoding is avoided:**
-1. Operational rules and tariffs are centralized as constants in **`PKG_VOLTSWAP_CONFIG`** ([`plsql/packages/00_pkg_voltswap_config.sql`](packages/00_pkg_voltswap_config.sql)). Updating the electricity tariff requires changing one constant line in `PKG_VOLTSWAP_CONFIG` rather than hunting through multiple procedures/functions.
+1. Operational rules and tariffs are centralized as constants in **`PKG_VOLTSWAP_CONFIG`** ([`database/ddl/00_pkg_voltswap_config.sql`](../../database/ddl/00_pkg_voltswap_config.sql)). Updating the electricity tariff requires changing one constant line in `PKG_VOLTSWAP_CONFIG` rather than hunting through multiple procedures/functions.
 2. Hardware specifications (`capacity_kwh`, `rated_cycles`) are queried dynamically from the **`BATTERY_MODELS`** reference table rather than hardcoded inside `IF model = 'MOD_01'` branches.
 
 ---
@@ -83,10 +83,10 @@ In VoltSwap:
 
 ### 6. What does each window-function result tell you about your business, and what decision could someone make from it?
 
-1. **District & Network Throughput Ranking (`RANK`, `DENSE_RANK`, `ROW_NUMBER` in `01_rank_stations_by_throughput.sql`):** Ranks the 34 generated demonstration hubs by station-day fixture throughput within district; the ranking demonstrates the SQL logic and is not an observed operating result. *Decision:* Reallocate spare charged battery packs and deploy extra bay technicians from rank #10–11 stations to rank #1–3 stations during peak hours.
+1. **District & Network Throughput Ranking (`RANK`, `DENSE_RANK`, `ROW_NUMBER` in `01_rank_stations_by_throughput.sql`):** Ranks the 600 generated demonstration stations by station-day fixture throughput within district; the ranking demonstrates the SQL logic and is not an observed operating result. *Decision:* Reallocate spare charged battery packs and deploy extra bay technicians from rank #10–11 stations to rank #1–3 stations during peak hours.
 2. **Month-over-Month Growth & Disruption Delta (`LAG` and `LEAD` in `02_mom_throughput_lag_lead.sql`):** Compares generated station-day throughput across August–October 2026 with generated disruption fixtures. *Decision:* Demonstrates how modeled throughput and outage indicators can inform a future maintenance plan; no causal or empirical finding is claimed.
 3. **Cumulative Revenue & 7-Day Moving Average (`SUM() OVER` and `AVG() OVER ROWS BETWEEN 6 PRECEDING AND CURRENT ROW` in `03_running_total_revenue.sql`):** Tracks running daily swap revenue and smooths weekday vs weekend demand volatility. *Decision:* Enables fleet treasury to forecast weekly cashflow and schedule preventive maintenance on low moving-average troughs.
-4. **Vulnerability Quartiles & Percentile Ranking (`NTILE(4)` and `PERCENT_RANK` in `04_quartile_vulnerability_ntile.sql`):** Segments all 34 hubs into 4 risk quartiles (`Q4 Critical` down to `Q1 Resilient`) based on generated vulnerability scores and generated disruption fixtures. These outputs demonstrate analytic logic only and are not measured risks or outage history.
+4. **Vulnerability Quartiles & Percentile Ranking (`NTILE(4)` and `PERCENT_RANK` in `04_quartile_vulnerability_ntile.sql`):** Segments all 600 stations into 4 risk quartiles (`Q4 Critical` down to `Q1 Resilient`) based on generated vulnerability scores and generated disruption fixtures. These outputs demonstrate analytic logic only and are not measured risks or outage history.
 
 ---
 
