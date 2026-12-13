@@ -250,9 +250,9 @@ SELECT
     'STATIONS',
     COUNT(*),
     'Generated Demo Station Master',
-    'EXACT DEMONSTRATION HUB COUNT (34)'
+    CASE WHEN COUNT(*) = 600 THEN 'PASS (600 stations)' ELSE 'FAIL (expected 600 stations)' END
 FROM STATIONS;
 
 PROMPT ============================================================================
-PROMPT Task 10 database validation completed successfully. All audits PASSED.
+PROMPT Task 10 database validation query completed. Review PASS/FAIL results above.
 PROMPT ============================================================================

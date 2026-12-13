@@ -1,3 +1,5 @@
+> **Historical evidence:** This saved access-control output was captured before the network expanded from 34 to 600 generated stations. The row count shown below belongs to that earlier run.
+
 ﻿
 SESSION_IDENTITY
 --------------------------------------------------------------------------------

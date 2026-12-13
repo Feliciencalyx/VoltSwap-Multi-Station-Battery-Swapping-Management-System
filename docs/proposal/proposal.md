@@ -20,7 +20,7 @@ With the rapid electrification of passenger cars, commercial electric taxi cabs,
 Without an enterprise relational database enforcing strict data constraints, bay synchronization, and transactional integrity, operational inefficiency, revenue loss, and safety risks compromise the organization's scalability.
 
 ## 3. Proposed Solution
-VoltSwap will implement a centralized, high-performance relational database architecture built on Oracle Database and PL/SQL. The proposed solution coordinates operations across 34 commercial swapping stations by managing:
+VoltSwap will implement a centralized, high-performance relational database architecture built on Oracle Database and PL/SQL. The proposed solution coordinates operations across 600 generated demonstration stations by managing:
 * Central customer profiles, EV car models, and vehicle registration numbers.
 * Station infrastructure, automated drive-in bays, and live high-voltage battery inventories.
 * Strict state-driven battery lifecycles (`CHARGED`, `IN_USE`, `PENDING_INSPECTION`, `MAINTENANCE`, `RETIRED`).
@@ -32,7 +32,7 @@ The project uses GA-EVLRU’s openly licensed `acn/bss.csv` as a modeled aggrega
 
 ## 5. Planned Database Tables (Third Normal Form)
 The dataset is normalized into relational entities in Third Normal Form:
-1. `STATIONS`: Stores 34 commercial drive-in swap hubs, administrative districts, bay capacities, and vulnerability indices.
+1. `STATIONS`: Stores 600 generated drive-in swap stations, administrative districts, bay capacities, and vulnerability indices.
 2. `STATION_DAILY_METRICS`: Stores generated operational-network demonstration metrics; these are not source observations.
 3. `STATION_DISRUPTIONS`: Stores operational outage records captured from station telemetry.
 4. `BATTERY_MODELS`: Standard catalog of automotive EV battery chemistry, voltages, and capacities (40 kWh, 60 kWh, 85 kWh).
@@ -55,7 +55,7 @@ The database will embed business logic inside the Oracle database engine:
 ## 7. Innovation (8 Marks)
 VoltSwap will connect a live interactive **Python Streamlit Attendant & Operations Dashboard** (local source kept outside the published copy) directly to the Oracle Pluggable Database via `python-oracledb`.
 * **Live Drive-in Terminal:** Station attendants can visually select an incoming electric car plate, confirm available charged battery packs, and trigger the `process_battery_swap` PL/SQL stored procedure live with a single click.
-* **Executive Telemetry:** Fleet managers view real-time KPIs, station inventory heatmaps, and vulnerability curves queried dynamically from Oracle views across all 34 commercial hubs.
+* **Executive Telemetry:** Fleet managers view real-time KPIs, station inventory heatmaps, and vulnerability curves queried dynamically from Oracle views across all 600 generated demonstration stations.
 
 ## 8. References (APA 7th)
 * Fan, Q. (2025). *GA-EVLRU* [Data set, GPL-3.0]. Hugging Face / GitHub. https://huggingface.co/datasets/qingshufan/GA-EVLRU

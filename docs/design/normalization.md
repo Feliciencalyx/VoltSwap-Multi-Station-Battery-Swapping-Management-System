@@ -14,11 +14,11 @@ The primary objective of relational normalization is to eliminate update, insert
 
 ## 2. Step 1: Un-Normalized Form (UNF)
 
-In UNF, the raw CSV stores one demonstration swap per row with repeated driver, vehicle, station, battery model, returned and issued pack, payment, and inspection attributes. These rows are synthetic project fixtures, not observed car-swap transactions. The station-day examples below are the separate generated 2026-08 to 2026-10 telemetry fixtures used in Oracle; 150 operational swap examples in the Oracle staging scripts retain generated 2023-10 transaction timestamps.
+In UNF, the raw CSV stores one demonstration swap per row with repeated driver, vehicle, station, battery model, returned and issued pack, payment, and inspection attributes. These rows are synthetic project fixtures, not observed car-swap transactions. The station-day example below abbreviates a hypothetical wide layout for the current 600-station demo; the ellipsis represents the omitted station columns. The values are illustrative generated fixtures from the 2026-08 to 2026-10 telemetry period; 150 operational swap examples in the Oracle staging scripts retain generated 2023-10 transaction timestamps.
 
 ### Generated Telemetry Fixture Example (UNF - Wide Format):
 
-| datetukar | KGL_001 | KGL_002 | KGL_003 | KGL_004 | KGL_005 | KGL_006 | KGL_007 | ... | KGL_034 |
+| datetukar | KGL_001 | KGL_002 | KGL_003 | KGL_004 | KGL_005 | KGL_006 | KGL_007 | ... | KGL_600 |
 |:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | 2026-08-01 | 15 | 22 | 29 | 11 | 14 | 17 | 20 | ... | 30 |
 | 2026-08-02 | 18 | 25 | 32 | 14 | 17 | 20 | 23 | ... | 8 |
@@ -31,7 +31,7 @@ In UNF, the raw CSV stores one demonstration swap per row with repeated driver, 
 ## 3. Step 2: First Normal Form (1NF)
 
 ### Transformation Rule
-* Eliminate repeating groups across columns by unpivoting (melting) the 34 station columns into atomic, normalized rows.
+* Eliminate repeating groups across columns by unpivoting (melting) the 600 station columns in a hypothetical wide version of the current demo into atomic, normalized rows.
 * Ensure every attribute holds a single atomic scalar value.
 * Establish a Composite Primary Key: `(station_id, operation_date)`.
 

@@ -1,3 +1,5 @@
+> **Historical evidence:** This saved output is from the earlier 34-station demo. The current deployment creates 600 generated stations; run `database/tests/10_validation.sql` to verify the current count.
+
 
 Session altered.
 

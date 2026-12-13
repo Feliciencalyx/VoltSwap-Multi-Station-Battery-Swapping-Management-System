@@ -70,7 +70,7 @@ Both transactions were traced in Oracle PDB `B_197_FELICIEN_VOLTSWAP_DB` using `
 
 * **`FELICIEN_ADMIN` (PDB Administrator):** Schema owner and DBA inside `b_197_felicien_voltswap_db`, subject to business-rule triggers on weekdays and holidays.
 * **`VOLTSWAP_CLERK` (Least-Privilege Application/Kiosk Account):** Created in `database/ddl/04_security_roles_and_sqli_guard.sql` with **only** `CREATE SESSION` and `SELECT ON felicien_admin.vw_public_station_telemetry` (a `WITH READ ONLY` view).
-* **Live Verification ([`database/tests/phase6_access_control_results.md`](../database/tests/phase6_access_control_results.md)):** Connecting as `voltswap_clerk` succeeds for `SELECT COUNT(*) FROM felicien_admin.vw_public_station_telemetry` (`34` rows) and fails with `ORA-00942` when attempting `DELETE FROM felicien_admin.PAYMENTS` or `INSERT INTO felicien_admin.STATIONS`.
+* **Live Verification ([`database/tests/phase6_access_control_results.md`](../database/tests/phase6_access_control_results.md)):** The saved access-control capture is from the earlier 34-station setup. In the expanded demo, the telemetry view covers 600 stations. The clerk can query it and fails with `ORA-00942` when attempting `DELETE FROM felicien_admin.PAYMENTS` or `INSERT INTO felicien_admin.STATIONS`.
 
 ---
 
