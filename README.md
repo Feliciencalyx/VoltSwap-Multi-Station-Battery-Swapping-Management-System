@@ -38,21 +38,23 @@ With the rapid adoption of **electric passenger cars, commercial EV taxis, and c
 
 ## 2. Data Source Status
 
-The selected open source is GA-EVLRU’s [`acn/bss.csv`](https://huggingface.co/datasets/qingshufan/GA-EVLRU): 26,004 modeled aggregate hourly BSS demand values derived from EV charging datasets, published under GPL-3.0. It supports an EV swap-demand scenario but is not observed passenger-car transactions, does not identify stations, and is not split by vehicle class. VoltSwap station, customer, battery, and swap records are demonstration fixtures. The older Jakarta motorcycle dataset is preserved but excluded from passenger-EV evidence. See [`data/dataset_card.md`](data/dataset_card.md) for provenance, scope, and transformations.
+The selected open source is GA-EVLRU’s [`acn/bss.csv`](https://huggingface.co/datasets/qingshufan/GA-EVLRU): 26,004 modeled aggregate hourly BSS demand values derived from EV charging datasets, published under GPL-3.0. It supports an EV swap-demand scenario but is not observed passenger-car transactions, does not identify stations, and is not split by vehicle class. VoltSwap station, customer, battery, and swap records are demonstration fixtures. The older Jakarta motorcycle data remains local and is excluded from this GitHub copy and from passenger-EV evidence. See [`data/dataset_card.md`](data/dataset_card.md) for provenance, scope, and transformations.
 
 ---
 
 ## 3. Business Process & Database Design
-* **Business Process (Phase I):** A five-lane EV battery swap flow, stored in [`docs/business_process/`](docs/business_process/). The Draw.io file keeps the supplied diagram as one image; its BPMN shapes are not individually editable.
+* **Business Process (Phase I):** A five-lane EV battery swap flow, stored in [`docs/business_process/`](docs/business_process/). The published BPMN diagram is provided as PNG and PDF; its editable source remains in the local project folder.
 * **Database Design (Phase II & IV):**
   * **Normalization:** `UNF -> 1NF -> 2NF -> 3NF` documented in [`docs/design/normalization.md`](docs/design/normalization.md).
-  * **ERD:** Crow's-foot schema specification in [`docs/design/erd_guide.md`](docs/design/erd_guide.md) with generated diagram [`docs/design/erd.png`](docs/design/erd.png) and editable source [`docs/design/build_erd.py`](docs/design/build_erd.py).
+  * **ERD:** Crow's-foot schema specification in [`docs/design/erd_guide.md`](docs/design/erd_guide.md) with diagram [`docs/design/erd.png`](docs/design/erd.png). Rebuild source stays local.
   * **Data Dictionary & FK Rules:** Column justifications and referential action table (`CASCADE`, `SET NULL`, `NO ACTION`) in [`docs/design/data_dictionary.md`](docs/design/data_dictionary.md).
   * **10 Operational Tables plus 1 Source Table:** `COUNTRIES`, `STATIONS`, `BATTERY_MODELS`, `CUSTOMERS`, `BATTERIES`, `STATION_DAILY_METRICS`, `STATION_DISRUPTIONS`, `SWAP_TRANSACTIONS`, `PAYMENTS`, `BATTERY_INSPECTIONS`, and independent `BSS_HOURLY_DEMAND` (GA-EVLRU modeled aggregate demand).
 
 ---
 
 ## 4. How to Run (Step-by-Step Execution Order)
+
+> Python runtime files and local build helpers are not published in this GitHub copy. Run the commands below from the full local project folder.
 
 > **Local SYSDBA login:** On the database server, open SQL*Plus with operating-system authentication (`sqlplus / as sysdba`). This does not prompt for a SYS password. The setup scripts will still ask you to enter a password for the project database account `felicien_admin`; that account is used to own the project objects and is separate from your SYSDBA login.
 
@@ -72,9 +74,9 @@ CONNECT felicien_admin@localhost:1521/b_197_felicien_voltswap_db;
 @database/run_all.sql;
 ```
 
-SQL*Plus asks for the admin password after `CONNECT`. `run_all.sql` runs the Phase IV table setup and demo-data loading, then deploys and tests the Phase V and VI code in order. It drops and rebuilds project tables, so use it only for a fresh setup or when you are willing to replace the existing project data. `database/migrations/12_international_station_network.sql` is an older upgrade script and is not part of the current setup.
+SQL*Plus asks for the admin password after `CONNECT`. `run_all.sql` runs the Phase IV table setup and demo-data loading, then deploys and tests the Phase V and VI code in order. It drops and rebuilds project tables, so use it only for a fresh setup or when you are willing to replace the existing project data. Legacy migration scripts are kept in the local project folder and are not part of this GitHub copy.
 
-For a focused test run without rebuilding the schema, use `@database/tests/run_phase5_local.sql` or `@database/tests/run_phase6_local.sql` from the project root. Test output is saved under `database/tests/evidence/`.
+For focused test runs, use `@database/tests/run_phase5_local.sql` or `@database/tests/run_phase6_local.sql` from the project root. Local logs are written under `database/tests/`.
 
 ### Step 3: Load the separate demand file
 After `run_all.sql` completes, load the source-backed aggregate demand series with SQL*Loader. In PowerShell, enter the admin password when asked; the password is kept in memory only for this command:
@@ -103,17 +105,17 @@ The app asks for the `voltswap_app` password in its connection panel. The detail
 ---
 
 ## 5. PL/SQL, Triggers & Security Summary
-* **PL/SQL Design ([`database/plsql/README.md`](database/plsql/README.md)):**
+* **PL/SQL Design ([`docs/design/plsql_design.md`](docs/design/plsql_design.md)):**
   * **Config:** `pkg_voltswap_config` centralizes tariffs (`350 RWF/kWh`), discounts (`10%`/`15%`), and `90%` minimum release SoC.
-  * **Functions (`database/plsql/functions/`):** `fn_calculate_swap_fee`, `fn_validate_battery_ready`, `fn_check_station_availability`, `fn_get_battery_health_grade`.
-  * **Procedures (`database/plsql/procedures/`):** `prc_register_customer`, `prc_log_battery_inspection`, `prc_process_battery_swap`, `prc_rebalance_station_stock` (covering `IN`, `OUT`, `IN OUT`, `%TYPE`, and `SAVEPOINT` atomicity).
-  * **Package (`database/plsql/packages/`):** `pkg_voltswap_ops` with private helpers (`priv_assert_station_exists`, `priv_format_rwf`), explicit cursor `cur_station_swaps`, and `BULK COLLECT` + `FORALL`.
-  * **Window Analytics (`database/plsql/analytics/`):** `RANK`/`DENSE_RANK`, `LAG`/`LEAD`, cumulative `SUM() OVER` + 7-day moving average, and `NTILE(4)` vulnerability quartiles.
-* **Triggers, Auditing & Security (`database/plsql/triggers/`, [`docs/phase6_report.pdf`](docs/phase6_report.pdf)):**
+  * **Functions (`database/ddl/`):** `fn_calculate_swap_fee`, `fn_validate_battery_ready`, `fn_check_station_availability`, `fn_get_battery_health_grade`.
+  * **Procedures (`database/ddl/`):** `prc_register_customer`, `prc_log_battery_inspection`, `prc_process_battery_swap`, `prc_rebalance_station_stock` (covering `IN`, `OUT`, `IN OUT`, `%TYPE`, and `SAVEPOINT` atomicity).
+  * **Package (`database/ddl/`):** `pkg_voltswap_ops` with private helpers (`priv_assert_station_exists`, `priv_format_rwf`), explicit cursor `cur_station_swaps`, and `BULK COLLECT` + `FORALL`.
+  * **Window Analytics (`database/queries/`):** `RANK`/`DENSE_RANK`, `LAG`/`LEAD`, cumulative `SUM() OVER` + 7-day moving average, and `NTILE(4)` vulnerability quartiles.
+* **Triggers, Auditing & Security (`database/ddl/`, [`docs/phase6_report.pdf`](docs/phase6_report.pdf)):**
   * `HOLIDAYS` table + `fn_check_dml_allowed` blocking employee `INSERT/UPDATE/DELETE` on weekdays (Mon–Fri) and upcoming-month holidays (`ADD_MONTHS`/`LAST_DAY` rollover-safe).
   * Simple triggers on `STATIONS`, `BATTERIES`, `PAYMENTS` plus compound trigger `trg_compound_swaps_audit` on `SWAP_TRANSACTIONS`.
   * Autonomous logger (`PRAGMA AUTONOMOUS_TRANSACTION`) persists every `ALLOWED` and `DENIED` attempt into `AUDIT_LOG`.
-  * Least-privilege account `voltswap_clerk` restricted solely to `SELECT ON vw_public_station_telemetry`, bind-variable SQLi prevention (`prc_safe_customer_lookup`), and TKPROF trace comparison in [`database/performance/`](database/performance/).
+  * Least-privilege account `voltswap_clerk` restricted solely to `SELECT ON vw_public_station_telemetry`, bind-variable SQLi prevention (`prc_safe_customer_lookup`), and TKPROF summaries in [`docs/phase6_trace_tx1.md`](docs/phase6_trace_tx1.md) and [`docs/phase6_trace_tx2.md`](docs/phase6_trace_tx2.md); raw traces stay local.
 
 ---
 
@@ -124,7 +126,7 @@ The app asks for the `voltswap_app` password in its connection panel. The detail
 ---
 
 ## 7. Data Pipeline, Challenges & Future Work
-* **Data Pipeline:** The eight stages from source data to user results are in [`docs/pipeline/data_pipeline_guide.md`](docs/pipeline/data_pipeline_guide.md) and [`docs/pipeline/data_pipeline.png`](docs/pipeline/data_pipeline.png). The diagram source is [`docs/pipeline/data_pipeline.drawio`](docs/pipeline/data_pipeline.drawio).
+* **Data Pipeline:** The eight stages from source data to user results are in [`docs/pipeline/data_pipeline_guide.md`](docs/pipeline/data_pipeline_guide.md) and [`docs/pipeline/data_pipeline.png`](docs/pipeline/data_pipeline.png). The editable diagram source stays local.
 * **Real Challenges & Resolutions:**
   1. *Operational fixture CSV:* cleaned through staging and parent-first loading. The separate 26,004-row aggregate demand series is loaded into `BSS_HOURLY_DEMAND` and is not expanded into station transactions.
   2. *Fixture Vulnerability Bounds:* Generated demonstration scores use the documented `[0.000, 5.000]` bounds; they are illustrative values, not measured station risk.
@@ -140,29 +142,16 @@ The app asks for the `voltswap_app` password in its connection panel. The detail
 ## 8. Repository Structure
 ```
 VoltSwap-Multi-Station-Battery-Swapping-Management-System/
-├── README.md
-├── data/               (raw/ga-evlru-acn/ + raw/embscs-dataset-main/ + dataset_card.md)
-├── docs/
-│   ├── research/       (research_log.md)
-│   ├── proposal/       (proposal.md)
-│   ├── business_process/
-│   ├── design/         (normalization.md, data_dictionary.md, erd_guide.md, erd.png)
-│   ├── pipeline/       (data_pipeline_guide.md, data_pipeline.png)
-│   ├── presentation/   (B_20251SEN197_Felicien_VoltSwap_presentation.pptx)
-│   └── phase6_report.pdf
+├── data/               (selected CSV sources and dataset documentation)
 ├── database/
-│   ├── setup/          (01_create_pdb.sql ... 05_verify.sql)
-│   ├── ddl/            (01_create_tables.sql ... 04_views.sql)
-│   ├── dml/            (05_staging_load.sql ... 11_rekey_demo_hubs.sql)
-│   ├── migrations/     (safe updates for an existing PDB)
-│   ├── plsql/          (functions/, procedures/, packages/, analytics/, triggers/)
-│   ├── queries/        (test_queries.sql, audit_queries.sql)
-│   ├── tests/          (database and PL/SQL tests, with evidence/ logs)
-│   └── performance/   (run_sql_trace.sql and TKPROF outputs)
-├── innovation/         (app.py, views/, README.md, requirements.txt, screenshots/)
-├── screenshots/        (ERD, live PDB app captures, source/test excerpts, execution logs)
-├── .streamlit/         (non-secret app appearance and server settings)
-└── .gitignore
+│   ├── setup/          (PDB, account, tablespace and archive setup)
+│   ├── ddl/            (tables, constraints, views and PL/SQL objects)
+│   ├── dml/            (staging and data loads)
+│   ├── queries/        (reports and analytics)
+│   └── tests/          (SQL test scripts and Markdown evidence)
+├── docs/               (phase reports, diagrams and presentation)
+├── innovation/         (app documentation and screenshots; source runs locally)
+└── screenshots/        (project evidence captures)
 ```
 
 ---

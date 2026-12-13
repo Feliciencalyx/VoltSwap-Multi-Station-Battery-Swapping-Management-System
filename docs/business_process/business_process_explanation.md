@@ -33,4 +33,4 @@ The database saves the approved swap and payment in one transaction. The physica
 
 The GA-EVLRU data contains aggregate modeled demand values. It does not contain individual vehicle swaps or station locations. The process describes the VoltSwap project workflow; it does not claim those rows came from that dataset.
 
-**Diagram files:** [Editable BPMN diagram](business_process_diagram.drawio), [diagram image](business_process_diagram.png), and [print-ready PDF](business_process_diagram.pdf).
+**Diagram files:** [Diagram image](business_process_diagram.png) and [print-ready PDF](business_process_diagram.pdf). The editable diagram source stays in the local project folder.

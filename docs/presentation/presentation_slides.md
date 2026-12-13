@@ -130,4 +130,4 @@
 
 
 ## Embedded Visuals (Slides 4, 5, 9)
-The final deck embeds the editable ERD export (`docs/design/erd.png`), the Phase I swimlane diagram (`docs/business_process/business_process_diagram.png`), and the pipeline graphic (`docs/pipeline/data_pipeline.png`). The editable Phase I source remains `docs/business_process/business_process_diagram.drawio`; print-ready PDFs are alongside it.
+The final deck embeds the ERD (`docs/design/erd.png`), the Phase I swimlane diagram (`docs/business_process/business_process_diagram.png`), and the pipeline graphic (`docs/pipeline/data_pipeline.png`). Print-ready PDFs are included. Editable source files remain in the local project folder.

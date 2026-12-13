@@ -1,8 +1,8 @@
 # Phase I — Business Process Diagram
 
 - **Diagram image:** [`business_process_diagram.png`](business_process_diagram.png)
-- **Diagrams.net wrapper:** [`business_process_diagram.drawio`](business_process_diagram.drawio) (contains the supplied image as one object)
-- **Build source:** [`build_business_process.py`](build_business_process.py)
+- **GitHub files:** [`business_process_diagram.png`](business_process_diagram.png) and [`business_process_diagram.pdf`](business_process_diagram.pdf)
+- **Editable source:** Kept in the local project folder and not included in the GitHub copy.
 - **Diagram PDF:** [`business_process_diagram.pdf`](business_process_diagram.pdf)
 - **Process explanation:** [`business_process_explanation.pdf`](business_process_explanation.pdf)
 

@@ -1,10 +1,10 @@
 # VoltSwap Multi-Station Electric Car Battery Swapping Management System
-**Course:** INSY 8311 – Database Development with PL/SQL  
-**Academic Year:** 2026–2027 (Semester I)  
-**Student Name:** NSHIMYUMUKIZA Felicien  
-**Student ID:** 20251SEN197  
-**Instructor:** Eric Maniraguha  
-**Fictional Organization:** VoltSwap Technologies Ltd.  
+**Course:** INSY 8311 – Database Development with PL/SQL
+**Academic Year:** 2026–2027 (Semester I)
+**Student Name:** NSHIMYUMUKIZA Felicien
+**Student ID:** 20251SEN197
+**Instructor:** Eric Maniraguha
+**Fictional Organization:** VoltSwap Technologies Ltd.
 
 ---
 
@@ -53,7 +53,7 @@ The database will embed business logic inside the Oracle database engine:
 * **Audit Logging:** An autonomous transaction audit logger recording security violations, unauthorized queries, and privilege escalation attempts.
 
 ## 7. Innovation (8 Marks)
-VoltSwap will connect a live interactive **Python Streamlit Attendant & Operations Dashboard** (`innovation/app.py`) directly to the Oracle Pluggable Database via `python-oracledb`. 
+VoltSwap will connect a live interactive **Python Streamlit Attendant & Operations Dashboard** (local source kept outside the published copy) directly to the Oracle Pluggable Database via `python-oracledb`.
 * **Live Drive-in Terminal:** Station attendants can visually select an incoming electric car plate, confirm available charged battery packs, and trigger the `process_battery_swap` PL/SQL stored procedure live with a single click.
 * **Executive Telemetry:** Fleet managers view real-time KPIs, station inventory heatmaps, and vulnerability curves queried dynamically from Oracle views across all 34 commercial hubs.
 

@@ -96,7 +96,7 @@ In UNF, the raw CSV stores one demonstration swap per row with repeated driver, 
 
 ## 6. Final 3NF Relations with Generated Fixture Examples
 
-### Table 1: `STATIONS` (34 Generated Kigali Demonstration Hubs)
+### Table 1: `STATIONS` (600 Generated Rwanda Demonstration Stations)
 *Primary Key: `station_id`*
 
 | station_id | station_code | station_name | district | total_bays | distance_to_hub_m | vulnerability_score | status |
