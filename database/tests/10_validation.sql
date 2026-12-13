@@ -28,69 +28,69 @@ PROMPT =========================================================================
 -- 1. ROW COUNT COMPARISON: STAGING VS PRODUCTION 3NF TABLES
 -- -------------------------------------------------------------------------
 PROMPT >>> 1. ROW COUNT AUDIT: STAGING VS 3NF PRODUCTION TABLES
-PROMPT Explanation: Differences between Raw Staging and 3NF reflect the 14 duplicate
-PROMPT records intentionally loaded in Task 7 and eliminated during Task 8 cleaning.
+PROMPT Explanation: The station network and daily metrics are expanded with generated
+PROMPT demo records after staging. Other differences can reflect duplicate cleaning.
 
 COLUMN entity_name FORMAT A25;
 COLUMN raw_staging_rows FORMAT 999,999;
 COLUMN target_3nf_rows FORMAT 999,999;
-COLUMN variance_duplicates FORMAT 999,999;
-COLUMN status FORMAT A15;
+COLUMN row_count_change FORMAT 999,999;
+COLUMN load_note FORMAT A25;
 
 SELECT 
     'STATIONS' AS entity_name,
     (SELECT COUNT(*) FROM STG_STATIONS_RAW) AS raw_staging_rows,
     (SELECT COUNT(*) FROM STATIONS) AS target_3nf_rows,
-    (SELECT COUNT(*) FROM STG_STATIONS_RAW) - (SELECT COUNT(*) FROM STATIONS) AS variance_duplicates,
-    'VALIDATED (OK)' AS status
+    (SELECT COUNT(*) FROM STATIONS) - (SELECT COUNT(*) FROM STG_STATIONS_RAW) AS row_count_change,
+    'EXPANDED TO 600' AS load_note
 FROM dual
 UNION ALL
 SELECT 
     'STATION_DAILY_METRICS',
     (SELECT COUNT(*) FROM STG_DAILY_METRICS_RAW),
     (SELECT COUNT(*) FROM STATION_DAILY_METRICS),
-    (SELECT COUNT(*) FROM STG_DAILY_METRICS_RAW) - (SELECT COUNT(*) FROM STATION_DAILY_METRICS),
-    'VALIDATED (OK)'
+    (SELECT COUNT(*) FROM STATION_DAILY_METRICS) - (SELECT COUNT(*) FROM STG_DAILY_METRICS_RAW),
+    'SEEDED TO 55,200'
 FROM dual
 UNION ALL
 SELECT 
     'CUSTOMERS',
     (SELECT COUNT(*) FROM STG_CUSTOMERS_RAW),
     (SELECT COUNT(*) FROM CUSTOMERS),
-    (SELECT COUNT(*) FROM STG_CUSTOMERS_RAW) - (SELECT COUNT(*) FROM CUSTOMERS),
-    'VALIDATED (OK)'
+    (SELECT COUNT(*) FROM CUSTOMERS) - (SELECT COUNT(*) FROM STG_CUSTOMERS_RAW),
+    'LOADED / CLEANED'
 FROM dual
 UNION ALL
 SELECT 
     'BATTERIES',
     (SELECT COUNT(*) FROM STG_BATTERIES_RAW),
     (SELECT COUNT(*) FROM BATTERIES),
-    (SELECT COUNT(*) FROM STG_BATTERIES_RAW) - (SELECT COUNT(*) FROM BATTERIES),
-    'VALIDATED (OK)'
+    (SELECT COUNT(*) FROM BATTERIES) - (SELECT COUNT(*) FROM STG_BATTERIES_RAW),
+    'LOADED / CLEANED'
 FROM dual
 UNION ALL
 SELECT 
     'SWAP_TRANSACTIONS',
     (SELECT COUNT(*) FROM STG_SWAPS_RAW),
     (SELECT COUNT(*) FROM SWAP_TRANSACTIONS),
-    (SELECT COUNT(*) FROM STG_SWAPS_RAW) - (SELECT COUNT(*) FROM SWAP_TRANSACTIONS),
-    'VALIDATED (OK)'
+    (SELECT COUNT(*) FROM SWAP_TRANSACTIONS) - (SELECT COUNT(*) FROM STG_SWAPS_RAW),
+    'LOADED / CLEANED'
 FROM dual
 UNION ALL
 SELECT 
     'PAYMENTS',
     (SELECT COUNT(*) FROM STG_SWAPS_RAW),
     (SELECT COUNT(*) FROM PAYMENTS),
-    (SELECT COUNT(*) FROM STG_SWAPS_RAW) - (SELECT COUNT(*) FROM PAYMENTS),
-    'VALIDATED (OK)'
+    (SELECT COUNT(*) FROM PAYMENTS) - (SELECT COUNT(*) FROM STG_SWAPS_RAW),
+    'LOADED / CLEANED'
 FROM dual
 UNION ALL
 SELECT 
     'BATTERY_INSPECTIONS',
     (SELECT COUNT(*) FROM STG_INSPECTIONS_RAW),
     (SELECT COUNT(*) FROM BATTERY_INSPECTIONS),
-    (SELECT COUNT(*) FROM STG_INSPECTIONS_RAW) - (SELECT COUNT(*) FROM BATTERY_INSPECTIONS),
-    'VALIDATED (OK)'
+    (SELECT COUNT(*) FROM BATTERY_INSPECTIONS) - (SELECT COUNT(*) FROM STG_INSPECTIONS_RAW),
+    'LOADED / CLEANED'
 FROM dual;
 
 -- -------------------------------------------------------------------------
@@ -202,9 +202,31 @@ WHERE owner = 'FELICIEN_ADMIN' AND table_name IN (
 GROUP BY status, validated;
 
 -- -------------------------------------------------------------------------
--- 4. DATA VOLUME COMPLIANCE AUDIT (TASK 10 REQUIREMENT: 100 - 500+ ROWS)
+-- 4. GENERATED NETWORK COVERAGE
 -- -------------------------------------------------------------------------
-PROMPT >>> 4. SYLLABUS VOLUME COMPLIANCE (Checking if tables meet >= 100-500+ rows)
+PROMPT >>> 4. STATION NETWORK CHECK (Expect 600 stations, 30 districts, min 20 each)
+
+SELECT
+    NVL(SUM(station_count), 0) AS total_stations,
+    COUNT(*) AS district_count,
+    NVL(MIN(station_count), 0) AS fewest_in_any_district,
+    CASE
+        WHEN NVL(SUM(station_count), 0) = 600
+         AND COUNT(*) = 30
+         AND NVL(MIN(station_count), 0) >= 20
+        THEN 'PASS'
+        ELSE 'FAIL'
+    END AS network_check
+FROM (
+    SELECT district, COUNT(*) AS station_count
+    FROM STATIONS
+    GROUP BY district
+);
+
+-- -------------------------------------------------------------------------
+-- 5. DATA VOLUME COMPLIANCE AUDIT (TASK 10 REQUIREMENT: 100 - 500+ ROWS)
+-- -------------------------------------------------------------------------
+PROMPT >>> 5. SYLLABUS VOLUME COMPLIANCE (Checking if tables meet >= 100-500+ rows)
 
 COLUMN table_name FORMAT A25;
 COLUMN current_rows FORMAT 999,999;
@@ -215,35 +237,35 @@ SELECT
     'STATION_DAILY_METRICS' AS table_name,
     COUNT(*) AS current_rows,
     '500+ rows required' AS syllabus_threshold,
-    CASE WHEN COUNT(*) >= 500 THEN 'EXCEEDS (3,128 rows)' ELSE 'NON-COMPLIANT' END AS compliance_result
+    CASE WHEN COUNT(*) >= 500 THEN 'EXCEEDS 500+' ELSE 'BELOW 500+' END AS compliance_result
 FROM STATION_DAILY_METRICS
 UNION ALL
 SELECT 
     'SWAP_TRANSACTIONS',
     COUNT(*),
     '100-500+ rows required',
-    CASE WHEN COUNT(*) >= 100 THEN 'MEETS (150 rows)' ELSE 'NON-COMPLIANT' END
+    CASE WHEN COUNT(*) >= 100 THEN 'MEETS 100+' ELSE 'BELOW 100+' END
 FROM SWAP_TRANSACTIONS
 UNION ALL
 SELECT 
     'PAYMENTS',
     COUNT(*),
     '100-500+ rows required',
-    CASE WHEN COUNT(*) >= 100 THEN 'MEETS (150 rows)' ELSE 'NON-COMPLIANT' END
+    CASE WHEN COUNT(*) >= 100 THEN 'MEETS 100+' ELSE 'BELOW 100+' END
 FROM PAYMENTS
 UNION ALL
 SELECT 
     'BATTERIES',
     COUNT(*),
     '100-500+ rows required',
-    CASE WHEN COUNT(*) >= 100 THEN 'MEETS (100 rows)' ELSE 'NON-COMPLIANT' END
+    CASE WHEN COUNT(*) >= 100 THEN 'MEETS 100+' ELSE 'BELOW 100+' END
 FROM BATTERIES
 UNION ALL
 SELECT 
     'BATTERY_INSPECTIONS',
     COUNT(*),
     '100-500+ rows required',
-    CASE WHEN COUNT(*) >= 100 THEN 'MEETS (100 rows)' ELSE 'NON-COMPLIANT' END
+    CASE WHEN COUNT(*) >= 100 THEN 'MEETS 100+' ELSE 'BELOW 100+' END
 FROM BATTERY_INSPECTIONS
 UNION ALL
 SELECT 
